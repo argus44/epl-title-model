@@ -1,0 +1,34 @@
+{
+  "retrieved": "2026-11-17T08:35Z",
+  "current_through": "2026-11-08",
+  "current_matches": 100,
+  "sources": [
+    {
+      "what": "Match results 1993/94\u20132026/27 (date, teams, full-time goals)",
+      "url": "https://www.football-data.co.uk/englandm.php",
+      "files": "https://www.football-data.co.uk/mmz4281/{9394\u20262627}/E0.csv",
+      "notes": "34 season files, 12,804 matches. 1992/93 has no match file there, so it appears only as a champion row (Man United, 84 pts) and is excluded from modelling."
+    },
+    {
+      "what": "2026/27 fixture calendar (round, kick-off time in UTC, home, away) for the 280 remaining matches",
+      "url": "https://fixturedownload.com/feed/json/epl-2026",
+      "notes": "Retrieved 2026-11-17. Verified: its 100 completed results match the football-data.co.uk scores exactly, and its 280 open fixtures are exactly the home/away pairings not yet played (10 per round, 28 per club). Rounds where every match shares one kick-off time are placeholders until TV selections are announced; dates and times can move (TV picks, cup ties, postponements)."
+    },
+    {
+      "what": "2026/27 expected goals (HxG/AxG columns)",
+      "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+      "notes": "Present only for 2026/27 in that file; not used by default because it cannot be backtested."
+    },
+    {
+      "what": "Cross-check of the 2026/27 table after 10 games (Arsenal 27 pts, Brighton 2nd 22, Man City 3rd 21)",
+      "url": "https://www.withinnigeria.com/2026/11/09/premier-league-table-after-10-games-arsenal-top-on-27-points-brighton-second-as-man-united-fall-into-the-relegation-zone/",
+      "notes": "Independent report; matches the table computed from the CSV."
+    }
+  ],
+  "integrity": {
+    "recent_raw.txt": "rolling hash of each season line verified against the in-browser extract (2024/25: 5354 chars, 2025/26: 4885, 2026/27: 2081)",
+    "backtest_detail.txt": "17,951 chars, hash 659593421, identical to the backtest run output",
+    "fixtures_2026_27.txt": "280 fixtures; set of (home, away) pairs equals the unplayed double-round-robin pairings; completed-result hash 3789703804 identical across both sources"
+  },
+  "license_note": "football-data.co.uk data is free for personal/non-commercial use; check their terms before redistribution."
+}

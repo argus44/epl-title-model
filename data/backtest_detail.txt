@@ -1,0 +1,192 @@
+1994/95~5~Blackburn~0.113~3~Newcastle:0.554|Man United:0.256|Blackburn:0.113|Leeds:0.029|Nott'm Forest:0.016|Liverpool:0.015|Arsenal:0.01
+1994/95~10~Blackburn~0.11~3~Newcastle:0.634|Nott'm Forest:0.132|Blackburn:0.11|Man United:0.103|Liverpool:0.009|Arsenal:0.006
+1994/95~15~Blackburn~0.182~3~Man United:0.448|Newcastle:0.343|Blackburn:0.182|Liverpool:0.019|Nott'm Forest:0.007
+1994/95~20~Blackburn~0.408~2~Man United:0.47|Blackburn:0.408|Newcastle:0.108|Nott'm Forest:0.007|Liverpool:0.007
+1994/95~25~Blackburn~0.6725~1~Blackburn:0.673|Man United:0.308|Newcastle:0.013|Liverpool:0.005
+1994/95~30~Blackburn~0.503~1~Blackburn:0.503|Man United:0.49
+1995/96~5~Man United~0.614~1~Man United:0.614|Leeds:0.09|Newcastle:0.089|Liverpool:0.077|Nott'm Forest:0.069|Blackburn:0.041|Aston Villa:0.008|Arsenal:0.007
+1995/96~10~Man United~0.514~1~Man United:0.514|Newcastle:0.276|Liverpool:0.102|Nott'm Forest:0.055|Arsenal:0.022|Middlesbrough:0.013|Leeds:0.01|Blackburn:0.008
+1995/96~15~Man United~0.5525~1~Man United:0.553|Newcastle:0.399|Liverpool:0.014|Nott'm Forest:0.013|Leeds:0.01|Arsenal:0.005
+1995/96~20~Man United~0.3595~2~Newcastle:0.539|Man United:0.36|Liverpool:0.079|Nott'm Forest:0.009
+1995/96~25~Man United~0.1925~2~Newcastle:0.747|Man United:0.193|Liverpool:0.052|Aston Villa:0.006
+1995/96~30~Man United~0.5155~1~Man United:0.516|Newcastle:0.361|Liverpool:0.124
+1996/97~5~Man United~0.3785~1~Man United:0.379|Liverpool:0.314|Newcastle:0.123|Aston Villa:0.062|Arsenal:0.051|Everton:0.038|Chelsea:0.016|Tottenham:0.01
+1996/97~10~Man United~0.2275~3~Liverpool:0.352|Newcastle:0.286|Man United:0.228|Arsenal:0.103|Wimbledon:0.009|Aston Villa:0.009|Everton:0.008|Tottenham:0.006
+1996/97~15~Man United~0.1275~4~Liverpool:0.443|Arsenal:0.263|Newcastle:0.14|Man United:0.128|Everton:0.011|Aston Villa:0.008|Wimbledon:0.007
+1996/97~20~Man United~0.27~2~Liverpool:0.395|Man United:0.27|Arsenal:0.182|Newcastle:0.082|Wimbledon:0.042|Aston Villa:0.027
+1996/97~25~Man United~0.585~1~Man United:0.585|Liverpool:0.32|Newcastle:0.052|Arsenal:0.037
+1996/97~30~Man United~0.6575~1~Man United:0.658|Liverpool:0.211|Arsenal:0.094|Newcastle:0.038
+1997/98~5~Arsenal~0.1705~3~Man United:0.394|Newcastle:0.286|Arsenal:0.171|Liverpool:0.053|Chelsea:0.046|Blackburn:0.045
+1997/98~10~Arsenal~0.343~1~Arsenal:0.343|Man United:0.234|Newcastle:0.215|Liverpool:0.101|Chelsea:0.064|Blackburn:0.035
+1997/98~15~Arsenal~0.1635~2~Man United:0.565|Arsenal:0.164|Chelsea:0.116|Newcastle:0.06|Blackburn:0.05|Liverpool:0.034|Leeds:0.008
+1997/98~20~Arsenal~0.0155~5~Man United:0.882|Chelsea:0.066|Liverpool:0.018|Blackburn:0.018|Arsenal:0.016
+1997/98~25~Arsenal~0.1315~2~Man United:0.695|Arsenal:0.132|Liverpool:0.089|Chelsea:0.057|Blackburn:0.027
+1997/98~30~Arsenal~0.415~2~Man United:0.571|Arsenal:0.415|Liverpool:0.012
+1998/99~5~Man United~0.579~1~Man United:0.579|Liverpool:0.162|Arsenal:0.155|Chelsea:0.043|Leeds:0.023|Aston Villa:0.017|Derby:0.01
+1998/99~10~Man United~0.619~1~Man United:0.619|Arsenal:0.206|Chelsea:0.066|Liverpool:0.055|Aston Villa:0.035|Middlesbrough:0.005|Leicester:0.005
+1998/99~15~Man United~0.6155~1~Man United:0.616|Chelsea:0.157|Arsenal:0.112|Aston Villa:0.058|Liverpool:0.03|Leeds:0.014|Middlesbrough:0.009
+1998/99~20~Man United~0.339~1~Man United:0.339|Chelsea:0.293|Arsenal:0.175|Aston Villa:0.104|Leeds:0.045|Liverpool:0.036
+1998/99~25~Man United~0.5985~1~Man United:0.599|Arsenal:0.255|Chelsea:0.135|Liverpool:0.006
+1998/99~30~Man United~0.7135~1~Man United:0.714|Arsenal:0.181|Chelsea:0.103
+1999/00~5~Man United~0.6625~1~Man United:0.663|Arsenal:0.151|Chelsea:0.118|Leeds:0.029|Liverpool:0.026|Aston Villa:0.008
+1999/00~10~Man United~0.274~1~Man United:0.274|Chelsea:0.264|Arsenal:0.237|Leeds:0.141|Sunderland:0.078
+1999/00~15~Man United~0.5335~1~Man United:0.534|Arsenal:0.257|Leeds:0.106|Chelsea:0.044|Liverpool:0.028|Sunderland:0.024|Tottenham:0.007
+1999/00~20~Man United~0.7465~1~Man United:0.747|Arsenal:0.118|Leeds:0.101|Liverpool:0.018|Chelsea:0.01|Sunderland:0.008
+1999/00~25~Man United~0.9045~1~Man United:0.905|Leeds:0.061|Arsenal:0.018|Liverpool:0.013
+1999/00~30~Man United~0.9725~1~Man United:0.973|Leeds:0.022
+2000/01~5~Man United~0.7175~1~Man United:0.718|Arsenal:0.114|Liverpool:0.045|Newcastle:0.036|Leeds:0.023|Chelsea:0.015|Tottenham:0.015|Aston Villa:0.015|Everton:0.011|Leicester:0.007
+2000/01~10~Man United~0.7485~1~Man United:0.749|Arsenal:0.205|Liverpool:0.021|Chelsea:0.009|Aston Villa:0.008
+2000/01~15~Man United~0.944~1~Man United:0.944|Arsenal:0.04|Ipswich:0.006
+2000/01~20~Man United~0.9665~1~Man United:0.967|Arsenal:0.026|Liverpool:0.005
+2000/01~25~Man United~0.9975~1~Man United:0.998
+2000/01~30~Man United~1~1~Man United:1
+2001/02~5~Arsenal~0.1905~3~Man United:0.33|Leeds:0.198|Arsenal:0.191|Liverpool:0.126|Chelsea:0.103|Bolton:0.029|Newcastle:0.009|Aston Villa:0.008
+2001/02~10~Arsenal~0.149~4~Man United:0.352|Liverpool:0.25|Leeds:0.195|Arsenal:0.149|Aston Villa:0.026|Chelsea:0.022
+2001/02~15~Arsenal~0.194~2~Liverpool:0.573|Arsenal:0.194|Leeds:0.103|Man United:0.102|Chelsea:0.021
+2001/02~20~Arsenal~0.2855~1~Arsenal:0.286|Man United:0.256|Liverpool:0.233|Leeds:0.138|Newcastle:0.065|Chelsea:0.023
+2001/02~25~Arsenal~0.228~2~Man United:0.482|Arsenal:0.228|Liverpool:0.156|Newcastle:0.088|Chelsea:0.038|Leeds:0.009
+2001/02~30~Arsenal~0.4575~1~Arsenal:0.458|Man United:0.351|Liverpool:0.183|Newcastle:0.007
+2002/03~5~Man United~0.1295~3~Arsenal:0.507|Liverpool:0.222|Man United:0.13|Chelsea:0.086|Leeds:0.032|Newcastle:0.02
+2002/03~10~Man United~0.1075~3~Liverpool:0.518|Arsenal:0.289|Man United:0.108|Chelsea:0.064|Newcastle:0.012
+2002/03~15~Man United~0.073~4~Arsenal:0.534|Liverpool:0.29|Chelsea:0.09|Man United:0.073|Newcastle:0.01
+2002/03~20~Man United~0.1005~3~Arsenal:0.636|Chelsea:0.209|Man United:0.101|Newcastle:0.03|Liverpool:0.021
+2002/03~25~Man United~0.131~2~Arsenal:0.774|Man United:0.131|Chelsea:0.048|Newcastle:0.046
+2002/03~30~Man United~0.1685~2~Arsenal:0.774|Man United:0.169|Newcastle:0.057
+2003/04~5~Arsenal~0.4825~1~Arsenal:0.483|Man United:0.356|Chelsea:0.123|Liverpool:0.028
+2003/04~10~Arsenal~0.5785~1~Arsenal:0.579|Man United:0.26|Chelsea:0.151|Liverpool:0.005
+2003/04~15~Arsenal~0.408~1~Arsenal:0.408|Man United:0.302|Chelsea:0.29
+2003/04~20~Arsenal~0.3835~2~Man United:0.578|Arsenal:0.384|Chelsea:0.039
+2003/04~25~Arsenal~0.7665~1~Arsenal:0.767|Man United:0.152|Chelsea:0.082
+2003/04~30~Arsenal~0.9595~1~Arsenal:0.96|Chelsea:0.037
+2004/05~5~Chelsea~0.264~2~Arsenal:0.695|Chelsea:0.264|Man United:0.019|Liverpool:0.016
+2004/05~10~Chelsea~0.298~2~Arsenal:0.651|Chelsea:0.298|Man United:0.024|Liverpool:0.021
+2004/05~15~Chelsea~0.63~1~Chelsea:0.63|Arsenal:0.34|Man United:0.022
+2004/05~20~Chelsea~0.7485~1~Chelsea:0.749|Arsenal:0.226|Man United:0.025
+2004/05~25~Chelsea~0.974~1~Chelsea:0.974|Man United:0.018|Arsenal:0.008
+2004/05~30~Chelsea~0.978~1~Chelsea:0.978|Man United:0.013|Arsenal:0.01
+2005/06~5~Chelsea~0.847~1~Chelsea:0.847|Arsenal:0.099|Man United:0.05
+2005/06~10~Chelsea~0.963~1~Chelsea:0.963|Arsenal:0.025|Man United:0.011
+2005/06~15~Chelsea~0.958~1~Chelsea:0.958|Arsenal:0.025|Man United:0.017
+2005/06~20~Chelsea~0.9885~1~Chelsea:0.989|Man United:0.011
+2005/06~25~Chelsea~0.9945~1~Chelsea:0.995|Man United:0.006
+2005/06~30~Chelsea~0.9905~1~Chelsea:0.991|Man United:0.01
+2006/07~5~Man United~0.2895~2~Chelsea:0.571|Man United:0.29|Arsenal:0.1|Liverpool:0.036
+2006/07~10~Man United~0.466~1~Man United:0.466|Chelsea:0.446|Arsenal:0.082|Liverpool:0.005
+2006/07~15~Man United~0.6585~1~Man United:0.659|Chelsea:0.332|Arsenal:0.009
+2006/07~20~Man United~0.741~1~Man United:0.741|Chelsea:0.254|Arsenal:0.005
+2006/07~25~Man United~0.7945~1~Man United:0.795|Chelsea:0.192|Liverpool:0.009|Arsenal:0.005
+2006/07~30~Man United~0.932~1~Man United:0.932|Chelsea:0.068
+2007/08~5~Man United~0.426~1~Man United:0.426|Liverpool:0.264|Chelsea:0.173|Arsenal:0.109|Everton:0.017|Blackburn:0.007
+2007/08~10~Man United~0.6445~1~Man United:0.645|Arsenal:0.175|Chelsea:0.093|Liverpool:0.083
+2007/08~15~Man United~0.461~1~Man United:0.461|Arsenal:0.273|Chelsea:0.13|Liverpool:0.129|Portsmouth:0.006
+2007/08~20~Man United~0.5015~1~Man United:0.501|Arsenal:0.424|Chelsea:0.051|Liverpool:0.024
+2007/08~25~Man United~0.584~1~Man United:0.584|Arsenal:0.371|Chelsea:0.045
+2007/08~30~Man United~0.7965~1~Man United:0.797|Arsenal:0.104|Chelsea:0.099
+2008/09~5~Man United~0.423~1~Man United:0.423|Chelsea:0.264|Arsenal:0.148|Liverpool:0.143|Aston Villa:0.02
+2008/09~10~Man United~0.295~2~Chelsea:0.391|Man United:0.295|Liverpool:0.265|Arsenal:0.042|Aston Villa:0.008
+2008/09~15~Man United~0.4095~1~Man United:0.41|Chelsea:0.393|Liverpool:0.181|Arsenal:0.015
+2008/09~20~Man United~0.4045~1~Man United:0.405|Liverpool:0.336|Chelsea:0.241|Arsenal:0.01|Aston Villa:0.009
+2008/09~25~Man United~0.881~1~Man United:0.881|Liverpool:0.106|Chelsea:0.012
+2008/09~30~Man United~0.723~1~Man United:0.723|Liverpool:0.236|Chelsea:0.041
+2009/10~5~Chelsea~0.391~1~Chelsea:0.391|Man United:0.32|Liverpool:0.178|Arsenal:0.092|Man City:0.011|Aston Villa:0.005
+2009/10~10~Chelsea~0.4905~1~Chelsea:0.491|Man United:0.187|Arsenal:0.186|Liverpool:0.131
+2009/10~15~Chelsea~0.6015~1~Chelsea:0.602|Man United:0.319|Arsenal:0.067|Liverpool:0.011
+2009/10~20~Chelsea~0.561~1~Chelsea:0.561|Man United:0.245|Arsenal:0.182|Liverpool:0.006
+2009/10~25~Chelsea~0.4895~1~Chelsea:0.49|Man United:0.42|Arsenal:0.09
+2009/10~30~Chelsea~0.257~2~Man United:0.491|Chelsea:0.257|Arsenal:0.253
+2010/11~5~Man United~0.1645~2~Chelsea:0.762|Man United:0.165|Arsenal:0.065|Man City:0.007
+2010/11~10~Man United~0.099~2~Chelsea:0.858|Man United:0.099|Arsenal:0.04
+2010/11~15~Man United~0.3745~2~Chelsea:0.475|Man United:0.375|Arsenal:0.135|Man City:0.012|Tottenham:0.005
+2010/11~20~Man United~0.578~1~Man United:0.578|Arsenal:0.244|Chelsea:0.132|Man City:0.041|Tottenham:0.005
+2010/11~25~Man United~0.7365~1~Man United:0.737|Arsenal:0.168|Chelsea:0.089|Man City:0.006
+2010/11~30~Man United~0.762~1~Man United:0.762|Chelsea:0.136|Arsenal:0.102
+2011/12~5~Man City~0.1705~2~Man United:0.735|Man City:0.171|Chelsea:0.078|Arsenal:0.006|Liverpool:0.005
+2011/12~10~Man City~0.6195~1~Man City:0.62|Man United:0.324|Chelsea:0.035|Tottenham:0.01|Arsenal:0.007
+2011/12~15~Man City~0.5705~1~Man City:0.571|Man United:0.352|Chelsea:0.047|Tottenham:0.015|Arsenal:0.013
+2011/12~20~Man City~0.684~1~Man City:0.684|Man United:0.266|Tottenham:0.046
+2011/12~25~Man City~0.642~1~Man City:0.642|Man United:0.348|Tottenham:0.011
+2011/12~30~Man City~0.2665~2~Man United:0.734|Man City:0.267
+2012/13~5~Man United~0.535~1~Man United:0.535|Man City:0.337|Chelsea:0.07|Arsenal:0.026|Everton:0.015|Tottenham:0.014
+2012/13~10~Man United~0.5455~1~Man United:0.546|Man City:0.393|Chelsea:0.049|Arsenal:0.006
+2012/13~15~Man United~0.4955~1~Man United:0.496|Man City:0.492|Tottenham:0.008
+2012/13~20~Man United~0.702~1~Man United:0.702|Man City:0.263|Chelsea:0.029
+2012/13~25~Man United~0.8925~1~Man United:0.893|Man City:0.108
+2012/13~30~Man United~0.988~1~Man United:0.988|Man City:0.012
+2013/14~5~Man City~0.182~4~Arsenal:0.236|Man United:0.194|Chelsea:0.193|Man City:0.182|Liverpool:0.093|Tottenham:0.079|Everton:0.023
+2013/14~10~Man City~0.207~2~Arsenal:0.377|Man City:0.207|Chelsea:0.193|Man United:0.098|Liverpool:0.076|Tottenham:0.03|Everton:0.018
+2013/14~15~Man City~0.2535~2~Arsenal:0.459|Man City:0.254|Chelsea:0.132|Liverpool:0.108|Everton:0.029|Man United:0.012|Tottenham:0.008
+2013/14~20~Man City~0.3965~1~Man City:0.397|Arsenal:0.309|Chelsea:0.204|Liverpool:0.068|Everton:0.013|Man United:0.008
+2013/14~25~Man City~0.3125~2~Chelsea:0.439|Man City:0.313|Arsenal:0.184|Liverpool:0.065
+2013/14~30~Man City~0.3715~2~Chelsea:0.405|Man City:0.372|Liverpool:0.212|Arsenal:0.013
+2014/15~5~Chelsea~0.4935~1~Chelsea:0.494|Man City:0.386|Liverpool:0.075|Arsenal:0.035|Southampton:0.005
+2014/15~10~Chelsea~0.529~1~Chelsea:0.529|Man City:0.42|Southampton:0.025|Liverpool:0.015|Arsenal:0.009
+2014/15~15~Chelsea~0.47~2~Man City:0.523|Chelsea:0.47|Man United:0.006
+2014/15~20~Chelsea~0.463~2~Man City:0.532|Chelsea:0.463
+2014/15~25~Chelsea~0.837~1~Chelsea:0.837|Man City:0.16
+2014/15~30~Chelsea~0.9245~1~Chelsea:0.925|Man City:0.052|Arsenal:0.021
+2015/16~5~Leicester~0.0015~7~Man City:0.831|Arsenal:0.098|Man United:0.032|Chelsea:0.026|Southampton:0.005
+2015/16~10~Leicester~0.001~8~Man City:0.581|Arsenal:0.31|Man United:0.084|Tottenham:0.007|Chelsea:0.006|Southampton:0.005
+2015/16~15~Leicester~0.0265~5~Man City:0.373|Arsenal:0.37|Man United:0.188|Tottenham:0.029|Leicester:0.027
+2015/16~20~Leicester~0.0305~4~Arsenal:0.471|Man City:0.429|Tottenham:0.052|Leicester:0.031|Man United:0.016
+2015/16~25~Leicester~0.338~1~Leicester:0.338|Man City:0.276|Arsenal:0.259|Tottenham:0.119|Man United:0.009
+2015/16~30~Leicester~0.726~1~Leicester:0.726|Tottenham:0.164|Arsenal:0.099|Man City:0.008
+2016/17~5~Chelsea~0.0125~8~Man City:0.417|Tottenham:0.229|Arsenal:0.171|Liverpool:0.068|Leicester:0.051|Everton:0.025|Man United:0.018|Chelsea:0.013|Southampton:0.008
+2016/17~10~Chelsea~0.0645~5~Man City:0.34|Arsenal:0.26|Tottenham:0.182|Liverpool:0.138|Chelsea:0.065|Everton:0.006
+2016/17~15~Chelsea~0.3465~2~Arsenal:0.349|Chelsea:0.347|Man City:0.115|Tottenham:0.1|Liverpool:0.089
+2016/17~20~Chelsea~0.4265~1~Chelsea:0.427|Tottenham:0.222|Liverpool:0.165|Man City:0.095|Arsenal:0.083|Man United:0.009
+2016/17~25~Chelsea~0.7675~1~Chelsea:0.768|Tottenham:0.092|Man City:0.089|Arsenal:0.032|Liverpool:0.017
+2016/17~30~Chelsea~0.877~1~Chelsea:0.877|Tottenham:0.116|Liverpool:0.006
+2017/18~5~Man City~0.3375~1~Man City:0.338|Tottenham:0.287|Chelsea:0.232|Man United:0.108|Liverpool:0.018|Arsenal:0.018
+2017/18~10~Man City~0.66~1~Man City:0.66|Tottenham:0.199|Chelsea:0.066|Man United:0.059|Arsenal:0.012|Liverpool:0.006
+2017/18~15~Man City~0.8075~1~Man City:0.808|Chelsea:0.083|Man United:0.082|Liverpool:0.014|Arsenal:0.008|Tottenham:0.007
+2017/18~20~Man City~0.9915~1~Man City:0.992|Chelsea:0.006
+2017/18~25~Man City~0.994~1~Man City:0.994|Man United:0.005
+2017/18~30~Man City~1~1~Man City:1
+2018/19~5~Man City~0.7095~1~Man City:0.71|Liverpool:0.229|Chelsea:0.023|Tottenham:0.019|Man United:0.016
+2018/19~10~Man City~0.829~1~Man City:0.829|Liverpool:0.147|Chelsea:0.012|Tottenham:0.008
+2018/19~15~Man City~0.884~1~Man City:0.884|Liverpool:0.111|Tottenham:0.006
+2018/19~20~Man City~0.2755~2~Liverpool:0.71|Man City:0.276|Tottenham:0.012
+2018/19~25~Man City~0.449~2~Liverpool:0.524|Man City:0.449|Tottenham:0.027
+2018/19~30~Man City~0.699~1~Man City:0.699|Liverpool:0.301
+2019/20~5~Liverpool~0.6255~1~Liverpool:0.626|Man City:0.366|Tottenham:0.007
+2019/20~10~Liverpool~0.6695~1~Liverpool:0.67|Man City:0.325
+2019/20~15~Liverpool~0.8855~1~Liverpool:0.886|Man City:0.103|Leicester:0.011
+2019/20~20~Liverpool~0.991~1~Liverpool:0.991|Man City:0.009
+2019/20~25~Liverpool~1~1~Liverpool:1
+2019/20~30~Liverpool~1~1~Liverpool:1
+2020/21~5~Man City~0.6~1~Man City:0.6|Liverpool:0.272|Man United:0.039|Leicester:0.037|Tottenham:0.022|Chelsea:0.01|Arsenal:0.008|Wolves:0.006
+2020/21~10~Man City~0.5055~1~Man City:0.505|Liverpool:0.333|Tottenham:0.061|Chelsea:0.042|Leicester:0.028|Man United:0.024
+2020/21~15~Man City~0.399~2~Liverpool:0.487|Man City:0.399|Man United:0.064|Tottenham:0.025|Leicester:0.021
+2020/21~20~Man City~0.813~1~Man City:0.813|Liverpool:0.099|Man United:0.049|Leicester:0.032|Tottenham:0.006
+2020/21~25~Man City~0.9935~1~Man City:0.994
+2020/21~30~Man City~1~1~Man City:1
+2021/22~5~Man City~0.482~1~Man City:0.482|Chelsea:0.181|Man United:0.165|Liverpool:0.144|Tottenham:0.013|West Ham:0.008
+2021/22~10~Man City~0.3825~1~Man City:0.383|Chelsea:0.365|Liverpool:0.209|West Ham:0.02|Man United:0.019
+2021/22~15~Man City~0.608~1~Man City:0.608|Liverpool:0.265|Chelsea:0.12
+2021/22~20~Man City~0.9595~1~Man City:0.96|Liverpool:0.037
+2021/22~25~Man City~0.796~1~Man City:0.796|Liverpool:0.198|Chelsea:0.007
+2021/22~30~Man City~0.688~1~Man City:0.688|Liverpool:0.312
+2022/23~5~Man City~0.739~1~Man City:0.739|Liverpool:0.204|Tottenham:0.031|Arsenal:0.016|Chelsea:0.012
+2022/23~10~Man City~0.7695~1~Man City:0.77|Liverpool:0.083|Arsenal:0.055|Tottenham:0.055|Chelsea:0.038
+2022/23~15~Man City~0.775~1~Man City:0.775|Arsenal:0.18|Liverpool:0.03|Tottenham:0.009
+2022/23~20~Man City~0.5555~1~Man City:0.556|Arsenal:0.442
+2022/23~25~Man City~0.5775~1~Man City:0.578|Arsenal:0.421
+2022/23~30~Man City~0.581~1~Man City:0.581|Arsenal:0.419
+2023/24~5~Man City~0.74~1~Man City:0.74|Arsenal:0.127|Liverpool:0.085|Brighton:0.023|Newcastle:0.019|Tottenham:0.005
+2023/24~10~Man City~0.623~1~Man City:0.623|Arsenal:0.193|Liverpool:0.103|Newcastle:0.042|Tottenham:0.024|Aston Villa:0.013
+2023/24~15~Man City~0.3395~2~Arsenal:0.382|Man City:0.34|Liverpool:0.219|Aston Villa:0.03|Newcastle:0.028
+2023/24~20~Man City~0.4335~1~Man City:0.434|Liverpool:0.397|Arsenal:0.125|Aston Villa:0.035|Tottenham:0.009
+2023/24~25~Man City~0.3155~2~Liverpool:0.425|Man City:0.316|Arsenal:0.257
+2023/24~30~Man City~0.201~3~Liverpool:0.403|Arsenal:0.396|Man City:0.201
+2024/25~5~Liverpool~0.106~3~Man City:0.485|Arsenal:0.388|Liverpool:0.106|Chelsea:0.011|Aston Villa:0.006
+2024/25~10~Liverpool~0.348~2~Man City:0.42|Liverpool:0.348|Arsenal:0.212|Chelsea:0.009|Tottenham:0.007
+2024/25~15~Liverpool~0.6595~1~Liverpool:0.66|Arsenal:0.191|Man City:0.092|Chelsea:0.056
+2024/25~20~Liverpool~0.7485~1~Liverpool:0.749|Arsenal:0.232|Man City:0.011
+2024/25~25~Liverpool~0.765~1~Liverpool:0.765|Arsenal:0.232
+2024/25~30~Liverpool~0.9875~1~Liverpool:0.988|Arsenal:0.013
+2025/26~5~Arsenal~0.253~2~Liverpool:0.626|Arsenal:0.253|Man City:0.054|Chelsea:0.023|Newcastle:0.014|Bournemouth:0.012|Tottenham:0.007|Crystal Palace:0.007
+2025/26~10~Arsenal~0.6105~1~Arsenal:0.611|Liverpool:0.187|Man City:0.135|Chelsea:0.031|Bournemouth:0.016
+2025/26~15~Arsenal~0.617~1~Arsenal:0.617|Man City:0.285|Aston Villa:0.037|Liverpool:0.031|Chelsea:0.016|Crystal Palace:0.005
+2025/26~20~Arsenal~0.785~1~Arsenal:0.785|Man City:0.189|Aston Villa:0.021
+2025/26~25~Arsenal~0.855~1~Arsenal:0.855|Man City:0.131|Aston Villa:0.011
+2025/26~30~Arsenal~0.948~1~Arsenal:0.948|Man City:0.052

@@ -1,0 +1,59 @@
+name: Update forecast
+
+# Checks for new Premier League results every 4 hours. When a result has come in, it re-runs the
+# model, adds a snapshot for each newly completed matchweek, rebuilds data.js and commits it.
+# The commit republishes the site on GitHub Pages. Idle runs change nothing and commit nothing.
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      rebuild_history:
+        description: "Recompute every matchweek snapshot from scratch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-forecast
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch results and fixture calendar
+        run: python3 tools/fetch_data.py
+
+      - name: Re-run model and update matchweek history
+        run: node tools/update_forecast.js ${{ inputs.rebuild_history && '--rebuild' || '' }}
+
+      - name: Rebuild app data
+        run: node build_data.js
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data data.js
+          if git diff --cached --quiet; then
+            echo "No new results - nothing to publish."
+            exit 0
+          fi
+          SUMMARY=$(node -e "const h=require('./data/forecast_history.json');const l=h.latest;const t=Object.entries(l.title).slice(0,3).map(([k,v])=>k+' '+(v*100).toFixed(1)+'%').join(', ');console.log(h.season+' after '+l.played+' matches (to '+l.through+'): '+t)")
+          git commit -m "Forecast update: $SUMMARY"
+          git push
+          echo "### $SUMMARY" >> "$GITHUB_STEP_SUMMARY"

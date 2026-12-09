@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Interactive, backtested Premier League 2026/27 title-probability model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M9 22V12l7 5 7-5v10' stroke='white' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Premier League 2026/27 — Title Probability Model</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4f3f0; --surface-1: #fcfcfb; --surface-2: #f0efec; --border: #e1dfda;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7974;
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #9a6dd7;
+  --seq-0: #f0efec; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95; --seq-7: #0d366b;
+  --grid: #e7e5e0; --draw: #d9d7d0; --accent-ink: #1c5cab; --on-seq-3: #0b0b0b; --on-seq-4: #fff; --on-seq-5: #fff; --on-seq-6: #fff; --on-seq-7: #fff; --good: #0ca30c; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --surface-2: #242422; --border: #33332f;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #a07ae0;
+    --seq-0: #242422; --seq-1: #104281; --seq-2: #184f95; --seq-3: #1c5cab; --seq-4: #256abf; --seq-5: #2a78d6; --seq-6: #5598e7; --seq-7: #9ec5f4;
+    --grid: #2c2c29; --draw: #4a4a45; --accent-ink: #86b6ef; --on-seq-3: #fff; --on-seq-4: #fff; --on-seq-5: #fff; --on-seq-6: #0b0b0b; --on-seq-7: #0b0b0b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--surface-0); color: var(--text-primary); }
+header { padding: 22px 28px 0; max-width: 1280px; margin: 0 auto; }
+header h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
+header .sub { color: var(--text-secondary); font-size: 13px; }
+nav { max-width: 1280px; margin: 14px auto 0; padding: 0 28px; display: flex; gap: 4px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+nav button { background: none; border: none; padding: 10px 14px; font: inherit; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+nav button.on { color: var(--text-primary); border-bottom-color: var(--text-primary); font-weight: 600; }
+main { max-width: 1280px; margin: 0 auto; padding: 20px 28px 60px; }
+.tab { display: none; } .tab.on { display: block; }
+.grid { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }
+.card h2 { font-size: 15px; margin: 0 0 4px; }
+.card h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+.card .note { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 10px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .k { font-size: 12px; color: var(--text-secondary); }
+.tile .v { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 12px; color: var(--text-muted); }
+label.ctl { display: block; margin: 10px 0 2px; font-size: 12.5px; color: var(--text-secondary); }
+label.ctl b { color: var(--text-primary); font-weight: 600; float: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--series-1); }
+select, button.btn { font: inherit; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary); }
+button.btn.primary { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); cursor: pointer; }
+button.btn { cursor: pointer; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--text-secondary); margin-left: 4px; vertical-align: 1px; }
+.tag.bt { color: var(--good); }
+.tag.nbt { color: var(--critical); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
+th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; position: sticky; top: 0; background: var(--surface-1); }
+th:first-child, td:first-child, th.l, td.l { text-align: left; }
+.tablewrap { overflow: auto; max-height: 620px; }
+.muted { color: var(--text-muted); }
+svg text { fill: var(--text-secondary); font-size: 12px; font-family: inherit; }
+svg .ink { fill: var(--text-primary); }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 280px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: 4px 0 8px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.prose { max-width: 820px; }
+.prose p, .prose li { color: var(--text-primary); }
+.prose code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+.adjrow { display: grid; grid-template-columns: 1fr 70px; gap: 6px; align-items: center; margin-top: 6px; }
+.status { font-size: 12px; color: var(--text-muted); margin-top: 8px; min-height: 18px; }
+.disclaimer { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.mw { margin-top: 14px; }
+.mw h4 { margin: 0 0 4px; font-size: 13px; display: flex; justify-content: space-between; color: var(--text-primary); }
+.mw h4 span { color: var(--text-muted); font-weight: 400; font-size: 12px; }
+.fx { display: grid; grid-template-columns: 118px minmax(120px,1fr) 34px minmax(120px,1fr) 190px 78px 150px 96px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--grid); font-size: 13px; }
+.fx .h { text-align: right; } .fx .when { color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.fx .vs { text-align: center; color: var(--text-muted); font-size: 12px; }
+.fx .xg, .fx .sw { color: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.fx.locked { background: var(--surface-2); }
+@media (max-width: 1000px) { .fx { grid-template-columns: 70px 1fr 24px 1fr; } .fx .xg, .fx .sw, .fx .wf { grid-column: span 2; } .fx .pbar { grid-column: 1 / -1; } }
+.pbar { display: flex; height: 18px; gap: 2px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.pbar div { border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
+.pbar .ph { background: var(--series-1); color: #fff; } .pbar .pd { background: var(--draw); color: var(--text-primary); } .pbar .pa { background: var(--series-2); color: #fff; }
+.wf { display: flex; gap: 3px; } .wf button { font: inherit; font-size: 11px; width: 28px; padding: 2px 0; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary); cursor: pointer; }
+.wf button.on { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.keyfx { display: grid; grid-template-columns: 1fr; gap: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 1000px) { .row2 { grid-template-columns: 1fr; } }
+
+/* ---------- app shell ---------- */
+.appbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface-1) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--border); }
+.appbar-in { max-width: 1280px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; gap: 18px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; white-space: nowrap; }
+.brand .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--series-1); display: grid; place-items: center; }
+.appbar nav { border: none; margin: 0; padding: 0; height: 56px; align-items: stretch; flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.appbar nav button { margin-bottom: 0; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.appbar nav button svg { width: 16px; height: 16px; flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+.chip.busy .dot { background: var(--series-1); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.hero { max-width: 1280px; margin: 0 auto; padding: 18px 28px 0; }
+.hero h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
+.hero .sub { color: var(--text-secondary); font-size: 13px; }
+main { padding-top: 16px; }
+.results { transition: opacity .2s; } .results.stale { opacity: .55; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.toolbar .spacer { flex: 1; }
+details.assump > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+details.assump > summary::-webkit-details-marker { display: none; }
+details.assump > summary .chev { transition: transform .2s; color: var(--text-muted); }
+details.assump[open] > summary .chev { transform: rotate(180deg); }
+aside { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto; scrollbar-width: thin; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text-primary); color: var(--surface-1); padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: all .25s; pointer-events: none; z-index: 30; }
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 900px) {
+  .appbar-in { padding: 0 16px; height: 52px; }
+  .appbar nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--surface-1); border-top: 1px solid var(--border); justify-content: space-around; z-index: 20; gap: 0; }
+  .appbar nav button { flex-direction: column; gap: 3px; font-size: 10.5px; padding: 8px 4px; border-bottom: none; border-top: 2px solid transparent; flex: 1; justify-content: center; min-width: 0; }
+  .appbar nav button.on { border-top-color: var(--text-primary); }
+  .appbar nav button svg { width: 20px; height: 20px; }
+  .appbar nav button .long { display: none; }
+  .appbar .chip { margin-left: auto; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .hero, main { padding-left: 16px; padding-right: 16px; }
+  aside { position: static; max-height: none; }
+  .tile .v { font-size: 21px; }
+}
+@media (min-width: 1381px) { .appbar nav button .short { display: none; } }
+@media (min-width: 901px) and (max-width: 1380px) { .appbar nav button .long { display: none; } }
+.grid > div, .grid > aside { min-width: 0; }
+.fx { grid-template-columns: 112px minmax(90px,1fr) 22px minmax(90px,1fr) minmax(150px,190px) 74px minmax(110px,150px) 92px !important; }
+@media (max-width: 900px) { .appbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface-1); } }
+@media (max-width: 1000px) { .fx { grid-template-columns: 1fr 1fr !important; row-gap: 4px; } .fx .when { grid-column: 1 / -1; } .fx .h { text-align: left; } .fx .vs { display: none; } .fx .pbar { grid-column: 1 / -1; } .fx .xg, .fx .sw, .fx .wf { grid-column: auto; } }
+@media (max-width: 520px) { .brand .name { display: none; } }
+</style>
+</head>
+<body>
+<div class="appbar"><div class="appbar-in">
+  <div class="brand"><span class="logo"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M7 24V10l9 6 9-6v14" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg></span><span class="name">Title Model 26/27</span></div>
+  <nav id="nav">
+    <button data-t="forecast" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Forecast</span></button>
+    <button data-t="fixtures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="long">Fixtures &amp; what-if</span><span class="short">Fixtures</span></button>
+    <button data-t="backtest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Backtest</span></button>
+    <button data-t="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span class="long">History 1992–2026</span><span class="short">History</span></button>
+    <button data-t="method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5"/></svg><span class="long">Methodology</span><span class="short">Method</span></button>
+    <button data-t="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="long">Data &amp; provenance</span><span class="short">Data</span></button>
+  </nav>
+  <span class="chip" id="chip"><span class="dot"></span><span id="chipTxt">Loading…</span></span>
+</div></div>
+<div class="hero">
+  <h1>Who wins the 2026/27 Premier League?</h1>
+  <div class="sub" id="subhead">A transparent, backtested title-probability model. Sports analytics — not betting advice.</div>
+</div>
+<main>
+
+<!-- ============ FORECAST ============ -->
+<section class="tab on" id="t-forecast">
+  <div class="grid">
+    <aside>
+      <details class="card assump" id="assump" open>
+        <summary><h2 style="margin:0">Assumptions</h2><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div style="height:6px"></div>
+        <p class="note">Defaults were chosen on 1994–2009 and tested on 2010–2026. <span class="tag bt">backtested</span> settings were scored historically; <span class="tag nbt">not backtested</span> ones are judgement calls.</p>
+        <label class="ctl">Recency half-life <span class="tag bt">backtested</span><b id="v-hl"></b></label>
+        <input type="range" id="hl" min="60" max="1095" step="15">
+        <label class="ctl">Look-back seasons <span class="tag bt">backtested</span><b id="v-lb"></b></label>
+        <input type="range" id="lb" min="1" max="2" step="1">
+        <label class="ctl">Shrinkage to prior (ridge) <span class="tag bt">backtested</span><b id="v-rd"></b></label>
+        <input type="range" id="rd" min="0" max="30" step="1">
+        <label class="ctl">Rating uncertainty (sd, log) <span class="tag bt">backtested</span><b id="v-sd"></b></label>
+        <input type="range" id="sd" min="0" max="0.3" step="0.01">
+        <label class="ctl">Promoted-club prior <span class="tag bt">backtested</span><b id="v-pr"></b></label>
+        <input type="range" id="pr" min="-0.6" max="0" step="0.05">
+        <label class="ctl">Home advantage <span class="tag bt">backtested</span><b id="v-ha"></b></label>
+        <select id="ha" style="width:100%"><option value="fit">Fitted from data</option><option value="0">None (0)</option><option value="0.1">Small (+0.10)</option><option value="0.25">Typical (+0.25)</option></select>
+        <label class="ctl">xG weight, 2026/27 matches <span class="tag nbt">not backtested</span><b id="v-xg"></b></label>
+        <input type="range" id="xg" min="0" max="1" step="0.05">
+        <label class="ctl">Simulations<b id="v-ns"></b></label>
+        <select id="ns" style="width:100%"><option>2000</option><option>5000</option><option selected>10000</option><option>20000</option><option>50000</option></select>
+        <h3>Manual team adjustment <span class="tag nbt">not backtested</span></h3>
+        <p class="note" style="margin:0">For information the data can't see (injuries, signings). +0.10 ≈ +5% goals for and −5% against.</p>
+        <div class="adjrow"><select id="adjTeam"></select><input type="number" id="adjVal" step="0.05" min="-0.5" max="0.5" value="0" style="font:inherit;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary)"></div>
+        <div id="adjList" class="note" style="margin-top:6px"></div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="run">Re-run</button><button class="btn" id="reset">Reset defaults</button></div>
+        <div class="status" id="status"></div>
+        <p class="note" style="margin-top:8px">The model re-runs automatically as you change settings. Your settings and what-ifs are remembered on this device.</p>
+      </details>
+    </aside>
+    <div>
+      <div class="toolbar"><span class="muted" style="font-size:12.5px" id="scenario"></span><span class="spacer"></span><button class="btn" id="copyCsv">Copy table (CSV)</button><button class="btn" id="dlCsv" hidden>Download CSV</button></div>
+      <div class="results" id="results">
+      <div class="tiles" id="tiles"></div>
+      <div class="card">
+        <h2>Title probability</h2>
+        <p class="note" id="titleNote"></p>
+        <div id="titleChart"></div>
+      </div>
+      <div class="card" id="raceCard" hidden>
+        <h2>Title race over time</h2>
+        <p class="note" id="raceNote"></p>
+        <div class="legend" id="raceLegend"></div>
+        <div id="raceChart"></div>
+      </div>
+      <div class="card">
+        <h2>Fixtures that decide the title</h2>
+        <p class="note">Remaining matches where the result moves a contender's title chances the most (difference between their title probability if the match is won vs. lost by the side that matters). Click H / D / A to lock a result and re-run.</p>
+        <div id="keyFx"></div>
+      </div>
+      <div class="card">
+        <h2>Projected points path</h2>
+        <p class="note">Actual points after each game so far, then the average simulated total through each remaining matchweek on the real fixture calendar. The dashed segment is projection.</p>
+        <div class="legend" id="pathLegend"></div>
+        <div id="pathChart"></div>
+      </div>
+      <div class="card">
+        <h2>Table now and projected</h2>
+        <p class="note">Current table from played matches. Rating = attack + defence on a log-goals scale (0 = league average). Run-in = average rating of the remaining opponents, adjusted for home/away (higher = harder). xPts = mean simulated final points.</p>
+        <div class="tablewrap" style="max-height:none"><table id="projTable"></table></div>
+      </div>
+      <div class="card">
+        <h2>Final-position distribution</h2>
+        <p class="note">Share of simulations in which each club finishes in each position. Stronger blue = more likely; hover any cell for the exact figure.</p>
+        <div id="heat" style="overflow-x:auto"></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIXTURES ============ -->
+<section class="tab" id="t-fixtures">
+  <div class="card">
+    <h2>Remaining fixtures, matchweeks 11–38</h2>
+    <p class="note" id="fxNote"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <select id="fxTeam"></select>
+      <label class="muted" style="font-size:12.5px">From MW <select id="fxFrom"></select></label>
+      <label class="muted" style="font-size:12.5px">to <select id="fxTo"></select></label>
+      <label style="font-size:12.5px"><input type="checkbox" id="fxKey"> Title-relevant only (swing ≥ 3 pts)</label>
+      <span style="flex:1"></span>
+      <span id="lockInfo" class="muted" style="font-size:12.5px"></span>
+      <button class="btn" id="clearLocks">Clear what-ifs</button>
+      <button class="btn primary" id="run2">Re-run with what-ifs</button>
+    </div>
+    <div class="legend" style="margin-top:10px"><span><i style="background:var(--series-1);height:10px"></i>Home win</span><span><i style="background:var(--draw);height:10px"></i>Draw</span><span><i style="background:var(--series-2);height:10px"></i>Away win</span><span>xG = model expected goals · Title swing = largest change in any contender's title chance between the best and worst result for them</span></div>
+    <div id="fxList"></div>
+  </div>
+</section>
+
+<!-- ============ BACKTEST ============ -->
+<section class="tab" id="t-backtest">
+  <div class="tiles" id="btTiles"></div>
+  <div class="row2">
+    <div class="card">
+      <h2>Brier score by checkpoint (lower is better)</h2>
+      <p class="note">Each point is the average over 32 seasons (1994/95–2025/26) of the multi-class Brier score of the title forecast made after <em>N</em> matchweeks.</p>
+      <div class="legend" id="btLegend"></div>
+      <div id="btChart"></div>
+    </div>
+    <div class="card">
+      <h2>Calibration</h2>
+      <p class="note">All 3,852 club-season-checkpoint title probabilities, binned. A well-calibrated model sits on the diagonal: things it calls 30% happen about 30% of the time.</p>
+      <div id="calChart"></div>
+      <table id="calTable" style="margin-top:8px"></table>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Season explorer</h2>
+    <p class="note">What the selected model said at the time, using only matches played up to that checkpoint plus the previous season.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <select id="exSeason"></select>
+      <select id="exMW"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option></select>
+    </div>
+    <div id="exChart"></div>
+  </div>
+  <div class="card">
+    <h2>Sensitivity &amp; model selection</h2>
+    <p class="note">Every configuration tried, with its average Brier score and champion log-loss on the selection era (1994/95–2009/10) and the held-out era (2010/11–2025/26). The default was picked by the selection-era Brier score only; the held-out column is the honest estimate.</p>
+    <div class="tablewrap"><table id="sensTable"></table></div>
+  </div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section class="tab" id="t-history">
+  <div class="tiles" id="hisTiles"></div>
+  <div class="card">
+    <h2>Champions' points</h2>
+    <p class="note">Final points of each champion and runner-up (22-team seasons 1992/93–1994/95 had 42 games).</p>
+    <div class="legend"><span><i style="background:var(--series-1)"></i>Champion</span><span><i style="background:var(--series-2)"></i>Runner-up</span></div>
+    <div id="hisChart"></div>
+  </div>
+  <div class="card">
+    <h2>Every season</h2>
+    <div class="tablewrap"><table id="hisTable"></table></div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="tab" id="t-method">
+  <div class="card prose">
+    <h2>How the model works</h2>
+    <p>The model answers one question: <em>given the matches played so far, how often does each club finish first if the rest of the season is played out many times?</em> It has two parts.</p>
+    <h3>1 · Team ratings (a weighted Poisson goals model)</h3>
+    <p>Each club gets an attack rating <code>att</code> and a defence rating <code>def</code>. Expected goals in a match are</p>
+    <p><code>home goals ~ Poisson(exp(c + h + att<sub>home</sub> − def<sub>away</sub>))</code><br><code>away goals ~ Poisson(exp(c + att<sub>away</sub> − def<sub>home</sub>))</code></p>
+    <p>where <code>c</code> is the league scoring level and <code>h</code> the home advantage. Ratings are fitted by maximum likelihood with three safeguards that make them defensible this early in a season:</p>
+    <ul>
+      <li><b>Recency weighting.</b> Each match is weighted by <code>0.5^(age / half-life)</code>. The default half-life is 730 days, so last season still counts for roughly 80% of a match played this week. That sounds slow, but the backtest consistently prefers it: club quality is persistent, and 10 games is a small, noisy sample.</li>
+      <li><b>Shrinkage (ridge prior).</b> Each rating is pulled toward a prior with the strength of ~6 pseudo-matches. Established clubs are pulled to league average (0); newly promoted clubs, which have no Premier League data, are pulled toward −0.25 on both attack and defence (a typical promoted side).</li>
+      <li><b>Goals, not points.</b> Ratings use scorelines, which carry more information than W/D/L. The "table-only" baseline in the backtest shows what is lost by ignoring them.</li>
+    </ul>
+    <h3>2 · Monte Carlo season simulation</h3>
+    <p>Remaining fixtures are every home/away pairing not yet played (a double round-robin is fully determined, so no fixture list is needed). For each simulated season the model:</p>
+    <ol>
+      <li>draws a perturbed copy of every rating (normal noise, sd 0.10) — this represents uncertainty in the ratings themselves and genuine in-season change, and is what stops the model being over-confident;</li>
+      <li>draws a scoreline for every remaining match from the two Poisson rates;</li>
+      <li>ranks the final table by points, then goal difference, then goals scored (Premier League tiebreakers), with a random draw for anything still tied.</li>
+    </ol>
+    <p>Title probability is the share of simulated seasons a club finishes first. Results are reproducible: the random generator is seeded.</p>
+    <p><b>Fixtures and what-ifs.</b> The official calendar is used to label each simulated match with its matchweek (for the points path and the fixture list) and to compute each club's run-in difficulty. Because ratings are held fixed within a simulated season, the <em>order</em> of fixtures does not change final-table probabilities. Match probabilities in the fixture list are simulated frequencies, so they include rating uncertainty. A locked what-if result is imposed by re-drawing that match's scoreline until it has the chosen outcome, so goal difference stays realistic. "Title swing" is computed from the same simulations: P(title | home win), P(title | draw) and P(title | away win) for every contender.</p>
+    <h3>Indicators deliberately used — and not used</h3>
+    <ul>
+      <li><b>Used:</b> goals for/against, opponent strength (built into the fit), home advantage, prior-season performance, promotion status, current points (the simulation starts from the real table).</li>
+      <li><b>Optional:</b> 2026/27 expected goals. xG is generally a better guide to future scoring than goals, but the source only has xG for this season, so its weight cannot be validated here. It defaults to 0 and is labelled "not backtested".</li>
+      <li><b>Not used:</b> betting odds (this is not a betting tool, and odds would make the model circular), wages/transfer spend, player-level data, and fixture congestion. These are real effects; leaving them out keeps the model fully reproducible from public results alone. Use the manual adjustment if you have a view.</li>
+    </ul>
+    <h3>How it was tested</h3>
+    <p>For each of 32 seasons (1994/95–2025/26) the model was re-run as if it were the time of the checkpoint — after 5, 10, 15, 20, 25 and 30 matchweeks — using only data available then (that season's matches so far and the previous season). Each forecast was scored against the actual champion with:</p>
+    <ul>
+      <li><b>Brier score</b> — sum over clubs of (probability − outcome)², 0 is perfect, 2 is the worst possible;</li>
+      <li><b>Log-loss</b> — −ln(probability given to the eventual champion), floored at 0.2%;</li>
+      <li><b>Favourite hit-rate</b> and <b>calibration</b> (do 30% calls come true ~30% of the time?).</li>
+    </ul>
+    <p>Two baselines show what the model adds: <em>leader-at-checkpoint</em> (100% on whoever is top, split if tied) and <em>table-only</em> (the same simulation but with every club rated equal, so only the current points gap matters).</p>
+    <p><b>Model selection.</b> Settings were compared on 1994/95–2009/10 only; the winner (half-life 730 days) is then reported on 2010/11–2025/26, which played no part in choosing it. Differences between nearby settings are small — the main gains come from using goals and a prior at all.</p>
+    <h3>Known limitations</h3>
+    <ul>
+      <li>"After N matchweeks" means the first N×10 matches by date, so postponements make a few clubs one game ahead or behind.</li>
+      <li>Independent Poisson scorelines slightly under-predict draws; this matters little for title races.</li>
+      <li>Ratings are static within a simulated season (apart from the random perturbation). Managerial changes, injuries and January signings are only captured through the uncertainty term or manual adjustments.</li>
+      <li>Outliers happen: at matchweek 10 of 2015/16 Leicester were given 0.1%. A model that never misses like that would be over-fitted.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section class="tab" id="t-data">
+  <div class="card prose" id="provenance"></div>
+</section>
+</main>
+<div id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+const D = window.EPL_DATA, M = window.EPLModel;
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem('eplTM:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('eplTM:' + k, JSON.stringify(v)); } catch (e) {} } };
+const SEL = 'hl730';
+const DEF = { halfLifeDays: 730, lookbackSeasons: 1, ridge: 6, ratingSd: 0.10, promotedAttack: -0.25, promotedDefence: -0.25, homeAdvOverride: null, xgWeight: 0, sims: 10000, seed: 2627 };
+let opts = Object.assign(JSON.parse(JSON.stringify(DEF)), store.get('opts', {})); let adjust = store.get('adjust', {}); let locked = store.get('locked', {});
+const pct = (p, d) => { if (p === 0) return '0%'; if (p < 0.001) return '<0.1%'; if (p > 0.999 && p < 1) return '>99.9%'; return (p * 100).toFixed(d == null ? (p < 0.1 ? 1 : 0) : d) + '%'; };
+const fmtDate = day => new Date(day * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// ---------- tooltip ----------
+const tip = $('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8); tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+function bindTips(root) { root.querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, el.getAttribute('data-tip'))); el.addEventListener('mouseleave', hideTip); }); }
+
+// ---------- tabs ----------
+const VIEWS = ['forecast', 'fixtures', 'backtest', 'history', 'method', 'data'];
+function show(view, push) {
+  if (!VIEWS.includes(view)) view = 'forecast';
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.t === view));
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + view));
+  if (push && location.hash.slice(1) !== view) { try { history.replaceState(null, '', '#' + view); } catch (e) { location.hash = view; } }
+  if (typeof onView === 'function') onView(view);
+  window.scrollTo({ top: 0 });
+}
+$('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.t, true); });
+addEventListener('hashchange', () => show(location.hash.slice(1), false));
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
+
+// ---------- horizontal bar chart ----------
+function hbars(el, rows, o) { // rows: [{label, value, tip, note}]
+  o = o || {}; const W = Math.max(320, el.clientWidth || 640), lw = o.labelW || 130, rowH = 26, vw = 64;
+  const H = rows.length * rowH + 8, max = o.max || Math.max(...rows.map(r => r.value), 1e-9);
+  const bw = W - lw - (o.textW || 150);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(o.aria || 'bar chart')}">`;
+  rows.forEach((r, i) => { const y = i * rowH + 4, w = Math.max(r.value > 0 ? 2 : 0, r.value / max * bw);
+    s += `<g data-tip="${esc(r.tip || '')}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>`;
+    s += `<text x="${lw - 10}" y="${y + 17}" text-anchor="end" class="ink">${esc(r.label)}</text>`;
+    s += `<rect x="${lw}" y="${y + 5}" width="${bw}" height="${rowH - 10}" rx="4" fill="var(--surface-2)"/>`;
+    if (w > 0) s += `<rect x="${lw}" y="${y + 5}" width="${w}" height="${rowH - 10}" rx="4" fill="var(--series-1)"/>`;
+    s += `<text x="${lw + w + 8}" y="${y + 17}" class="ink" style="font-variant-numeric:tabular-nums">${esc(r.text)}${r.note ? ` <tspan style="fill:var(--text-muted)">${esc(r.note)}</tspan>` : ''}</text></g>`; });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+}
+
+// ---------- current season ----------
+const CUR = D.seasons.length - 1, cur = D.seasons[CUR];
+const curTeams = Array.from(new Set(cur.matches.flatMap(m => [m.h, m.a]))).sort();
+const lastDay = Math.max(...cur.matches.map(m => m.day));
+const FH = D.forecastHistory, lastSnap = FH && FH.snapshots.length ? FH.snapshots[FH.snapshots.length - 1] : null;
+const mwNow = lastSnap ? lastSnap.mw : Math.floor(cur.matches.length / (curTeams.length / 2));
+$('subhead').textContent = `${cur.season} · forecast after matchweek ${mwNow} · ${cur.matches.length} matches played through ${fmtDate(lastDay)} · updated automatically when results come in · sports analytics, not betting advice`;
+
+// ---------- controls ----------
+const ctl = {
+  hl: ['halfLifeDays', v => v + ' days'], lb: ['lookbackSeasons', v => v], rd: ['ridge', v => v + ' matches'],
+  sd: ['ratingSd', v => (+v).toFixed(2)], pr: ['promotedAttack', v => (+v).toFixed(2)], xg: ['xgWeight', v => Math.round(v * 100) + '%']
+};
+function syncControls() {
+  for (const [id, [k, f]] of Object.entries(ctl)) { $(id).value = opts[k]; $('v-' + id).textContent = f(opts[k]); }
+  $('ha').value = opts.homeAdvOverride == null ? 'fit' : String(opts.homeAdvOverride);
+  $('ns').value = String(opts.sims); renderAdj();
+}
+for (const [id, [k, f]] of Object.entries(ctl)) $(id).addEventListener('input', () => { opts[k] = +$(id).value; if (k === 'promotedAttack') opts.promotedDefence = opts[k]; $('v-' + id).textContent = f(opts[k]); markDirty(); });
+$('ha').addEventListener('change', () => { opts.homeAdvOverride = $('ha').value === 'fit' ? null : +$('ha').value; markDirty(); });
+$('ns').addEventListener('change', () => { opts.sims = +$('ns').value; markDirty(); });
+$('adjTeam').innerHTML = curTeams.map(t => `<option>${esc(t)}</option>`).join('');
+$('adjTeam').addEventListener('change', () => { $('adjVal').value = adjust[$('adjTeam').value] || 0; });
+$('adjVal').addEventListener('change', () => { const v = Math.max(-0.5, Math.min(0.5, +$('adjVal').value || 0)); if (v) adjust[$('adjTeam').value] = v; else delete adjust[$('adjTeam').value]; renderAdj(); markDirty(); });
+function renderAdj() { const e = Object.entries(adjust); $('adjList').innerHTML = e.length ? 'Active: ' + e.map(([t, v]) => `${esc(t)} ${v > 0 ? '+' : ''}${v.toFixed(2)}`).join(', ') : 'No adjustments.'; }
+let dT; function markDirty() { $('status').textContent = 'Updating…'; clearTimeout(dT); dT = setTimeout(run, 350); }
+$('reset').addEventListener('click', () => { opts = JSON.parse(JSON.stringify(DEF)); adjust = {}; locked = {}; $('adjVal').value = 0; syncControls(); run(); toast('Defaults restored'); });
+$('run').addEventListener('click', run);
+
+// ---------- run ----------
+let last = null;
+// Simulations run in a Web Worker when the page is served (falls back to the main thread when opened from disk)
+let worker = null, reqId = 0;
+try { worker = new Worker('worker.js'); worker.onerror = e => { e.preventDefault && e.preventDefault(); worker = null; if (pending) runLocal(pending); }; } catch (e) { worker = null; }
+let pending = null;
+function busy(on) { $('chip').classList.toggle('busy', on); $('results').classList.toggle('stale', on); if (on) $('chipTxt').textContent = 'Simulating…'; }
+function run() {
+  store.set('opts', opts); store.set('adjust', adjust); store.set('locked', locked);
+  const payload = Object.assign({}, opts, { adjust, locked });
+  busy(true); $('status').textContent = 'Simulating…';
+  pending = payload; const id = ++reqId;
+  if (worker) {
+    worker.onmessage = e => { if (e.data.id !== reqId) return; pending = null; if (e.data.error) { $('status').textContent = 'Error: ' + e.data.error; busy(false); return; } done(e.data.f, e.data.ms); };
+    worker.postMessage({ id, opts: payload });
+  } else setTimeout(() => { if (id === reqId) runLocal(payload); }, 20);
+}
+function runLocal(payload) {
+  const t0 = performance.now(); pending = null;
+  const f = M.forecast(D.seasons, CUR, cur.matches.length, Object.assign({}, payload, { fixtures: D.fixtures, track: true }));
+  done(f, Math.round(performance.now() - t0));
+}
+function done(f, ms) {
+  last = f; renderForecast(f); busy(false);
+  const nL = Object.keys(locked).length, nA = Object.keys(adjust).length;
+  const changed = JSON.stringify(opts) !== JSON.stringify(DEF) || nA || nL;
+  const scen = changed ? 'Custom scenario' + (nL ? ` · ${nL} what-if result${nL > 1 ? 's' : ''}` : '') + (nA ? ` · ${nA} team adjustment${nA > 1 ? 's' : ''}` : '') : 'Default backtested settings';
+  $('status').textContent = `${opts.sims.toLocaleString()} seasons simulated in ${ms} ms · seed ${opts.seed}`;
+  $('scenario').textContent = scen; $('chipTxt').textContent = `${f.sim.teams[0].team} ${pct(f.sim.teams[0].title)} · data to ${fmtDate(lastDay)}`;
+}
+
+function isDefault() { return JSON.stringify(opts) === JSON.stringify(DEF) && !Object.keys(adjust).length && !Object.keys(locked).length; }
+function csvOf(f) {
+  const tb = M.table(f.played, f.teams), by = Object.fromEntries(f.sim.teams.map(t => [t.team, t]));
+  const q = v => /[,"]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+  return ['pos,club,played,won,drawn,lost,gf,ga,pts,rating,proj_pts,p_title,p_top4,p_relegation']
+    .concat(tb.map((r, i) => { const s = by[r.team]; return [i + 1, q(r.team), r.p, r.w, r.d, r.l, r.gf, r.ga, r.pts, s.net.toFixed(3), s.xPts.toFixed(2), s.title.toFixed(4), s.top4.toFixed(4), s.releg.toFixed(4)].join(','); })).join('\n') + '\n';
+}
+$('copyCsv').addEventListener('click', async () => { if (!last) return; try { await navigator.clipboard.writeText(csvOf(last)); toast('Forecast table copied as CSV'); } catch (e) { toast('Copy was blocked by the browser'); } });
+let downloads = null;
+(function waitClaude(n) { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { downloads = d; if (d) $('dlCsv').hidden = false; }).catch(() => {}); else if (n < 25) setTimeout(() => waitClaude(n + 1), 200); })(0);
+$('dlCsv').addEventListener('click', async () => { if (!downloads || !last) return; try { await downloads.save({ filename: 'epl-2026-27-title-forecast.csv', data: csvOf(last) }); } catch (e) { toast('Download not completed'); } });
+
+function renderRace() {
+  if (!FH || FH.snapshots.length < 2) return;
+  $('raceCard').hidden = false;
+  const snaps = FH.snapshots;
+  const peak = {}; snaps.forEach(sn => Object.entries(sn.title).forEach(([t, p]) => peak[t] = Math.max(peak[t] || 0, p)));
+  const clubs = Object.keys(peak).filter(t => peak[t] >= 0.05).sort((a, b) => (lastSnap.title[b] || 0) - (lastSnap.title[a] || 0)).slice(0, 4).sort();
+  const cols = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)'];
+  $('raceNote').textContent = `Title probability after each matchweek, using only the results available at that point (${snaps.length} snapshots, default settings; pp = percentage points). Clubs that reached at least 5% at some point are shown.`;
+  $('raceLegend').innerHTML = clubs.map((c, i) => `<span><i style="background:${cols[i]}"></i>${esc(c)}</span>`).join('');
+  const el = $('raceChart'), W = Math.max(360, el.clientWidth || 700), Hh = 280, m = { l: 44, r: 120, t: 10, b: 28 };
+  const x0 = snaps[0].mw, x1 = Math.max(snaps[snaps.length - 1].mw, x0 + 1), x = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), y = v => m.t + (1 - v) * (Hh - m.t - m.b);
+  let svg = `<svg width="${W}" height="${Hh}" role="img" aria-label="Title probability by matchweek">`;
+  for (let g = 0; g <= 1.0001; g += 0.25) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(g) + 4}" text-anchor="end">${Math.round(g * 100)}%</text>`;
+  snaps.forEach(sn => { if (snaps.length <= 20 || sn.mw % 2 === 0) svg += `<text x="${x(sn.mw)}" y="${Hh - 8}" text-anchor="middle">${sn.mw}</text>`; });
+  clubs.forEach((c, i) => { svg += `<path d="${snaps.map((sn, j) => (j ? 'L' : 'M') + x(sn.mw) + ' ' + y(sn.title[c] || 0)).join('')}" fill="none" stroke="${cols[i]}" stroke-width="2"/>`;
+    const sl = snaps[snaps.length - 1]; svg += `<circle cx="${x(sl.mw)}" cy="${y(sl.title[c] || 0)}" r="4.5" fill="${cols[i]}" stroke="var(--surface-1)" stroke-width="2"/>`; });
+  const ends = clubs.map(c => ({ n: c, v: lastSnap.title[c] || 0, y: y(lastSnap.title[c] || 0) + 4 })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  ends.forEach(e => svg += `<text x="${x(x1) + 10}" y="${e.y}" class="ink">${esc(e.n)} ${pct(e.v)}</text>`);
+  const stepW = (W - m.l - m.r) / Math.max(1, x1 - x0);
+  snaps.forEach(sn => svg += `<rect x="${x(sn.mw) - stepW / 2}" y="${m.t}" width="${stepW}" height="${Hh - m.t - m.b}" fill="transparent" data-tip="<b>After matchweek ${sn.mw}</b> (to ${esc(sn.through)})<br>${clubs.map(c => `${esc(c)}: ${pct(sn.title[c] || 0, 1)}`).join('<br>')}<br>Leader: ${esc(sn.leader)} ${sn.leaderPts} pts"/>`);
+  el.innerHTML = svg + '</svg>'; bindTips(el);
+}
+function deltaTxt(team, p) {
+  if (!FH || FH.snapshots.length < 2) return '';
+  const prev = FH.snapshots[FH.snapshots.length - 2], d = p - (prev.title[team] || 0);
+  if (Math.abs(d) < 0.0005) return ` · no change since MW${prev.mw}`;
+  return ` · ${d > 0 ? '▲' : '▼'} ${Math.abs(d * 100).toFixed(1)} pp since MW${prev.mw}`;
+}
+
+function renderForecast(f) {
+  const sim = f.sim, tb = M.table(f.played, f.teams), byTeam = Object.fromEntries(sim.teams.map(t => [t.team, t]));
+  const fav = sim.teams[0], second = sim.teams[1];
+  const leader = tb[0];
+  $('tiles').innerHTML = [
+    ['Favourite', fav.team, pct(fav.title) + ' title probability' + (isDefault() ? deltaTxt(fav.team, fav.title) : '')],
+    ['Closest challenger', second.team, pct(second.title) + (isDefault() ? deltaTxt(second.team, second.title) : '')],
+    ['Current leader', leader.team, `${leader.pts} pts from ${leader.p} games · lead ${leader.pts - tb[1].pts}`],
+    ['Winning total (median)', sim.winPts.p50 + ' pts', `80% range ${sim.winPts.p10}–${sim.winPts.p90}`],
+    ['Matches left', sim.remaining, `fitted home edge +${(Math.exp(f.fit.home) * 100 - 100).toFixed(0)}% goals`]
+  ].map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
+  const show = sim.teams.filter(t => t.title >= 0.0005);
+  const rest = sim.teams.length - show.length;
+  $('titleNote').textContent = `Share of ${opts.sims.toLocaleString()} simulated seasons each club finishes first.` + (rest ? ` ${rest} clubs won the title in fewer than 0.05% of simulations and are not shown.` : '');
+  hbars($('titleChart'), show.map(t => { const r = tb.find(x => x.team === t.team); return { label: t.team, value: t.title, text: pct(t.title), note: `· ${r.pts} pts now`,
+    tip: `<b>${esc(t.team)}</b><br>Title ${pct(t.title, 1)} · Top 4 ${pct(t.top4, 1)}<br>Now ${r.pts} pts (${r.gf - r.ga >= 0 ? '+' : ''}${r.gf - r.ga} GD) · projected ${t.xPts.toFixed(1)} pts` }; }), { max: Math.max(0.05, show[0].title), aria: 'Title probability by club' });
+
+  // table
+  const hasXg = tb.some(r => r.nx > 0);
+  const remBy = {}; f.sim.fixtures.slice().sort((a, b) => ((FX.get(a.h + '|' + a.a) || {}).utc || '').localeCompare((FX.get(b.h + '|' + b.a) || {}).utc || '')).forEach(fx => {
+    (remBy[fx.h] = remBy[fx.h] || []).push({ opp: fx.a, home: true }); (remBy[fx.a] = remBy[fx.a] || []).push({ opp: fx.h, home: false }); });
+  const runIn = t => { const L = remBy[t] || []; return L.reduce((a, g) => a + byTeam[g.opp].net + (g.home ? -f.fit.home / 2 : f.fit.home / 2), 0) / (L.length || 1); };
+  const rows = tb.map((r, i) => { const s = byTeam[r.team]; const nx = (remBy[r.team] || []).slice(0, 3).map(g => `${ab(g.opp)} (${g.home ? 'h' : 'a'})`).join(', '); const ri = runIn(r.team); return `<tr><td class="l">${i + 1}. ${esc(r.team)}${adjust[r.team] ? ' <span class="tag">adj</span>' : ''}</td><td>${r.p}</td><td>${r.w}-${r.d}-${r.l}</td><td>${r.gf}:${r.ga}</td><td>${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td><td><b>${r.pts}</b></td>${hasXg ? `<td>${r.xgf.toFixed(1)}:${r.xga.toFixed(1)}</td>` : ''}<td>${s.net >= 0 ? '+' : ''}${s.net.toFixed(2)}</td><td class="l muted" style="font-size:12px">${nx}</td><td>${ri >= 0 ? '+' : ''}${ri.toFixed(2)}</td><td>${s.xPts.toFixed(1)}</td><td><b>${pct(s.title)}</b></td><td>${pct(s.top4)}</td><td>${pct(s.releg)}</td></tr>`; });
+  $('projTable').innerHTML = `<thead><tr><th class="l">Club</th><th>P</th><th>W-D-L</th><th>Goals</th><th>GD</th><th>Pts</th>${hasXg ? '<th>xG</th>' : ''}<th>Rating</th><th class="l">Next 3</th><th>Run-in</th><th>xPts</th><th>Title</th><th>Top 4</th><th>Releg.</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+
+  renderRace();
+  // fixtures-based views
+  f.fxList = enrich(sim); renderKeyFx(f.fxList); renderPath(f); renderFixtures(f.fxList);
+
+  // heatmap
+  const order = sim.teams.slice().sort((a, b) => b.xPts - a.xPts), n = order.length;
+  const cw = 34, ch = 22, lw = 130, W = lw + n * cw + 4, H = 22 + n * ch;
+  const steps = ['--seq-0', '--seq-1', '--seq-2', '--seq-3', '--seq-4', '--seq-5', '--seq-6', '--seq-7'];
+  const stepOf = p => p < 0.005 ? 0 : Math.min(7, 1 + Math.floor(Math.sqrt(p) * 7));
+  const colorFor = p => `var(${steps[stepOf(p)]})`;
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Finishing position probability heatmap">`;
+  for (let c = 0; c < n; c++) s += `<text x="${lw + c * cw + cw / 2}" y="14" text-anchor="middle">${c + 1}</text>`;
+  order.forEach((t, r) => { s += `<text x="${lw - 10}" y="${22 + r * ch + 15}" text-anchor="end" class="ink">${esc(t.team)}</text>`;
+    t.pos.forEach((p, c) => { s += `<rect data-tip="<b>${esc(t.team)}</b> finishes ${c + 1}${['st', 'nd', 'rd'][c] || 'th'}: ${pct(p, 1)}" x="${lw + c * cw + 1}" y="${22 + r * ch + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${colorFor(p)}"/>`;
+      if (p >= 0.2) s += `<text x="${lw + c * cw + cw / 2}" y="${22 + r * ch + 15}" text-anchor="middle" style="fill:var(--on-seq-${stepOf(p)});font-size:11px;pointer-events:none">${Math.round(p * 100)}</text>`; }); });
+  $('heat').innerHTML = s + '</svg>'; bindTips($('heat'));
+}
+
+
+// ---------- fixtures, what-ifs, points path ----------
+const ABBR = { 'Arsenal': 'ARS', 'Aston Villa': 'AVL', 'Bournemouth': 'BOU', 'Brentford': 'BRE', 'Brighton': 'BHA', 'Chelsea': 'CHE', 'Coventry': 'COV', 'Crystal Palace': 'CRY', 'Everton': 'EVE', 'Fulham': 'FUL', 'Hull': 'HUL', 'Ipswich': 'IPS', 'Leeds': 'LEE', 'Liverpool': 'LIV', 'Man City': 'MCI', 'Man United': 'MUN', 'Newcastle': 'NEW', "Nott'm Forest": 'NFO', 'Sunderland': 'SUN', 'Tottenham': 'TOT' };
+const ab = t => ABBR[t] || t.slice(0, 3).toUpperCase();
+const FX = new Map(D.fixtures.map(f => [f.h + '|' + f.a, f]));
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const fmtWhen = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+const provisionalRound = {}; { const byR = {}; D.fixtures.forEach(f => (byR[f.round] = byR[f.round] || new Set()).add(f.utc)); for (const r in byR) provisionalRound[r] = byR[r].size === 1; }
+function enrich(sim) {
+  return sim.fixtures.map(fx => {
+    const cal = FX.get(fx.h + '|' + fx.a) || {}; let best = null;
+    for (const [club, v] of Object.entries(fx.cond)) { const vals = v.filter(x => x != null); if (vals.length < 2) continue;
+      const sw = Math.max(...vals) - Math.min(...vals); if (!best || sw > best.sw) best = { club, sw, v }; }
+    return Object.assign({}, fx, { utc: cal.utc, round: cal.round != null ? cal.round : fx.round, best });
+  }).sort((a, b) => (a.utc || '').localeCompare(b.utc || '') || a.h.localeCompare(b.h));
+}
+function fxRow(fx) {
+  const key = fx.h + '|' + fx.a, L = locked[key];
+  const seg = (cls, p, lab) => `<div class="${cls}" style="flex:${Math.max(p, 0.001)}">${p >= 0.14 ? Math.round(p * 100) + '%' : ''}</div>`;
+  const b = fx.best, swTxt = b && b.sw >= 0.005 ? `${esc(b.club)} ${Math.round(Math.min(...b.v.filter(x => x != null)) * 100)}–${Math.round(Math.max(...b.v.filter(x => x != null)) * 100)}%` : '<span class="muted">—</span>';
+  const swTip = b ? `<b>${esc(b.club)} title chance</b><br>if ${esc(fx.h)} win: ${b.v[0] == null ? 'n/a' : pct(b.v[0], 1)}<br>if draw: ${b.v[1] == null ? 'n/a' : pct(b.v[1], 1)}<br>if ${esc(fx.a)} win: ${b.v[2] == null ? 'n/a' : pct(b.v[2], 1)}` : '';
+  return `<div class="fx${L ? ' locked' : ''}"><div class="when">${fx.utc ? fmtWhen(fx.utc) : ''}</div><div class="h">${esc(fx.h)}</div><div class="vs">v</div><div>${esc(fx.a)}</div>
+    <div class="pbar" data-tip="<b>${esc(fx.h)} v ${esc(fx.a)}</b><br>Home ${pct(fx.pH, 1)} · Draw ${pct(fx.pD, 1)} · Away ${pct(fx.pA, 1)}${L ? '<br><i>locked what-if</i>' : ''}">${seg('ph', fx.pH)}${seg('pd', fx.pD)}${seg('pa', fx.pA)}</div>
+    <div class="xg">xG ${fx.xgH.toFixed(1)}–${fx.xgA.toFixed(1)}</div><div class="sw" data-tip="${swTip}">${swTxt}</div>
+    <div class="wf">${['H', 'D', 'A'].map(o => `<button data-k="${esc(key)}" data-o="${o}" class="${L === o ? 'on' : ''}" title="Lock ${o === 'H' ? 'home win' : o === 'D' ? 'draw' : 'away win'}">${o}</button>`).join('')}</div></div>`;
+}
+function bindLocks(root) {
+  root.querySelectorAll('.wf button').forEach(btn => btn.addEventListener('click', () => {
+    const k = btn.dataset.k, o = btn.dataset.o; if (locked[k] === o) delete locked[k]; else locked[k] = o; run(); }));
+}
+function renderKeyFx(list) {
+  const top = list.filter(f => f.best).sort((a, b) => b.best.sw - a.best.sw).slice(0, 8);
+  $('keyFx').innerHTML = top.map(f => `<div class="mw" style="margin-top:0"><div style="font-size:11.5px;color:var(--text-muted)">Matchweek ${f.round}</div>${fxRow(f)}</div>`).join('');
+  bindTips($('keyFx')); bindLocks($('keyFx'));
+}
+const fxSel = { team: '', from: 11, to: 38, key: false };
+$('fxTeam').innerHTML = '<option value="">All clubs</option>' + curTeams.map(t => `<option>${esc(t)}</option>`).join('');
+const rounds = Array.from(new Set(D.fixtures.map(f => f.round))).sort((a, b) => a - b);
+$('fxFrom').innerHTML = rounds.map(r => `<option>${r}</option>`).join(''); $('fxTo').innerHTML = rounds.map(r => `<option${r === rounds[rounds.length - 1] ? ' selected' : ''}>${r}</option>`).join('');
+fxSel.from = rounds[0]; fxSel.to = rounds[rounds.length - 1];
+['fxTeam', 'fxFrom', 'fxTo', 'fxKey'].forEach(id => $(id).addEventListener('change', () => { fxSel.team = $('fxTeam').value; fxSel.from = +$('fxFrom').value; fxSel.to = +$('fxTo').value; fxSel.key = $('fxKey').checked; if (last) renderFixtures(last.fxList); }));
+$('clearLocks').addEventListener('click', () => { locked = {}; run(); });
+$('run2').addEventListener('click', run);
+function renderFixtures(list) {
+  const nL = Object.keys(locked).length;
+  $('lockInfo').textContent = nL ? `${nL} what-if result${nL > 1 ? 's' : ''} locked` : 'No what-ifs locked';
+  $('fxNote').textContent = `${list.length} matches · kick-offs shown in your time zone (${TZ}) · probabilities from the current model run. Rounds marked "provisional" still show placeholder kick-off times until TV selections are announced.`;
+  const sel = list.filter(f => f.round >= fxSel.from && f.round <= fxSel.to && (!fxSel.team || f.h === fxSel.team || f.a === fxSel.team) && (!fxSel.key || (f.best && f.best.sw >= 0.03)));
+  const byR = {}; sel.forEach(f => (byR[f.round] = byR[f.round] || []).push(f));
+  const html = Object.keys(byR).sort((a, b) => a - b).map(r => { const fs = byR[r], d0 = new Date(fs[0].utc), d1 = new Date(fs[fs.length - 1].utc);
+    const range = d0.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + (d1.toDateString() !== d0.toDateString() ? ' – ' + d1.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ' ' + d0.getFullYear());
+    return `<div class="mw"><h4>Matchweek ${r} <span>${range}${provisionalRound[r] ? ' · provisional times' : ''}</span></h4>${fs.map(fxRow).join('')}</div>`; }).join('');
+  $('fxList').innerHTML = html || '<p class="muted">No fixtures match these filters.</p>';
+  bindTips($('fxList')); bindLocks($('fxList'));
+}
+function renderPath(f) {
+  const sim = f.sim; if (!sim.roundPts) return;
+  const contenders = sim.teams.filter(t => t.title >= 0.01).slice(0, 3).map(t => t.team).sort();
+  const colors = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)'];
+  const lastR = rounds[rounds.length - 1];
+  const series = contenders.map((team, ci) => {
+    const games = f.played.filter(m => m.h === team || m.a === team).sort((a, b) => a.day - b.day);
+    let c = 0; const act = [0]; games.forEach(m => { const gf = m.h === team ? m.hg : m.ag, ga = m.h === team ? m.ag : m.hg; c += gf > ga ? 3 : gf === ga ? 1 : 0; act.push(c); });
+    const proj = [[games.length, c]]; let cp = c; const rp = sim.roundPts[team];
+    for (let r = rounds[0]; r <= lastR; r++) { cp += rp[r] || 0; proj.push([r, cp]); }
+    return { team, color: colors[ci], act, proj };
+  });
+  $('pathLegend').innerHTML = series.map(se => `<span><i style="background:${se.color}"></i>${esc(se.team)}</span>`).join('');
+  const el = $('pathChart'), W = Math.max(360, el.clientWidth || 700), H = 300, m = { l: 40, r: 110, t: 10, b: 28 };
+  const ymax = Math.ceil((Math.max(...series.map(se => se.proj[se.proj.length - 1][1])) + 5) / 10) * 10;
+  const x = r => m.l + r / lastR * (W - m.l - m.r), y = v => m.t + (1 - v / ymax) * (H - m.t - m.b);
+  let svg = `<svg width="${W}" height="${H}" role="img" aria-label="Projected cumulative points by matchweek">`;
+  for (let g = 0; g <= ymax; g += 20) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
+  for (let r = 0; r <= lastR; r += 5) svg += `<text x="${x(r)}" y="${H - 8}" text-anchor="middle">${r === 0 ? 'MW' : r}</text>`;
+  svg += `<line x1="${x(series[0] ? series[0].act.length - 1 : 10)}" x2="${x(series[0] ? series[0].act.length - 1 : 10)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-muted)" stroke-dasharray="2 3"/><text x="${x(series[0] ? series[0].act.length - 1 : 10) + 4}" y="${m.t + 10}">today</text>`;
+  series.forEach(se => {
+    svg += `<path d="${se.act.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join('')}" fill="none" stroke="${se.color}" stroke-width="2"/>`;
+    svg += `<path d="${se.proj.map(([r, v], i) => (i ? 'L' : 'M') + x(r) + ' ' + y(v)).join('')}" fill="none" stroke="${se.color}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  });
+  const ends = series.map(se => ({ n: se.team, v: se.proj[se.proj.length - 1][1], y: y(se.proj[se.proj.length - 1][1]) + 4 })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  ends.forEach(e => svg += `<text x="${x(lastR) + 8}" y="${e.y}" class="ink">${esc(e.n)} ${e.v.toFixed(0)}</text>`);
+  for (let r = 1; r <= lastR; r++) { const rows = series.map(se => { const v = r < se.act.length ? se.act[r] : (se.proj.find(p => p[0] === r) || [])[1]; return v == null ? null : `${esc(se.team)}: ${v.toFixed(r < se.act.length ? 0 : 1)}${r < se.act.length ? '' : ' (proj.)'}`; }).filter(Boolean);
+    svg += `<rect x="${x(r) - (W - m.l - m.r) / lastR / 2}" y="${m.t}" width="${(W - m.l - m.r) / lastR}" height="${H - m.t - m.b}" fill="transparent" data-tip="<b>After matchweek ${r}</b><br>${rows.join('<br>')}"/>`; }
+  el.innerHTML = svg + '</svg>'; bindTips(el);
+}
+
+// ---------- backtest ----------
+const BT = D.backtest, cfg = BT.configs, mws = ['5', '10', '15', '20', '25', '30'];
+const selCfg = cfg[SEL];
+const avg = (c, i) => c ? mws.reduce((a, w) => a + c.mw[w][i], 0) / mws.length : NaN;
+$('btTiles').innerHTML = [
+  ['Held-out Brier (2010–26)', selCfg.era[1].toFixed(3), `table-only ${cfg.tableOnly.era[1].toFixed(3)} · leader ${cfg.leader.era[1].toFixed(3)}`],
+  ['Favourite won (MW10)', selCfg.mw['10'][3] + ' / 32', `leader at MW10 won ${cfg.leader.mw['10'][3]} / 32`],
+  ['Avg. prob. on champion (MW10)', pct(selCfg.mw['10'][2]), `table-only ${pct(cfg.tableOnly.mw['10'][2])}`],
+  ['Champion log-loss, all checkpoints', avg(selCfg, 1).toFixed(3), `table-only ${avg(cfg.tableOnly, 1).toFixed(3)}`]
+].map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+function lineChart(el, series, o) {
+  const W = Math.max(320, el.clientWidth || 560), H = 340, m = { l: 44, r: 96, t: 10, b: 30 };
+  const xs = o.x, ymax = o.ymax, x = i => m.l + i * (W - m.l - m.r) / (xs.length - 1), y = v => m.t + (1 - v / ymax) * (H - m.t - m.b);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(o.aria)}">`;
+  for (let g = 0; g <= ymax + 1e-9; g += o.ystep) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${y(g) + 4}" text-anchor="end">${g.toFixed(1)}</text>`;
+  xs.forEach((v, i) => s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">MW ${v}</text>`);
+  series.forEach(se => { s += `<path d="${se.vals.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join('')}" fill="none" stroke="${se.color}" stroke-width="2"/>`;
+    se.vals.forEach((v, i) => s += `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${se.color}" stroke="var(--surface-1)" stroke-width="2"/>`);
+  });
+  const ends = series.map(se => ({ n: se.name, y: y(se.vals[se.vals.length - 1]) + 4 })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  ends.forEach(e => s += `<text x="${x(xs.length - 1) + 10}" y="${e.y}" class="ink">${esc(e.n)}</text>`);
+  xs.forEach((v, i) => s += `<rect x="${x(i) - 20}" y="${m.t}" width="40" height="${H - m.t - m.b}" fill="transparent" data-tip="<b>After matchweek ${v}</b><br>${series.map(se => `${esc(se.name)}: ${se.vals[i].toFixed(3)}`).join('<br>')}"/>`);
+  el.innerHTML = s + '</svg>'; bindTips(el);
+}
+const btSeries = [
+  { name: 'Model', color: 'var(--series-1)', vals: mws.map(w => selCfg.mw[w][0]) },
+  { name: 'Table-only', color: 'var(--series-2)', vals: mws.map(w => cfg.tableOnly.mw[w][0]) },
+  { name: 'Leader', color: 'var(--series-3)', vals: mws.map(w => cfg.leader.mw[w][0]) }];
+$('btLegend').innerHTML = [['Model (selected)', '--series-1'], ['Table-only simulation', '--series-2'], ['Leader-at-checkpoint', '--series-3']].map(([n, c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join('');
+
+function calChart(el) {
+  const W = Math.min(460, Math.max(300, el.clientWidth || 400)), H = W, m = 54, sc = v => m + v * (W - 2 * m), sy = v => H - m - v * (H - 2 * m);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Calibration plot">`;
+  for (let g = 0; g <= 1.001; g += 0.25) s += `<line x1="${sc(0)}" x2="${sc(1)}" y1="${sy(g)}" y2="${sy(g)}" stroke="var(--grid)"/><text x="${m - 6}" y="${sy(g) + 4}" text-anchor="end">${g * 100}%</text><text x="${sc(g)}" y="${H - m + 16}" text-anchor="middle">${g * 100}%</text>`;
+  s += `<line x1="${sc(0)}" y1="${sy(0)}" x2="${sc(1)}" y2="${sy(1)}" stroke="var(--text-muted)" stroke-dasharray="4 4"/>`;
+  s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle">Predicted title probability</text><text transform="translate(14 ${H / 2}) rotate(-90)" text-anchor="middle">Observed champion rate</text>`;
+  BT.calibration.bins.forEach(([lo, hi, n, mp, w]) => { const ob = w / n; s += `<circle data-tip="<b>${pct(lo)}–${pct(hi)} bin</b><br>${n} forecasts · mean predicted ${pct(mp, 1)}<br>became champion: ${w} (${pct(ob, 1)})" cx="${sc(mp)}" cy="${sy(ob)}" r="${Math.max(5, Math.min(14, Math.sqrt(n)))}" fill="var(--series-1)" fill-opacity=".85" stroke="var(--surface-1)" stroke-width="2"/>`; });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+  $('calTable').innerHTML = '<thead><tr><th class="l">Predicted bin</th><th>Forecasts</th><th>Mean predicted</th><th>Observed</th></tr></thead><tbody>' + BT.calibration.bins.map(([lo, hi, n, mp, w]) => `<tr><td class="l">${pct(lo)}–${pct(hi)}</td><td>${n}</td><td>${pct(mp, 1)}</td><td>${pct(w / n, 1)} (${w})</td></tr>`).join('') + '</tbody>';
+}
+
+const seasonsBT = Array.from(new Set(BT.detail.map(r => r.s)));
+$('exSeason').innerHTML = seasonsBT.slice().reverse().map(s => `<option>${s}</option>`).join('');
+function renderExplorer() {
+  const s = $('exSeason').value, mw = +$('exMW').value, r = BT.detail.find(x => x.s === s && x.mw === mw);
+  const entries = Object.entries(r.probs).sort((a, b) => b[1] - a[1]);
+  if (!r.probs[r.champ]) entries.push([r.champ, r.pc]);
+  hbars($('exChart'), entries.map(([t, p]) => ({ label: t, value: p, text: pct(p), note: t === r.champ ? '★ eventual champion' : '', tip: `<b>${esc(t)}</b> · ${s} after MW${mw}: ${pct(p, 1)}${t === r.champ ? '<br>Won the title' : ''}` })), { max: 1, aria: 'Historical title probabilities' });
+}
+$('exSeason').addEventListener('change', renderExplorer); $('exMW').addEventListener('change', renderExplorer);
+
+const cfgLabels = { hl730: 'Selected: half-life 730d (all else default)', default: 'Starting point: half-life 180d, ridge 6, sd 0.10, promoted −0.25', hl90: 'half-life 90d', hl120: 'half-life 120d', hl270: 'half-life 270d', hl365: 'half-life 365d', hl540: 'half-life 540d',
+  hl365look2: 'half-life 365d, 2 look-back seasons', hl540look2: 'half-life 540d, 2 look-back seasons', hl365sd05: 'half-life 365d, sd 0.05', hl365ridge3: 'half-life 365d, ridge 3',
+  sd0: 'rating sd 0 (no uncertainty)', sd05: 'rating sd 0.05', sd15: 'rating sd 0.15', sd20: 'rating sd 0.20', ridge2: 'ridge 2', ridge15: 'ridge 15', ridge30: 'ridge 30',
+  promo0: 'promoted prior 0 (treated as average)', promo40: 'promoted prior −0.40', look2: '2 look-back seasons', home0: 'no home advantage',
+  tableOnly: 'Baseline: table-only (all clubs equal)', leader: 'Baseline: leader-at-checkpoint' };
+function renderSens() {
+  const rows = Object.entries(cfg).sort((a, b) => a[1].era[0] - b[1].era[0]);
+  $('sensTable').innerHTML = '<thead><tr><th class="l">Configuration (vs. 180-day starting point)</th><th>Brier 94–09<br><span class="muted">selection</span></th><th>Brier 10–26<br><span class="muted">held out</span></th><th>Log-loss 94–09</th><th>Log-loss 10–26</th><th>Fav. won @MW10</th></tr></thead><tbody>' +
+    rows.map(([k, c]) => `<tr${k === SEL ? ' style="font-weight:600"' : ''}><td class="l">${esc(cfgLabels[k] || k)}</td><td>${c.era[0].toFixed(3)}</td><td>${c.era[1].toFixed(3)}</td><td>${c.era[2].toFixed(3)}</td><td>${c.era[3].toFixed(3)}</td><td>${c.mw['10'][3]}/32</td></tr>`).join('') + '</tbody>';
+}
+
+// ---------- history ----------
+function renderHistory() {
+  const S = [{ season: '1992/93', champion: 'Man United', champ_pts: 84, runner_up: 'Aston Villa', runner_up_pts: 74, n_teams: 22, champ_gd: 36, leader_mw10: '—', champ_pos_mw10: null }].concat(D.summaries);
+  const withMW = D.summaries; const ledWon = withMW.filter(r => r.champ_pos_mw10 === 1).length;
+  const titles = {}; S.forEach(r => titles[r.champion] = (titles[r.champion] || 0) + 1);
+  const topClub = Object.entries(titles).sort((a, b) => b[1] - a[1]);
+  const margins = S.map(r => r.champ_pts - r.runner_up_pts);
+  $('hisTiles').innerHTML = [
+    ['Seasons', S.length, '1992/93 – 2025/26'],
+    ['Different champions', topClub.length, topClub.map(([t, n]) => `${t} ${n}`).join(' · ')],
+    ['Leader after MW10 won', `${ledWon} / ${withMW.length}`, pct(ledWon / withMW.length) + ' of seasons (1993/94 on)'],
+    ['Median winning margin', margins.slice().sort((a, b) => a - b)[Math.floor(margins.length / 2)] + ' pts', `closest: ${Math.min(...margins)} (2011/12, on goal difference)`]
+  ].map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join('');
+  // dot chart
+  const el = $('hisChart'), W = Math.max(600, el.clientWidth || 900), H = 240, m = { l: 36, r: 10, t: 10, b: 46 }, n = S.length;
+  const x = i => m.l + (i + 0.5) * (W - m.l - m.r) / n, y = v => m.t + (1 - (v - 60) / 45) * (H - m.t - m.b);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Champion and runner-up points by season">`;
+  for (let g = 60; g <= 105; g += 10) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
+  S.forEach((r, i) => { s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(r.runner_up_pts)}" y2="${y(r.champ_pts)}" stroke="var(--text-muted)" stroke-width="1.5"/>`;
+    s += `<circle cx="${x(i)}" cy="${y(r.runner_up_pts)}" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"/><circle cx="${x(i)}" cy="${y(r.champ_pts)}" r="5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>`;
+    s += `<rect x="${x(i) - 10}" y="${m.t}" width="20" height="${H - m.t - m.b}" fill="transparent" data-tip="<b>${r.season}</b><br>${esc(r.champion)} ${r.champ_pts} · ${esc(r.runner_up)} ${r.runner_up_pts}"/>`;
+    if (i % 3 === 0) s += `<text x="${x(i)}" y="${H - 26}" text-anchor="middle">${r.season.slice(2, 4)}/${r.season.slice(5)}</text>`; });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+  $('hisTable').innerHTML = '<thead><tr><th class="l">Season</th><th class="l">Champion</th><th>Pts</th><th>GD</th><th class="l">Runner-up</th><th>Pts</th><th>Margin</th><th class="l">Leader after MW10</th><th>Champion pos. @MW10</th></tr></thead><tbody>' +
+    S.slice().reverse().map(r => `<tr><td class="l">${r.season}</td><td class="l">${esc(r.champion)}</td><td>${r.champ_pts}</td><td>${r.champ_gd > 0 ? '+' : ''}${r.champ_gd}</td><td class="l">${esc(r.runner_up)}</td><td>${r.runner_up_pts}</td><td>${r.champ_pts - r.runner_up_pts}</td><td class="l">${esc(r.leader_mw10)}${r.leader_mw10_pts ? ' (' + r.leader_mw10_pts + ')' : ''}</td><td>${r.champ_pos_mw10 || '—'}</td></tr>`).join('') + '</tbody>';
+}
+
+// ---------- provenance ----------
+function renderProv() {
+  const P = D.provenance;
+  $('provenance').innerHTML = `<h2>Data &amp; provenance</h2>
+  <p>Last data refresh <b>${esc(P.retrieved)}</b>. Current-season data runs through <b>${esc(P.current_through)}</b> (${P.current_matches} matches, through matchweek ${mwNow}).${P.added_from_fixturedownload ? ` ${P.added_from_fixturedownload} of the most recent results come from fixturedownload.com because football-data.co.uk had not published them yet; they are replaced automatically once it does.` : ''}</p>
+  <p><b>How it stays current.</b> A scheduled GitHub Actions workflow checks both sources every few hours. When new results appear it re-runs the model with the default (backtested) settings, adds a snapshot for every newly completed matchweek to the title-race history, rebuilds this page and republishes it on GitHub Pages. If nothing changed, nothing is published.${P.score_mismatches && P.score_mismatches.length ? ` <b>Warning:</b> the two sources disagree on ${P.score_mismatches.length} score(s): ${esc(P.score_mismatches.join('; '))}.` : ''}</p>
+  <h3>Sources</h3><ul>${P.sources.map(s => `<li><b>${esc(s.what)}</b><br><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>${s.files ? `<br><span class="muted">${esc(s.files)}</span>` : ''}<br><span class="muted">${esc(s.notes)}</span></li>`).join('')}</ul>
+  <h3>What is embedded in this app</h3><ul>
+  <li>Match-level results for ${D.seasons.map(s => `${s.season} (${s.matches.length})`).join(', ')} — what the live model needs (current season + up to two look-back seasons).</li>
+  <li>Season summaries for 1993/94–2025/26 computed from the match files; 1992/93 champion row added from the official record.</li>
+  <li>Backtest output: per-season forecasts for the selected model at six checkpoints, summary metrics for ${Object.keys(D.backtest.configs).length} configurations, and calibration bins.</li></ul>
+  <h3>Integrity checks</h3><ul>${Object.entries(P.integrity).map(([k, v]) => `<li><code>${esc(k)}</code>: ${esc(v)}</li>`).join('')}
+  <li>The backtest is reproducible: running <code>node tools/backtest.js</code> on the full history regenerates identical numbers (seeded RNG). Spot-checked here for 2025/26 at MW 5, 10 and 30.</li></ul>
+  <h3>Licence</h3><p class="muted">${esc(P.license_note)}</p>
+  <p class="disclaimer">This is a statistical model for sports analytics and education. It is not betting advice and is not affiliated with the Premier League or any club.</p>`;
+}
+
+// ---------- init ----------
+if (matchMedia('(max-width: 900px)').matches) $('assump').open = false;
+syncControls(); run();
+const drawBT = () => { lineChart($('btChart'), btSeries, { x: mws, ymax: 1.4, ystep: 0.2, aria: 'Brier score by checkpoint' }); calChart($('calChart')); renderExplorer(); };
+renderSens(); renderProv();
+let drawn = { backtest: false, history: false };
+function onView(v) {
+  if (v === 'backtest' && !drawn.backtest) { drawn.backtest = true; drawBT(); }
+  if (v === 'history' && !drawn.history) { drawn.history = true; renderHistory(); }
+  if (v === 'fixtures' && last) renderFixtures(last.fxList);
+}
+show(location.hash.slice(1) || 'forecast', false);
+let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (last) renderForecast(last); if (drawn.backtest) drawBT(); if (drawn.history) renderHistory(); }, 150); });
+})();
+</script>
+</body>
+</html>

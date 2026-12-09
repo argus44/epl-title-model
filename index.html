@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f2a1d">
 <meta name="description" content="Interactive, backtested Premier League 2026/27 title-probability model.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M9 22V12l7 5 7-5v10' stroke='white' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Premier League 2026/27 — Title Probability Model</title>
@@ -138,6 +137,74 @@ aside { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: a
 @media (max-width: 900px) { .appbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface-1); } }
 @media (max-width: 1000px) { .fx { grid-template-columns: 1fr 1fr !important; row-gap: 4px; } .fx .when { grid-column: 1 / -1; } .fx .h { text-align: left; } .fx .vs { display: none; } .fx .pbar { grid-column: 1 / -1; } .fx .xg, .fx .sw, .fx .wf { grid-column: auto; } }
 @media (max-width: 520px) { .brand .name { display: none; } }
+
+/* ================= visual identity: floodlit pitch ================= */
+@font-face { font-family: "Big Shoulders Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/big-shoulders-display-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/source-sans-3-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --surface-0: #eef1ed; --surface-1: #ffffff; --surface-2: #e7ebe6; --border: #d6ddd5;
+  --text-primary: #15221a; --text-secondary: #4b5a50; --text-muted: #77857b; --grid: #e2e7e1; --draw: #d3d9d2;
+  --pitch: #0f2a1d; --pitch-2: #163a28; --chalk: #edf3ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --surface-0: #0a110d; --surface-1: #111a15; --surface-2: #19241d; --border: #26342b;
+    --text-primary: #e9efe9; --text-secondary: #b3c0b6; --text-muted: #85938a; --grid: #1e2a22; --draw: #3b4a40;
+    --pitch: #0d2318; --pitch-2: #133222; }
+}
+body { font-family: var(--body); font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+h1, h2, .card h2, .tile .v, .brand .name { font-family: var(--display); letter-spacing: 0.01em; }
+.card h2 { font-size: 23px; font-weight: 700; line-height: 1.1; margin-bottom: 6px; }
+.card h3 { font-family: var(--body); text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--text-primary); }
+.card { border-radius: 14px; box-shadow: none; }
+.tile { border-radius: 12px; }
+.tile .v { font-size: 34px; font-weight: 700; line-height: 1.05; margin: 2px 0; }
+.tile .k { font-size: 13px; }
+.brand .name { font-size: 22px; font-weight: 800; }
+.brand .logo { background: var(--pitch); }
+.appbar nav button { font-size: 14.5px; }
+.appbar nav button.on { border-bottom-color: var(--pitch); }
+@media (prefers-color-scheme: dark) { .appbar nav button.on { border-bottom-color: var(--chalk); } .brand .logo { background: #1f5c3a; } }
+button.btn.primary { background: var(--pitch); border-color: var(--pitch); color: var(--chalk); }
+@media (prefers-color-scheme: dark) { button.btn.primary { background: var(--chalk); border-color: var(--chalk); color: var(--pitch); } }
+:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; border-radius: 4px; }
+.hero h1 { font-size: 40px; font-weight: 800; line-height: 1; }
+body.on-forecast .hero { display: none; }
+
+/* --- the band: one bold element --- */
+.band { --text-primary: #edf3ee; --text-secondary: #b9c8bd; --text-muted: #8fa596; --grid: rgba(237,243,238,.09); --surface-1: #0f2a1d;
+  --series-1: #5c9eea; --series-2: #f07a49; --series-3: #2fc08b; --series-4: #b391ea;
+  background: radial-gradient(120% 140% at 85% 0%, var(--pitch-2) 0%, var(--pitch) 55%); color: var(--chalk);
+  border-radius: 18px; padding: 28px 30px 22px; margin-bottom: 22px; position: relative; overflow: hidden; }
+.band::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 90px, transparent 90px 180px); }
+.band::after { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%;
+  border: 2px solid rgba(237,243,238,.07); pointer-events: none; }
+.band-grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: end; }
+.band .kicker { font-size: 14px; color: var(--text-secondary); margin: 0 0 6px; }
+.band .who { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 9vw, 128px); line-height: .86; letter-spacing: -0.005em; margin: 0; color: var(--chalk); overflow-wrap: anywhere; }
+.band .odds { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; margin: 12px 0 8px; color: var(--chalk); }
+.band .odds small { font-family: var(--body); font-weight: 400; font-size: 17px; color: var(--text-secondary); margin-left: 6px; }
+.band .story { font-size: 15.5px; color: var(--text-secondary); max-width: 46ch; margin: 0; }
+.band .story b { color: var(--chalk); font-weight: 600; }
+.band .chart-wrap .legend { margin: 0 0 4px; }
+.band .chart-wrap .legend span { color: var(--text-secondary); }
+.band .chart-title { font-size: 14px; color: var(--text-secondary); margin: 0 0 4px; }
+.share { position: relative; margin-top: 24px; }
+.share-bar { display: flex; height: 40px; gap: 3px; }
+.share-bar > div { border-radius: 6px; display: flex; align-items: center; padding: 0 10px; overflow: hidden; white-space: nowrap;
+  font-weight: 600; font-size: 14px; color: #0b1a12; min-width: 0; }
+.share-bar > div.rest { background: rgba(237,243,238,.14); color: var(--chalk); }
+.share-cap { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-top: 7px; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 1000px) { .band-grid { grid-template-columns: 1fr; } .band { padding: 22px 18px 18px; border-radius: 14px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .share-bar > div { transition: flex-grow .5s cubic-bezier(.2,.7,.2,1); }
+}
 </style>
 </head>
 <body>
@@ -161,6 +228,25 @@ aside { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: a
 
 <!-- ============ FORECAST ============ -->
 <section class="tab on" id="t-forecast">
+  <div class="band" id="band" aria-live="polite">
+    <div class="band-grid">
+      <div>
+        <p class="kicker" id="bandKicker">Most likely champion, 2026/27</p>
+        <h1 class="who" id="bandWho">—</h1>
+        <p class="odds" id="bandOdds"></p>
+        <p class="story" id="bandStory"></p>
+      </div>
+      <div class="chart-wrap" id="raceCard" hidden>
+        <p class="chart-title" id="raceNote"></p>
+        <div class="legend" id="raceLegend"></div>
+        <div id="raceChart"></div>
+      </div>
+    </div>
+    <div class="share">
+      <div class="share-bar" id="shareBar" role="img" aria-label="Share of simulated seasons won by each club"></div>
+      <div class="share-cap"><span>Share of 10,000 simulated seasons each club wins</span><span id="shareMeta"></span></div>
+    </div>
+  </div>
   <div class="grid">
     <aside>
       <details class="card assump" id="assump" open>
@@ -200,12 +286,6 @@ aside { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: a
         <h2>Title probability</h2>
         <p class="note" id="titleNote"></p>
         <div id="titleChart"></div>
-      </div>
-      <div class="card" id="raceCard" hidden>
-        <h2>Title race over time</h2>
-        <p class="note" id="raceNote"></p>
-        <div class="legend" id="raceLegend"></div>
-        <div id="raceChart"></div>
       </div>
       <div class="card">
         <h2>Fixtures that decide the title</h2>
@@ -386,6 +466,7 @@ function show(view, push) {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.t === view));
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + view));
   if (push && location.hash.slice(1) !== view) { try { history.replaceState(null, '', '#' + view); } catch (e) { location.hash = view; } }
+  document.body.classList.toggle('on-forecast', view === 'forecast');
   if (typeof onView === 'function') onView(view);
   window.scrollTo({ top: 0 });
 }
@@ -403,7 +484,7 @@ function hbars(el, rows, o) { // rows: [{label, value, tip, note}]
     s += `<g data-tip="${esc(r.tip || '')}"><rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>`;
     s += `<text x="${lw - 10}" y="${y + 17}" text-anchor="end" class="ink">${esc(r.label)}</text>`;
     s += `<rect x="${lw}" y="${y + 5}" width="${bw}" height="${rowH - 10}" rx="4" fill="var(--surface-2)"/>`;
-    if (w > 0) s += `<rect x="${lw}" y="${y + 5}" width="${w}" height="${rowH - 10}" rx="4" fill="var(--series-1)"/>`;
+    if (w > 0) s += `<rect x="${lw}" y="${y + 5}" width="${w}" height="${rowH - 10}" rx="4" fill="${r.color || 'var(--series-1)'}"/>`;
     s += `<text x="${lw + w + 8}" y="${y + 17}" class="ink" style="font-variant-numeric:tabular-nums">${esc(r.text)}${r.note ? ` <tspan style="fill:var(--text-muted)">${esc(r.note)}</tspan>` : ''}</text></g>`; });
   el.innerHTML = s + '</svg>'; bindTips(el);
 }
@@ -480,20 +561,56 @@ let downloads = null;
 (function waitClaude(n) { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { downloads = d; if (d) $('dlCsv').hidden = false; }).catch(() => {}); else if (n < 25) setTimeout(() => waitClaude(n + 1), 200); })(0);
 $('dlCsv').addEventListener('click', async () => { if (!downloads || !last) return; try { await downloads.save({ filename: 'epl-2026-27-title-forecast.csv', data: csvOf(last) }); } catch (e) { toast('Download not completed'); } });
 
+const SERIES = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)'];
+function raceClubs() {
+  if (!FH || !FH.snapshots.length) return [];
+  const peak = {}; FH.snapshots.forEach(sn => Object.entries(sn.title).forEach(([t, p]) => peak[t] = Math.max(peak[t] || 0, p)));
+  return Object.keys(peak).filter(t => peak[t] >= 0.05).sort((a, b) => (lastSnap.title[b] || 0) - (lastSnap.title[a] || 0)).slice(0, 4).sort();
+}
+// Colour follows the club, never its rank: contenders get fixed slots in alphabetical order
+let COLOR_SET = null;
+function colorOf(team) {
+  if (!COLOR_SET) COLOR_SET = raceClubs();
+  const i = COLOR_SET.indexOf(team); return i >= 0 ? SERIES[i] : null;
+}
+function renderBand(f) {
+  const sim = f.sim, tb = M.table(f.played, f.teams), fav = sim.teams[0], second = sim.teams[1];
+  const dflt = isDefault();
+  const ppl = d => { const v = Math.abs(d * 100).toFixed(1); return `${v} percentage point${v === '1.0' ? '' : 's'}`; };
+  $('bandKicker').textContent = dflt ? `Most likely champion after matchweek ${mwNow}` : 'Most likely champion in your scenario';
+  $('bandWho').textContent = fav.team;
+  $('bandOdds').innerHTML = `${pct(fav.title)}<small>chance of winning the league</small>`;
+  const leader = tb[0], gap = leader.pts - tb[1].pts;
+  let story = leader.team === fav.team
+    ? `<b>${esc(leader.team)}</b> ${gap > 0 ? `are ${gap} point${gap === 1 ? '' : 's'} clear` : 'are level on points at the top'} after ${leader.p} games.`
+    : `<b>${esc(leader.team)}</b> lead the table on ${leader.pts} points, but the model rates ${esc(fav.team)} more likely to finish first.`;
+  if (dflt && FH && FH.snapshots.length >= 2) {
+    const prev = FH.snapshots[FH.snapshots.length - 2], d = fav.title - (prev.title[fav.team] || 0);
+    story += Math.abs(d) < 0.0005 ? ` Unchanged since matchweek ${prev.mw}.` : ` ${d > 0 ? 'Up' : 'Down'} ${ppl(d)} since matchweek ${prev.mw}.`;
+  }
+  story += ` <b>${esc(second.team)}</b> are next at ${pct(second.title)}. A typical title needs about ${sim.winPts.p50} points.`;
+  $('bandStory').innerHTML = story;
+  const top = sim.teams.filter(t => t.title >= 0.01), restP = Math.max(0, 1 - top.reduce((a, t) => a + t.title, 0));
+  $('shareBar').innerHTML = top.map(t => { const c = colorOf(t.team) || 'rgba(237,243,238,.55)';
+    return `<div style="flex:${t.title} 1 0;background:${c}" data-tip="<b>${esc(t.team)}</b> wins the title in ${pct(t.title, 1)} of simulated seasons">${t.title >= 0.12 ? `${esc(t.team)} ${pct(t.title)}` : t.title >= 0.04 ? esc(ab(t.team)) : ''}</div>`; }).join('')
+    + (restP > 0.002 ? `<div class="rest" style="flex:${restP} 1 0" data-tip="Every other club combined: ${pct(restP, 1)}">${restP >= 0.06 ? 'Rest' : ''}</div>` : '');
+  bindTips($('shareBar'));
+  $('shareMeta').textContent = `${dflt ? 'Default settings' : 'Your scenario'}, results to ${fmtDate(lastDay)}`;
+}
 function renderRace() {
   if (!FH || FH.snapshots.length < 2) return;
   $('raceCard').hidden = false;
   const snaps = FH.snapshots;
   const peak = {}; snaps.forEach(sn => Object.entries(sn.title).forEach(([t, p]) => peak[t] = Math.max(peak[t] || 0, p)));
-  const clubs = Object.keys(peak).filter(t => peak[t] >= 0.05).sort((a, b) => (lastSnap.title[b] || 0) - (lastSnap.title[a] || 0)).slice(0, 4).sort();
-  const cols = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)'];
-  $('raceNote').textContent = `Title probability after each matchweek, using only the results available at that point (${snaps.length} snapshots, default settings; pp = percentage points). Clubs that reached at least 5% at some point are shown.`;
+  const clubs = raceClubs(); const cols = clubs.map(colorOf);
+  $('raceNote').textContent = 'Title chances after each matchweek, using only results known at the time';
   $('raceLegend').innerHTML = clubs.map((c, i) => `<span><i style="background:${cols[i]}"></i>${esc(c)}</span>`).join('');
-  const el = $('raceChart'), W = Math.max(360, el.clientWidth || 700), Hh = 280, m = { l: 44, r: 120, t: 10, b: 28 };
+  const el = $('raceChart'), W = Math.max(300, el.clientWidth || 560), Hh = 230, m = { l: 40, r: 108, t: 8, b: 26 };
   const x0 = snaps[0].mw, x1 = Math.max(snaps[snaps.length - 1].mw, x0 + 1), x = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), y = v => m.t + (1 - v) * (Hh - m.t - m.b);
   let svg = `<svg width="${W}" height="${Hh}" role="img" aria-label="Title probability by matchweek">`;
   for (let g = 0; g <= 1.0001; g += 0.25) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(g) + 4}" text-anchor="end">${Math.round(g * 100)}%</text>`;
-  snaps.forEach(sn => { if (snaps.length <= 20 || sn.mw % 2 === 0) svg += `<text x="${x(sn.mw)}" y="${Hh - 8}" text-anchor="middle">${sn.mw}</text>`; });
+  const every = Math.max(1, Math.ceil(snaps.length * 26 / (W - m.l - m.r)));
+  snaps.forEach(sn => { if (sn.mw % every === 0 || sn.mw === snaps[snaps.length - 1].mw) svg += `<text x="${x(sn.mw)}" y="${Hh - 8}" text-anchor="middle">${sn.mw}</text>`; });
   clubs.forEach((c, i) => { svg += `<path d="${snaps.map((sn, j) => (j ? 'L' : 'M') + x(sn.mw) + ' ' + y(sn.title[c] || 0)).join('')}" fill="none" stroke="${cols[i]}" stroke-width="2"/>`;
     const sl = snaps[snaps.length - 1]; svg += `<circle cx="${x(sl.mw)}" cy="${y(sl.title[c] || 0)}" r="4.5" fill="${cols[i]}" stroke="var(--surface-1)" stroke-width="2"/>`; });
   const ends = clubs.map(c => ({ n: c, v: lastSnap.title[c] || 0, y: y(lastSnap.title[c] || 0) + 4 })).sort((a, b) => a.y - b.y);
@@ -515,8 +632,6 @@ function renderForecast(f) {
   const fav = sim.teams[0], second = sim.teams[1];
   const leader = tb[0];
   $('tiles').innerHTML = [
-    ['Favourite', fav.team, pct(fav.title) + ' title probability' + (isDefault() ? deltaTxt(fav.team, fav.title) : '')],
-    ['Closest challenger', second.team, pct(second.title) + (isDefault() ? deltaTxt(second.team, second.title) : '')],
     ['Current leader', leader.team, `${leader.pts} pts from ${leader.p} games · lead ${leader.pts - tb[1].pts}`],
     ['Winning total (median)', sim.winPts.p50 + ' pts', `80% range ${sim.winPts.p10}–${sim.winPts.p90}`],
     ['Matches left', sim.remaining, `fitted home edge +${(Math.exp(f.fit.home) * 100 - 100).toFixed(0)}% goals`]
@@ -524,7 +639,7 @@ function renderForecast(f) {
   const show = sim.teams.filter(t => t.title >= 0.0005);
   const rest = sim.teams.length - show.length;
   $('titleNote').textContent = `Share of ${opts.sims.toLocaleString()} simulated seasons each club finishes first.` + (rest ? ` ${rest} clubs won the title in fewer than 0.05% of simulations and are not shown.` : '');
-  hbars($('titleChart'), show.map(t => { const r = tb.find(x => x.team === t.team); return { label: t.team, value: t.title, text: pct(t.title), note: `· ${r.pts} pts now`,
+  hbars($('titleChart'), show.map(t => { const r = tb.find(x => x.team === t.team); return { label: t.team, value: t.title, color: colorOf(t.team) || 'var(--text-muted)', text: pct(t.title), note: `· ${r.pts} pts now`,
     tip: `<b>${esc(t.team)}</b><br>Title ${pct(t.title, 1)} · Top 4 ${pct(t.top4, 1)}<br>Now ${r.pts} pts (${r.gf - r.ga >= 0 ? '+' : ''}${r.gf - r.ga} GD) · projected ${t.xPts.toFixed(1)} pts` }; }), { max: Math.max(0.05, show[0].title), aria: 'Title probability by club' });
 
   // table
@@ -535,7 +650,7 @@ function renderForecast(f) {
   const rows = tb.map((r, i) => { const s = byTeam[r.team]; const nx = (remBy[r.team] || []).slice(0, 3).map(g => `${ab(g.opp)} (${g.home ? 'h' : 'a'})`).join(', '); const ri = runIn(r.team); return `<tr><td class="l">${i + 1}. ${esc(r.team)}${adjust[r.team] ? ' <span class="tag">adj</span>' : ''}</td><td>${r.p}</td><td>${r.w}-${r.d}-${r.l}</td><td>${r.gf}:${r.ga}</td><td>${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td><td><b>${r.pts}</b></td>${hasXg ? `<td>${r.xgf.toFixed(1)}:${r.xga.toFixed(1)}</td>` : ''}<td>${s.net >= 0 ? '+' : ''}${s.net.toFixed(2)}</td><td class="l muted" style="font-size:12px">${nx}</td><td>${ri >= 0 ? '+' : ''}${ri.toFixed(2)}</td><td>${s.xPts.toFixed(1)}</td><td><b>${pct(s.title)}</b></td><td>${pct(s.top4)}</td><td>${pct(s.releg)}</td></tr>`; });
   $('projTable').innerHTML = `<thead><tr><th class="l">Club</th><th>P</th><th>W-D-L</th><th>Goals</th><th>GD</th><th>Pts</th>${hasXg ? '<th>xG</th>' : ''}<th>Rating</th><th class="l">Next 3</th><th>Run-in</th><th>xPts</th><th>Title</th><th>Top 4</th><th>Releg.</th></tr></thead><tbody>${rows.join('')}</tbody>`;
 
-  renderRace();
+  renderBand(f); renderRace();
   // fixtures-based views
   f.fxList = enrich(sim); renderKeyFx(f.fxList); renderPath(f); renderFixtures(f.fxList);
 

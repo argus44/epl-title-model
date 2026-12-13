@@ -1,12 +1,12 @@
 {
-  "retrieved": "2026-12-13T04:11Z",
-  "current_through": "2026-12-12",
-  "current_matches": 144,
+  "retrieved": "2026-12-13T21:25Z",
+  "current_through": "2026-12-13",
+  "current_matches": 149,
   "sources": [
     {
-      "what": "Match results 1993/94\u20132026/27 (date, teams, full-time goals)",
+      "what": "Match results 1993/94–2026/27 (date, teams, full-time goals)",
       "url": "https://www.football-data.co.uk/englandm.php",
-      "files": "https://www.football-data.co.uk/mmz4281/{9394\u20262627}/E0.csv",
+      "files": "https://www.football-data.co.uk/mmz4281/{9394…2627}/E0.csv",
       "notes": "34 season files, 12,804 matches. 1992/93 has no match file there, so it appears only as a champion row (Man United, 84 pts) and is excluded from modelling."
     },
     {
@@ -38,7 +38,8 @@
   "license_note": "football-data.co.uk data is free for personal/non-commercial use; check their terms before redistribution.",
   "season": "2026/27",
   "added_from_fixturedownload": 4,
-  "fixtures_retrieved": "2026-12-13T04:11Z",
+  "fixtures_retrieved": "2026-12-13T21:25Z",
   "score_mismatches": [],
-  "unmatched_names": []
+  "unmatched_names": [],
+  "added_from_espn": 5
 }

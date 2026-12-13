@@ -23,6 +23,14 @@ HIST = os.path.join(DATA, "history.json")
 FIX = os.path.join(DATA, "fixtures.json")
 FD = "https://www.football-data.co.uk/mmz4281/{code}/E0.csv"
 FX = "https://fixturedownload.com/feed/json/epl-{year}"
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates={ymd}"
+# ESPN club names (display or short) -> football-data names
+ESPN_NAME = {"Nottm Forest": "Nott'm Forest", "Nottingham Forest": "Nott'm Forest", "C Palace": "Crystal Palace", "Man Utd": "Man United",
+             "Manchester United": "Man United", "Manchester City": "Man City", "Spurs": "Tottenham", "Tottenham Hotspur": "Tottenham",
+             "AFC Bournemouth": "Bournemouth", "Brighton & Hove Albion": "Brighton", "Newcastle United": "Newcastle", "Leeds United": "Leeds",
+             "Ipswich Town": "Ipswich", "Hull City": "Hull", "Coventry City": "Coventry", "West Ham United": "West Ham",
+             "Wolverhampton Wanderers": "Wolves", "Leicester City": "Leicester", "Sheffield United": "Sheffield United",
+             "Luton Town": "Luton", "Norwich City": "Norwich", "Stoke City": "Stoke", "Cardiff City": "Cardiff", "Swansea City": "Swansea"}
 UA = {"User-Agent": "epl-title-model/1.0 (+https://github.com)"}
 # fixturedownload club names -> football-data names
 NAME = {"Man Utd": "Man United", "Spurs": "Tottenham", "Nottingham Forest": "Nott'm Forest", "Newcastle United": "Newcastle",
@@ -147,6 +155,58 @@ def main():
         print(f"calendar: {len(remaining)} fixtures remaining; {added} result(s) added from fixturedownload")
     except Exception as e:
         print("calendar not updated:", e, file=sys.stderr)
+
+    # ---- ESPN scoreboard: fastest source; fills results neither of the others has posted yet ----
+    try:
+        if cur["matches"]:
+            teams = {m["h"] for m in cur["matches"]} | {m["a"] for m in cur["matches"]}
+            have = {(m["h"], m["a"]): m for m in cur["matches"]}
+            last_day = max(m["day"] for m in cur["matches"])
+            fd_days = [m["day"] for m in cur["matches"] if m.get("src") is None]
+            # re-check everything since football-data's last result (max 14 days back) so faster-source scores get cross-checked
+            start = max(last_day - 14, (max(fd_days) if fd_days else last_day) - 1)
+            today_day = epoch_day(today.year, today.month, today.day) + 1
+            added_e, checked, problems = 0, 0, []
+            for dday in range(start, today_day + 1):
+                d = date(1970, 1, 1).toordinal() + dday
+                ymd = date.fromordinal(d).strftime("%Y%m%d")
+                j = json.loads(get(ESPN.format(ymd=ymd), tries=2))
+                for e in j.get("events", []):
+                    c = e["competitions"][0]
+                    if c["status"]["type"].get("name") != "STATUS_FULL_TIME":
+                        continue
+                    side = {x["homeAway"]: x for x in c["competitors"]}
+                    def nm(x):
+                        for k in (x["team"].get("shortDisplayName"), x["team"].get("displayName"), x["team"].get("name")):
+                            k2 = ESPN_NAME.get(k, k)
+                            if k2 in teams:
+                                return k2
+                        return None
+                    h, a = nm(side["home"]), nm(side["away"])
+                    if not h or not a:
+                        problems.append(f"unmatched ESPN names: {side['home']['team'].get('displayName')} v {side['away']['team'].get('displayName')}")
+                        continue
+                    hs, as_ = int(side["home"]["score"]), int(side["away"]["score"])
+                    if (h, a) in have:
+                        checked += 1
+                        m = have[(h, a)]
+                        if (m["hg"], m["ag"]) != (hs, as_):
+                            problems.append(f"{h} v {a}: stored {m['hg']}-{m['ag']} vs ESPN {hs}-{as_}")
+                        continue
+                    dt = datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
+                    cur["matches"].append({"day": epoch_day(dt.year, dt.month, dt.day), "h": h, "a": a, "hg": hs, "ag": as_, "src": "espn"})
+                    have[(h, a)] = cur["matches"][-1]
+                    added_e += 1
+            cur["matches"].sort(key=lambda m: (m["day"], m["h"]))
+            for x in problems:
+                print("WARNING", x, file=sys.stderr)
+            if fx_doc:
+                fx_doc["fixtures"] = [f for f in fx_doc["fixtures"] if (f["h"], f["a"]) not in have]
+                fx_doc["score_mismatches"] = fx_doc.get("score_mismatches", []) + [p for p in problems if " vs ESPN " in p]
+                fx_doc["added_from_espn"] = added_e
+            print(f"ESPN: {added_e} result(s) added, {checked} cross-checked, {len(problems)} problem(s)")
+    except Exception as e:
+        print("ESPN not used:", e, file=sys.stderr)
 
     os.makedirs(DATA, exist_ok=True)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")

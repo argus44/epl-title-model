@@ -4,15 +4,20 @@
   "current_matches": 144,
   "sources": [
     {
-      "what": "Match results 1993/94–2026/27 (date, teams, full-time goals)",
+      "what": "Match results 1993/94\u20132026/27 (date, teams, full-time goals)",
       "url": "https://www.football-data.co.uk/englandm.php",
-      "files": "https://www.football-data.co.uk/mmz4281/{9394…2627}/E0.csv",
+      "files": "https://www.football-data.co.uk/mmz4281/{9394\u20262627}/E0.csv",
       "notes": "34 season files, 12,804 matches. 1992/93 has no match file there, so it appears only as a champion row (Man United, 84 pts) and is excluded from modelling."
     },
     {
       "what": "2026/27 fixture calendar (round, kick-off time in UTC, home, away) for the 280 remaining matches",
       "url": "https://fixturedownload.com/feed/json/epl-2026",
       "notes": "Retrieved 2026-11-17. Verified: its 100 completed results match the football-data.co.uk scores exactly, and its 280 open fixtures are exactly the home/away pairings not yet played (10 per round, 28 per club). Rounds where every match shares one kick-off time are placeholders until TV selections are announced; dates and times can move (TV picks, cup ties, postponements)."
+    },
+    {
+      "what": "Same-day results (fallback)",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard",
+      "notes": "Public ESPN scoreboard. Used only for full-time results neither other source has posted yet, and to cross-check recent scores. Club names are mapped to football-data names; unmatched names are skipped and reported."
     },
     {
       "what": "2026/27 expected goals (HxG/AxG columns)",

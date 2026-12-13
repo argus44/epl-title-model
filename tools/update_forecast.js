@@ -89,6 +89,7 @@ prov.current_through = iso(played[played.length - 1].day);
 prov.current_matches = played.length;
 prov.season = cur.season;
 prov.added_from_fixturedownload = played.filter(m => m.src === 'fd2').length;
+prov.added_from_espn = played.filter(m => m.src === 'espn').length;
 if (fx) { prov.fixtures_retrieved = fx.retrieved; prov.score_mismatches = fx.score_mismatches || []; prov.unmatched_names = fx.unmatched_names || []; }
 fs.writeFileSync(DATA('provenance.json'), JSON.stringify(prov, null, 2));
 console.log(changed ? 'forecast history updated' : 'no new results', `| ${played.length} matches, latest through ${prov.current_through}`);

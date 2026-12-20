@@ -1,11 +1,13 @@
 name: Update forecast
 
-# Checks for new Premier League results every 4 hours. When a result has come in, it re-runs the
-# model, adds a snapshot for each newly completed matchweek, rebuilds data.js and commits it.
-# The commit republishes the site on GitHub Pages. Idle runs change nothing and commit nothing.
+# Match-aware schedule. Every 30 minutes a quick check (tools/should_run.py) looks at the fixture
+# calendar: if a match finished recently and its result isn't in yet, or it is the daily catch-up
+# slot (06:00 UTC), the update runs. Otherwise the job stops after a few seconds.
+# An update re-runs the model, adds a snapshot for each newly completed matchweek, rebuilds data.js
+# and commits it; the commit republishes the site on GitHub Pages. Idle runs commit nothing.
 on:
   schedule:
-    - cron: "17 */4 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       rebuild_history:
@@ -27,24 +29,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Are any results due?
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; echo "manual run"; else python3 tools/should_run.py; fi
+
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
 
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
         with:
           node-version: "20"
 
       - name: Fetch results and fixture calendar
+        if: steps.gate.outputs.run == 'true'
         run: python3 tools/fetch_data.py
 
       - name: Re-run model and update matchweek history
+        if: steps.gate.outputs.run == 'true'
         run: node tools/update_forecast.js ${{ inputs.rebuild_history && '--rebuild' || '' }}
 
       - name: Rebuild app data
+        if: steps.gate.outputs.run == 'true'
         run: node build_data.js
 
       - name: Commit if anything changed
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

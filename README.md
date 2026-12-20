@@ -4,7 +4,9 @@ Interactive, backtested title-probability model that updates itself as results c
 **Sports analytics, not betting advice.**
 
 ## How it stays live
-`.github/workflows/update-forecast.yml` runs every 4 hours (and on demand from the Actions tab):
+`.github/workflows/update-forecast.yml` follows the fixture calendar. Every 30 minutes, `tools/should_run.py` checks
+whether a match kicked off between 1¾ and 12 hours ago without a result yet; if so (or in the daily 06:00 UTC
+catch-up slot) the update runs, otherwise the job stops after a few seconds. Manual runs from the Actions tab always run:
 
 1. `tools/fetch_data.py` downloads results from football-data.co.uk (all seasons since 1993/94, cached)
    and the fixture calendar from fixturedownload.com. Results fixturedownload has but football-data

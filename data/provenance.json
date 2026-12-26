@@ -1,7 +1,7 @@
 {
-  "retrieved": "2026-12-22T02:04Z",
-  "current_through": "2026-12-21",
-  "current_matches": 160,
+  "retrieved": "2026-12-26T15:14Z",
+  "current_through": "2026-12-26",
+  "current_matches": 161,
   "sources": [
     {
       "what": "Match results 1993/94–2026/27 (date, teams, full-time goals)",
@@ -38,8 +38,8 @@
   "license_note": "football-data.co.uk data is free for personal/non-commercial use; check their terms before redistribution.",
   "season": "2026/27",
   "added_from_fixturedownload": 0,
-  "fixtures_retrieved": "2026-12-22T02:04Z",
+  "fixtures_retrieved": "2026-12-26T15:14Z",
   "score_mismatches": [],
   "unmatched_names": [],
-  "added_from_espn": 0
+  "added_from_espn": 1
 }

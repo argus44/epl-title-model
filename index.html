@@ -3,338 +3,334 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f2a1d">
-<meta name="description" content="Interactive, backtested Premier League 2026/27 title-probability model.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M9 22V12l7 5 7-5v10' stroke='white' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>Premier League 2026/27 — Title Probability Model</title>
+<meta name="theme-color" content="#0a0e13">
+<meta name="description" content="Live, backtested Premier League 2026/27 title-race model: title odds, fixtures, what-ifs and history.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8cff'/%3E%3Cstop offset='1' stop-color='%233ad6c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 22V12l7 5 7-5v10' stroke='%230a0e13' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Title Race Desk — Premier League 2026/27</title>
 <style>
+/* One dark analytics desk: top bar + live ticker, sticky left rail, a 12-column grid of panels.
+   Same family as the Quant5k Signal Desk. Single dark theme by choice. */
+@font-face { font-family: "Manrope"; font-weight: 400; font-display: swap; src: url("fonts/manrope-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 500; font-display: swap; src: url("fonts/manrope-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 600; font-display: swap; src: url("fonts/manrope-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 700; font-display: swap; src: url("fonts/manrope-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 800; font-display: swap; src: url("fonts/manrope-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 600; font-display: swap; src: url("fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
 :root {
-  color-scheme: light;
-  --surface-0: #f4f3f0; --surface-1: #fcfcfb; --surface-2: #f0efec; --border: #e1dfda;
-  --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7974;
-  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #9a6dd7;
-  --seq-0: #f0efec; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95; --seq-7: #0d366b;
-  --grid: #e7e5e0; --draw: #d9d7d0; --accent-ink: #1c5cab; --on-seq-3: #0b0b0b; --on-seq-4: #fff; --on-seq-5: #fff; --on-seq-6: #fff; --on-seq-7: #fff; --good: #0ca30c; --critical: #d03b3b;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --surface-0: #121211; --surface-1: #1a1a19; --surface-2: #242422; --border: #33332f;
-    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
-    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #a07ae0;
-    --seq-0: #242422; --seq-1: #104281; --seq-2: #184f95; --seq-3: #1c5cab; --seq-4: #256abf; --seq-5: #2a78d6; --seq-6: #5598e7; --seq-7: #9ec5f4;
-    --grid: #2c2c29; --draw: #4a4a45; --accent-ink: #86b6ef; --on-seq-3: #fff; --on-seq-4: #fff; --on-seq-5: #fff; --on-seq-6: #0b0b0b; --on-seq-7: #0b0b0b;
-  }
+  color-scheme: dark;
+  --bg: #0a0e13; --bg2: #0e131a; --panel: #121922; --panel2: #17202b; --line: #222d3a; --line2: #2c3a4a;
+  --text: #e7edf3; --muted: #8a97a6; --dim: #5f6c7b;
+  --accent: #6c8cff; --accent2: #3ad6c4; --gold: #f2b84b;
+  --up: #2fd18b; --up-bg: rgba(47,209,139,.12); --down: #ff6470; --down-bg: rgba(255,100,112,.12); --warn: #f2b84b; --warn-bg: rgba(242,184,75,.13);
+  --f-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  /* names the charts use */
+  --surface-0: var(--bg); --surface-1: var(--panel); --surface-2: var(--panel2); --border: var(--line);
+  --text-primary: var(--text); --text-secondary: #aab6c3; --text-muted: var(--muted); --grid: #1b2430; --draw: #3a4757;
+  --series-1: #5c9eea; --series-2: #f07a49; --series-3: #2fc08b; --series-4: #b391ea;
+  --seq-0: #161e28; --seq-1: #13325a; --seq-2: #18427a; --seq-3: #1f5499; --seq-4: #2866b6; --seq-5: #3a7fd3; --seq-6: #6aa2e8; --seq-7: #a9cbf5;
+  --on-seq-3: #fff; --on-seq-4: #fff; --on-seq-5: #fff; --on-seq-6: #0a0e13; --on-seq-7: #0a0e13;
+  --good: var(--up); --critical: var(--down);
 }
 * { box-sizing: border-box; }
-body { margin: 0; font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--surface-0); color: var(--text-primary); }
-header { padding: 22px 28px 0; max-width: 1280px; margin: 0 auto; }
-header h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
-header .sub { color: var(--text-secondary); font-size: 13px; }
-nav { max-width: 1280px; margin: 14px auto 0; padding: 0 28px; display: flex; gap: 4px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-nav button { background: none; border: none; padding: 10px 14px; font: inherit; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-nav button.on { color: var(--text-primary); border-bottom-color: var(--text-primary); font-weight: 600; }
-main { max-width: 1280px; margin: 0 auto; padding: 20px 28px 60px; }
-.tab { display: none; } .tab.on { display: block; }
-.grid { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
-@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }
-.card h2 { font-size: 15px; margin: 0 0 4px; }
-.card h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; }
-.card .note { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 10px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-.tile .k { font-size: 12px; color: var(--text-secondary); }
-.tile .v { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.tile .s { font-size: 12px; color: var(--text-muted); }
-label.ctl { display: block; margin: 10px 0 2px; font-size: 12.5px; color: var(--text-secondary); }
-label.ctl b { color: var(--text-primary); font-weight: 600; float: right; font-variant-numeric: tabular-nums; }
-input[type=range] { width: 100%; accent-color: var(--series-1); }
-select, button.btn { font: inherit; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary); }
-button.btn.primary { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); cursor: pointer; }
-button.btn { cursor: pointer; }
-.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--text-secondary); margin-left: 4px; vertical-align: 1px; }
-.tag.bt { color: var(--good); }
-.tag.nbt { color: var(--critical); }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; }
-th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
-th { color: var(--text-secondary); font-weight: 600; font-size: 12px; position: sticky; top: 0; background: var(--surface-1); }
-th:first-child, td:first-child, th.l, td.l { text-align: left; }
-.tablewrap { overflow: auto; max-height: 620px; }
-.muted { color: var(--text-muted); }
-svg text { fill: var(--text-secondary); font-size: 12px; font-family: inherit; }
-svg .ink { fill: var(--text-primary); }
-#tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 280px; }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: 4px 0 8px; }
-.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
-.prose { max-width: 820px; }
-.prose p, .prose li { color: var(--text-primary); }
-.prose code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
-.adjrow { display: grid; grid-template-columns: 1fr 70px; gap: 6px; align-items: center; margin-top: 6px; }
-.status { font-size: 12px; color: var(--text-muted); margin-top: 8px; min-height: 18px; }
-.disclaimer { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
-.mw { margin-top: 14px; }
-.mw h4 { margin: 0 0 4px; font-size: 13px; display: flex; justify-content: space-between; color: var(--text-primary); }
-.mw h4 span { color: var(--text-muted); font-weight: 400; font-size: 12px; }
-.fx { display: grid; grid-template-columns: 118px minmax(120px,1fr) 34px minmax(120px,1fr) 190px 78px 150px 96px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--grid); font-size: 13px; }
-.fx .h { text-align: right; } .fx .when { color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.fx .vs { text-align: center; color: var(--text-muted); font-size: 12px; }
-.fx .xg, .fx .sw { color: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
-.fx.locked { background: var(--surface-2); }
-@media (max-width: 1000px) { .fx { grid-template-columns: 70px 1fr 24px 1fr; } .fx .xg, .fx .sw, .fx .wf { grid-column: span 2; } .fx .pbar { grid-column: 1 / -1; } }
-.pbar { display: flex; height: 18px; gap: 2px; font-size: 11px; font-variant-numeric: tabular-nums; }
-.pbar div { border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
-.pbar .ph { background: var(--series-1); color: #fff; } .pbar .pd { background: var(--draw); color: var(--text-primary); } .pbar .pa { background: var(--series-2); color: #fff; }
-.wf { display: flex; gap: 3px; } .wf button { font: inherit; font-size: 11px; width: 28px; padding: 2px 0; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary); cursor: pointer; }
-.wf button.on { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
-.keyfx { display: grid; grid-template-columns: 1fr; gap: 0; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 1000px) { .row2 { grid-template-columns: 1fr; } }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 14px/1.5 var(--f-ui); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); } .up { color: var(--up); } .down { color: var(--down); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
-/* ---------- app shell ---------- */
-.appbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface-1) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--border); }
-.appbar-in { max-width: 1280px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; gap: 18px; height: 56px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; white-space: nowrap; }
-.brand .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--series-1); display: grid; place-items: center; }
-.appbar nav { border: none; margin: 0; padding: 0; height: 56px; align-items: stretch; flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-.appbar nav button { margin-bottom: 0; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-.appbar nav button svg { width: 16px; height: 16px; flex: none; }
-.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
-.chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
-.chip.busy .dot { background: var(--series-1); animation: pulse 1s infinite; }
+/* ---------- top bar + ticker ---------- */
+.top { position: sticky; top: 0; z-index: 30; background: rgba(10,14,19,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 14px; padding: 10px 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: grid; place-items: center; flex: none; }
+.brand small { font-weight: 600; color: var(--muted); font-size: 13px; letter-spacing: 0; }
+.spacer { flex: 1; }
+.pill, .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--line2); white-space: nowrap; color: var(--muted); background: transparent; }
+.pill i, .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+.p-up { color: var(--up); background: var(--up-bg); border-color: transparent; }
+.p-down { color: var(--down); background: var(--down-bg); border-color: transparent; }
+.p-acc { color: var(--accent); background: rgba(108,140,255,.12); border-color: transparent; }
+.chip { color: var(--up); background: var(--up-bg); border-color: transparent; }
+.chip.busy { color: var(--accent); background: rgba(108,140,255,.12); }
+.chip.busy .dot { animation: pulse 1s infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
-.hero { max-width: 1280px; margin: 0 auto; padding: 18px 28px 0; }
-.hero h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
-.hero .sub { color: var(--text-secondary); font-size: 13px; }
-main { padding-top: 16px; }
-.results { transition: opacity .2s; } .results.stale { opacity: .55; }
-.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.btn { font: 600 13px var(--f-ui); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line2); background: var(--panel); color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { background: var(--panel2); }
+.btn.primary { background: linear-gradient(135deg, var(--accent), #5577f0); border-color: transparent; color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .6; cursor: default; }
+.tape { border-top: 1px solid var(--line); overflow: hidden; white-space: nowrap; background: var(--bg2); }
+.tape-in { display: inline-flex; padding: 7px 0; animation: tape 80s linear infinite; }
+.tape-in > span { margin-right: 30px; font-family: var(--f-num); font-size: 12px; color: var(--muted); }
+.tape b { color: var(--text); font-weight: 600; }
+.tape .lab { color: var(--dim); margin-right: 6px; }
+.tape:hover .tape-in { animation-play-state: paused; }
+@keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .tape-in { animation: none; } .tape { overflow-x: auto; } }
+
+/* ---------- shell ---------- */
+.shell { display: grid; grid-template-columns: 210px minmax(0, 1fr); max-width: 1480px; margin: 0 auto; }
+.rail { position: sticky; top: calc(var(--hdr, 92px) + 4px); align-self: start; padding: 20px 12px; }
+#nav { display: grid; gap: 2px; }
+#nav button { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; color: var(--muted); background: none; border: none; font: 600 13.5px var(--f-ui); cursor: pointer; text-align: left; }
+#nav button svg { width: 16px; height: 16px; flex: none; opacity: .8; }
+#nav button:hover { background: var(--panel); color: var(--text); }
+#nav button.on { background: var(--panel2); color: var(--text); box-shadow: inset 2px 0 0 var(--accent); }
+#nav button .short { display: none; }
+.rail-note { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; color: var(--muted); display: grid; gap: 6px; }
+.rail-note b { color: var(--text); }
+main { padding: 20px; min-width: 0; }
+.tab { display: none; } .tab.on { display: block; }
+.page-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.page-hd h1 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+.page-hd p { color: var(--muted); font-size: 13px; margin-top: 2px; max-width: 80ch; }
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.c12 { grid-column: span 12; } .c8 { grid-column: span 8; } .c7 { grid-column: span 7; } .c6 { grid-column: span 6; } .c5 { grid-column: span 5; } .c4 { grid-column: span 4; }
+@media (max-width: 1150px) { .c8, .c7, .c6, .c5, .c4 { grid-column: span 12; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; margin-bottom: 16px; }
+.grid12 > .card { margin-bottom: 0; }
+.card h2 { font-size: 16px; margin-bottom: 4px; }
+.card h3 { font-size: 13px; margin: 14px 0 6px; color: var(--text); }
+.card .note, .note { color: var(--muted); font-size: 13px; margin: 0 0 12px; max-width: 75ch; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 1050px) { .row2 { grid-template-columns: 1fr; } }
+.results { transition: opacity .2s; } .results.stale { opacity: .5; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .toolbar .spacer { flex: 1; }
-details.assump > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-details.assump > summary::-webkit-details-marker { display: none; }
-details.assump > summary .chev { transition: transform .2s; color: var(--text-muted); }
-details.assump[open] > summary .chev { transform: rotate(180deg); }
-aside { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto; scrollbar-width: thin; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text-primary); color: var(--surface-1); padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: all .25s; pointer-events: none; z-index: 30; }
+#scenario { font-size: 12.5px; }
+
+/* ---------- hero panel ---------- */
+.hero-card { position: relative; overflow: hidden; padding: 22px 22px 18px;
+  background: radial-gradient(90% 120% at 100% 0%, rgba(108,140,255,.16), transparent 60%), radial-gradient(70% 90% at 0% 100%, rgba(58,214,196,.10), transparent 60%), var(--panel); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 26px; align-items: start; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.kicker { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.who { font-size: clamp(40px, 5.6vw, 72px); font-weight: 800; letter-spacing: -.035em; line-height: .95; margin: 10px 0 6px;
+  background: linear-gradient(100deg, #fff 30%, #b9c8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.odds { font-family: var(--f-num); font-size: 40px; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.odds small { font-family: var(--f-ui); font-size: 15px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+.story { color: var(--muted); font-size: 13.5px; margin-top: 10px; max-width: 56ch; }
+.story b { color: var(--text); font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 16px; }
+.tile { background: var(--panel); padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.tile .k { font-size: 11px; color: var(--muted); font-weight: 600; }
+.tile .v { font-family: var(--f-num); font-weight: 600; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile .s { font-size: 11.5px; color: var(--dim); }
+@media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } }
+.chart-title { font-size: 13px; font-weight: 700; color: var(--text); margin: 0 0 4px; }
+.share { margin-top: 18px; }
+.share-bar { display: flex; height: 34px; gap: 3px; }
+.share-bar > div { border-radius: 7px; display: flex; align-items: center; padding: 0 10px; overflow: hidden; white-space: nowrap; font: 700 12.5px var(--f-ui); color: #0a0e13; min-width: 0; }
+.share-bar > div.rest { background: var(--panel2); color: var(--muted); }
+.share-cap { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin-top: 7px; gap: 12px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: no-preference) { .share-bar > div { transition: flex-grow .5s cubic-bezier(.2,.7,.2,1); } }
+
+/* ---------- tables ---------- */
+.tablewrap { overflow: auto; max-height: 640px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-family: var(--f-num); font-size: 12.5px; }
+td.l, th.l, th:first-child, td:first-child { text-align: left; }
+td:first-child, td.l { font-family: var(--f-ui); font-size: 13px; font-weight: 600; }
+tbody tr:hover td { background: var(--panel2); }
+td b { color: var(--text); }
+.tag { display: inline-block; font: 700 10.5px var(--f-ui); padding: 1px 7px; border-radius: 6px; background: var(--panel2); color: var(--muted); border: 1px solid var(--line); margin-left: 4px; vertical-align: 1px; }
+.tag.bt { color: var(--up); background: var(--up-bg); border-color: transparent; }
+.tag.nbt { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+
+/* ---------- charts ---------- */
+svg text { fill: var(--muted); font-size: 11.5px; font-family: var(--f-ui); }
+svg .ink { fill: var(--text); font-weight: 600; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+#tip { position: fixed; pointer-events: none; background: #0e141c; border: 1px solid var(--line2); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; box-shadow: 0 10px 30px rgba(0,0,0,.45); display: none; z-index: 60; max-width: 300px; color: var(--text); }
+#tip b { font-weight: 700; }
+
+/* ---------- fixtures ---------- */
+.mw { margin-top: 14px; }
+.mw h4 { margin: 0 0 4px; font-size: 13px; display: flex; justify-content: space-between; color: var(--text); }
+.mw h4 span { color: var(--dim); font-weight: 500; font-size: 12px; }
+.fx { display: grid; grid-template-columns: 112px minmax(90px,1fr) 22px minmax(90px,1fr) minmax(150px,190px) 74px minmax(110px,150px) 92px; gap: 8px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: 13px; border-radius: 6px; }
+.fx:hover { background: var(--panel2); }
+.fx .h { text-align: right; font-weight: 600; } .fx > div:nth-child(4) { font-weight: 600; }
+.fx .when { color: var(--dim); font: 500 11.5px var(--f-num); }
+.fx .vs { text-align: center; color: var(--dim); font-size: 12px; }
+.fx .xg, .fx .sw { color: var(--muted); font: 500 11.5px var(--f-num); }
+.fx.locked { background: rgba(108,140,255,.08); box-shadow: inset 2px 0 0 var(--accent); }
+.pbar { display: flex; height: 18px; gap: 2px; font: 600 10.5px var(--f-num); }
+.pbar div { border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; }
+.pbar .ph { background: var(--accent); color: #fff; } .pbar .pd { background: var(--draw); color: var(--text); } .pbar .pa { background: var(--gold); color: #0a0e13; }
+.wf { display: flex; gap: 3px; } .wf button { font: 700 11px var(--f-num); width: 28px; padding: 3px 0; border-radius: 6px; border: 1px solid var(--line2); background: var(--bg2); color: var(--muted); cursor: pointer; }
+.wf button:hover { color: var(--text); border-color: var(--accent); }
+.wf button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (max-width: 1000px) { .fx { grid-template-columns: 1fr 1fr; row-gap: 4px; } .fx .when { grid-column: 1 / -1; } .fx .h { text-align: left; } .fx .vs { display: none; } .fx .pbar { grid-column: 1 / -1; } }
+.keyfx-scroll { max-height: 340px; overflow: auto; margin: 0 -6px; padding: 0 6px; }
+#keyFx .fx { grid-template-columns: 1fr 1fr; row-gap: 5px; }
+#keyFx .fx .when { grid-column: 1 / -1; } #keyFx .fx .h { text-align: left; } #keyFx .fx .vs { display: none; } #keyFx .fx .pbar { grid-column: 1 / -1; }
+select, input[type=number] { font: 600 13px var(--f-ui); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line2); background: var(--bg2); color: var(--text); }
+label { color: var(--muted); }
+
+/* ---------- drawer (model settings) ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 100%); background: var(--bg2); border-left: 1px solid var(--line); z-index: 50; transform: translateX(100%); transition: transform .25s cubic-bezier(.2,.7,.2,1); overflow: auto; padding: 18px 20px 28px; }
+body.drawer-open .scrim { opacity: 1; pointer-events: auto; }
+body.drawer-open .drawer { transform: none; }
+@media (prefers-reduced-motion: reduce) { .drawer, .scrim { transition: none; } }
+.drawer-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.drawer-hd h2 { font-size: 18px; }
+label.ctl { display: block; margin: 14px 0 4px; font-size: 12.5px; color: var(--muted); }
+label.ctl b { color: var(--text); font-weight: 600; float: right; font-family: var(--f-num); }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.adjrow { display: grid; grid-template-columns: 1fr 80px; gap: 6px; align-items: center; margin-top: 6px; }
+.status { font-size: 12px; color: var(--dim); margin-top: 10px; min-height: 18px; font-family: var(--f-num); }
+
+/* ---------- prose pages ---------- */
+.prose { max-width: 860px; }
+.prose p, .prose li { color: #c7d1dc; line-height: 1.65; }
+.prose p { margin: 0 0 10px; }
+.prose h2 { font-size: 20px; margin-bottom: 8px; }
+.prose h3 { font-size: 14px; margin: 20px 0 6px; color: var(--accent2); }
+.prose code { background: var(--panel2); padding: 1px 6px; border-radius: 5px; font: 12.5px var(--f-num); color: var(--text); }
+.prose b { color: var(--text); }
+.disclaimer { font-size: 12px; color: var(--dim); margin-top: 6px; }
+
+/* ---------- toast ---------- */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; opacity: 0; transition: all .25s; pointer-events: none; z-index: 70; }
 .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
-@media (max-width: 900px) {
-  .appbar-in { padding: 0 16px; height: 52px; }
-  .appbar nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--surface-1); border-top: 1px solid var(--border); justify-content: space-around; z-index: 20; gap: 0; }
-  .appbar nav button { flex-direction: column; gap: 3px; font-size: 10.5px; padding: 8px 4px; border-bottom: none; border-top: 2px solid transparent; flex: 1; justify-content: center; min-width: 0; }
-  .appbar nav button.on { border-top-color: var(--text-primary); }
-  .appbar nav button svg { width: 20px; height: 20px; }
-  .appbar nav button .long { display: none; }
-  .appbar .chip { margin-left: auto; }
-  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
-  .hero, main { padding-left: 16px; padding-right: 16px; }
-  aside { position: static; max-height: none; }
-  .tile .v { font-size: 21px; }
-}
-@media (min-width: 1381px) { .appbar nav button .short { display: none; } }
-@media (min-width: 901px) and (max-width: 1380px) { .appbar nav button .long { display: none; } }
-.grid > div, .grid > aside { min-width: 0; }
-.fx { grid-template-columns: 112px minmax(90px,1fr) 22px minmax(90px,1fr) minmax(150px,190px) 74px minmax(110px,150px) 92px !important; }
-@media (max-width: 900px) { .appbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface-1); } }
-@media (max-width: 1000px) { .fx { grid-template-columns: 1fr 1fr !important; row-gap: 4px; } .fx .when { grid-column: 1 / -1; } .fx .h { text-align: left; } .fx .vs { display: none; } .fx .pbar { grid-column: 1 / -1; } .fx .xg, .fx .sw, .fx .wf { grid-column: auto; } }
-@media (max-width: 520px) { .brand .name { display: none; } }
 
-/* ================= visual identity: floodlit pitch ================= */
-@font-face { font-family: "Big Shoulders Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/big-shoulders-display-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "Big Shoulders Display"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
-@font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Source Sans 3"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Source Sans 3"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/source-sans-3-latin-700-normal.woff2") format("woff2"); }
-
-:root {
-  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --body: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --surface-0: #eef1ed; --surface-1: #ffffff; --surface-2: #e7ebe6; --border: #d6ddd5;
-  --text-primary: #15221a; --text-secondary: #4b5a50; --text-muted: #77857b; --grid: #e2e7e1; --draw: #d3d9d2;
-  --pitch: #0f2a1d; --pitch-2: #163a28; --chalk: #edf3ee;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --surface-0: #0a110d; --surface-1: #111a15; --surface-2: #19241d; --border: #26342b;
-    --text-primary: #e9efe9; --text-secondary: #b3c0b6; --text-muted: #85938a; --grid: #1e2a22; --draw: #3b4a40;
-    --pitch: #0d2318; --pitch-2: #133222; }
-}
-body { font-family: var(--body); font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-h1, h2, .card h2, .tile .v, .brand .name { font-family: var(--display); letter-spacing: 0.01em; }
-.card h2 { font-size: 23px; font-weight: 700; line-height: 1.1; margin-bottom: 6px; }
-.card h3 { font-family: var(--body); text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--text-primary); }
-.card { border-radius: 14px; box-shadow: none; }
-.tile { border-radius: 12px; }
-.tile .v { font-size: 34px; font-weight: 700; line-height: 1.05; margin: 2px 0; }
-.tile .k { font-size: 13px; }
-.brand .name { font-size: 22px; font-weight: 800; }
-.brand .logo { background: var(--pitch); }
-.appbar nav button { font-size: 14.5px; }
-.appbar nav button.on { border-bottom-color: var(--pitch); }
-@media (prefers-color-scheme: dark) { .appbar nav button.on { border-bottom-color: var(--chalk); } .brand .logo { background: #1f5c3a; } }
-button.btn.primary { background: var(--pitch); border-color: var(--pitch); color: var(--chalk); }
-@media (prefers-color-scheme: dark) { button.btn.primary { background: var(--chalk); border-color: var(--chalk); color: var(--pitch); } }
-:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; border-radius: 4px; }
-.hero h1 { font-size: 40px; font-weight: 800; line-height: 1; }
-body.on-forecast .hero { display: none; }
-
-/* --- the band: one bold element --- */
-.band { --text-primary: #edf3ee; --text-secondary: #b9c8bd; --text-muted: #8fa596; --grid: rgba(237,243,238,.09); --surface-1: #0f2a1d;
-  --series-1: #5c9eea; --series-2: #f07a49; --series-3: #2fc08b; --series-4: #b391ea;
-  background: radial-gradient(120% 140% at 85% 0%, var(--pitch-2) 0%, var(--pitch) 55%); color: var(--chalk);
-  border-radius: 18px; padding: 28px 30px 22px; margin-bottom: 22px; position: relative; overflow: hidden; }
-.band::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 90px, transparent 90px 180px); }
-.band::after { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%;
-  border: 2px solid rgba(237,243,238,.07); pointer-events: none; }
-.band-grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: end; }
-.band .kicker { font-size: 14px; color: var(--text-secondary); margin: 0 0 6px; }
-.band .who { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 9vw, 128px); line-height: .86; letter-spacing: -0.005em; margin: 0; color: var(--chalk); overflow-wrap: anywhere; }
-.band .odds { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; margin: 12px 0 8px; color: var(--chalk); }
-.band .odds small { font-family: var(--body); font-weight: 400; font-size: 17px; color: var(--text-secondary); margin-left: 6px; }
-.band .story { font-size: 15.5px; color: var(--text-secondary); max-width: 46ch; margin: 0; }
-.band .story b { color: var(--chalk); font-weight: 600; }
-.band .chart-wrap .legend { margin: 0 0 4px; }
-.band .chart-wrap .legend span { color: var(--text-secondary); }
-.band .chart-title { font-size: 14px; color: var(--text-secondary); margin: 0 0 4px; }
-.share { position: relative; margin-top: 24px; }
-.share-bar { display: flex; height: 40px; gap: 3px; }
-.share-bar > div { border-radius: 6px; display: flex; align-items: center; padding: 0 10px; overflow: hidden; white-space: nowrap;
-  font-weight: 600; font-size: 14px; color: #0b1a12; min-width: 0; }
-.share-bar > div.rest { background: rgba(237,243,238,.14); color: var(--chalk); }
-.share-cap { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-top: 7px; gap: 12px; flex-wrap: wrap; }
-@media (max-width: 1000px) { .band-grid { grid-template-columns: 1fr; } .band { padding: 22px 18px 18px; border-radius: 14px; } }
-@media (prefers-reduced-motion: no-preference) {
-  .share-bar > div { transition: flex-grow .5s cubic-bezier(.2,.7,.2,1); }
+/* ---------- mobile ---------- */
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: sticky; top: var(--hdr, 92px); z-index: 20; padding: 8px 12px; background: rgba(10,14,19,.95); border-bottom: 1px solid var(--line); }
+  #nav { display: flex; overflow-x: auto; gap: 4px; scrollbar-width: none; }
+  #nav button { white-space: nowrap; padding: 7px 11px; }
+  #nav button.on { box-shadow: inset 0 -2px 0 var(--accent); }
+  #nav button .long { display: none; } #nav button .short { display: inline; }
+  .rail-note { display: none; }
+  main { padding: 14px 14px 40px; }
+  .bar { padding: 8px 14px; gap: 8px; }
+  .hide-sm { display: none !important; }
+  .odds { font-size: 32px; }
+  #openDrawer span { display: none; }
+  #openDrawer { padding: 7px 9px; }
+  .grid12 { grid-template-columns: minmax(0, 1fr); } .grid12 > * { grid-column: 1 / -1; }
 }
 </style>
 </head>
 <body>
-<div class="appbar"><div class="appbar-in">
-  <div class="brand"><span class="logo"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M7 24V10l9 6 9-6v14" stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg></span><span class="name">Title Model 26/27</span></div>
-  <nav id="nav">
+<header class="top" id="top">
+  <div class="bar">
+    <div class="brand"><span class="logo"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M7 24V10l9 6 9-6v14" stroke="#0a0e13" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg></span>Title Race Desk <small class="hide-sm">Premier League 2026/27</small></div>
+    <span class="pill p-acc hide-sm" id="mwPill">Matchweek —</span>
+    <span class="chip" id="chip"><span class="dot"></span><span id="chipTxt">Loading…</span></span>
+    <span class="spacer"></span>
+    <span class="pill hide-sm" id="updPill">Updates after every match</span>
+    <button class="btn primary" id="openDrawer" aria-controls="drawer" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Model settings</span></button>
+  </div>
+  <div class="tape" aria-label="Latest results, upcoming fixtures and title odds"><div class="tape-in" id="tape"></div></div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <nav id="nav" aria-label="Sections">
     <button data-t="forecast" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Forecast</span></button>
     <button data-t="fixtures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="long">Fixtures &amp; what-if</span><span class="short">Fixtures</span></button>
     <button data-t="backtest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Backtest</span></button>
     <button data-t="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span class="long">History 1992–2026</span><span class="short">History</span></button>
     <button data-t="method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5"/></svg><span class="long">Methodology</span><span class="short">Method</span></button>
     <button data-t="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="long">Data &amp; provenance</span><span class="short">Data</span></button>
-  </nav>
-  <span class="chip" id="chip"><span class="dot"></span><span id="chipTxt">Loading…</span></span>
-</div></div>
-<div class="hero">
-  <h1>Who wins the 2026/27 Premier League?</h1>
-  <div class="sub" id="subhead">A transparent, backtested title-probability model. Sports analytics — not betting advice.</div>
-</div>
+  
+    </nav>
+    <div class="rail-note" id="railNote"></div>
+  </aside>
 <main>
 
 <!-- ============ FORECAST ============ -->
 <section class="tab on" id="t-forecast">
-  <div class="band" id="band" aria-live="polite">
-    <div class="band-grid">
-      <div>
-        <p class="kicker" id="bandKicker">Most likely champion, 2026/27</p>
-        <h1 class="who" id="bandWho">—</h1>
-        <p class="odds" id="bandOdds"></p>
-        <p class="story" id="bandStory"></p>
+  <div class="grid12 results" id="results">
+    <div class="card hero-card c12" id="band" aria-live="polite">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker"><span id="bandKicker">Most likely champion</span><span class="pill" id="bandDelta" hidden></span></p>
+          <h1 class="who" id="bandWho">—</h1>
+          <p class="odds" id="bandOdds"></p>
+          <p class="story" id="bandStory"></p>
+          <div class="tiles" id="tiles"></div>
+        </div>
+        <div id="raceCard" hidden>
+          <p class="chart-title">Title race over time</p>
+          <p class="note" id="raceNote" style="margin-bottom:4px"></p>
+          <div class="legend" id="raceLegend"></div>
+          <div id="raceChart"></div>
+        </div>
       </div>
-      <div class="chart-wrap" id="raceCard" hidden>
-        <p class="chart-title" id="raceNote"></p>
-        <div class="legend" id="raceLegend"></div>
-        <div id="raceChart"></div>
+      <div class="share">
+        <div class="share-bar" id="shareBar" role="img" aria-label="Share of simulated seasons won by each club"></div>
+        <div class="share-cap"><span>Share of 10,000 simulated seasons each club wins</span><span id="shareMeta"></span></div>
       </div>
     </div>
-    <div class="share">
-      <div class="share-bar" id="shareBar" role="img" aria-label="Share of simulated seasons won by each club"></div>
-      <div class="share-cap"><span>Share of 10,000 simulated seasons each club wins</span><span id="shareMeta"></span></div>
+
+    <div class="c12 toolbar"><span class="muted" id="scenario"></span><span class="spacer"></span><button class="btn" id="copyCsv">Copy table (CSV)</button><button class="btn" id="dlCsv" hidden>Download CSV</button></div>
+
+    <div class="card c7">
+      <h2>Title probability</h2>
+      <p class="note" id="titleNote"></p>
+      <div id="titleChart"></div>
     </div>
-  </div>
-  <div class="grid">
-    <aside>
-      <details class="card assump" id="assump" open>
-        <summary><h2 style="margin:0">Assumptions</h2><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div style="height:6px"></div>
-        <p class="note">Defaults were chosen on 1994–2009 and tested on 2010–2026. <span class="tag bt">backtested</span> settings were scored historically; <span class="tag nbt">not backtested</span> ones are judgement calls.</p>
-        <label class="ctl">Recency half-life <span class="tag bt">backtested</span><b id="v-hl"></b></label>
-        <input type="range" id="hl" min="60" max="1095" step="15">
-        <label class="ctl">Look-back seasons <span class="tag bt">backtested</span><b id="v-lb"></b></label>
-        <input type="range" id="lb" min="1" max="2" step="1">
-        <label class="ctl">Shrinkage to prior (ridge) <span class="tag bt">backtested</span><b id="v-rd"></b></label>
-        <input type="range" id="rd" min="0" max="30" step="1">
-        <label class="ctl">Rating uncertainty (sd, log) <span class="tag bt">backtested</span><b id="v-sd"></b></label>
-        <input type="range" id="sd" min="0" max="0.3" step="0.01">
-        <label class="ctl">Promoted-club prior <span class="tag bt">backtested</span><b id="v-pr"></b></label>
-        <input type="range" id="pr" min="-0.6" max="0" step="0.05">
-        <label class="ctl">Home advantage <span class="tag bt">backtested</span><b id="v-ha"></b></label>
-        <select id="ha" style="width:100%"><option value="fit">Fitted from data</option><option value="0">None (0)</option><option value="0.1">Small (+0.10)</option><option value="0.25">Typical (+0.25)</option></select>
-        <label class="ctl">xG weight, 2026/27 matches <span class="tag nbt">not backtested</span><b id="v-xg"></b></label>
-        <input type="range" id="xg" min="0" max="1" step="0.05">
-        <label class="ctl">Simulations<b id="v-ns"></b></label>
-        <select id="ns" style="width:100%"><option>2000</option><option>5000</option><option selected>10000</option><option>20000</option><option>50000</option></select>
-        <h3>Manual team adjustment <span class="tag nbt">not backtested</span></h3>
-        <p class="note" style="margin:0">For information the data can't see (injuries, signings). +0.10 ≈ +5% goals for and −5% against.</p>
-        <div class="adjrow"><select id="adjTeam"></select><input type="number" id="adjVal" step="0.05" min="-0.5" max="0.5" value="0" style="font:inherit;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary)"></div>
-        <div id="adjList" class="note" style="margin-top:6px"></div>
-        <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="run">Re-run</button><button class="btn" id="reset">Reset defaults</button></div>
-        <div class="status" id="status"></div>
-        <p class="note" style="margin-top:8px">The model re-runs automatically as you change settings. Your settings and what-ifs are remembered on this device.</p>
-      </details>
-    </aside>
-    <div>
-      <div class="toolbar"><span class="muted" style="font-size:12.5px" id="scenario"></span><span class="spacer"></span><button class="btn" id="copyCsv">Copy table (CSV)</button><button class="btn" id="dlCsv" hidden>Download CSV</button></div>
-      <div class="results" id="results">
-      <div class="tiles" id="tiles"></div>
-      <div class="card">
-        <h2>Title probability</h2>
-        <p class="note" id="titleNote"></p>
-        <div id="titleChart"></div>
-      </div>
-      <div class="card">
-        <h2>Fixtures that decide the title</h2>
-        <p class="note">Remaining matches where the result moves a contender's title chances the most (difference between their title probability if the match is won vs. lost by the side that matters). Click H / D / A to lock a result and re-run.</p>
-        <div id="keyFx"></div>
-      </div>
-      <div class="card">
-        <h2>Projected points path</h2>
-        <p class="note">Actual points after each game so far, then the average simulated total through each remaining matchweek on the real fixture calendar. The dashed segment is projection.</p>
-        <div class="legend" id="pathLegend"></div>
-        <div id="pathChart"></div>
-      </div>
-      <div class="card">
-        <h2>Table now and projected</h2>
-        <p class="note">Current table from played matches. Rating = attack + defence on a log-goals scale (0 = league average). Run-in = average rating of the remaining opponents, adjusted for home/away (higher = harder). xPts = mean simulated final points.</p>
-        <div class="tablewrap" style="max-height:none"><table id="projTable"></table></div>
-      </div>
-      <div class="card">
-        <h2>Final-position distribution</h2>
-        <p class="note">Share of simulations in which each club finishes in each position. Stronger blue = more likely; hover any cell for the exact figure.</p>
-        <div id="heat" style="overflow-x:auto"></div>
-      </div>
-      </div>
+    <div class="card c5">
+      <h2>Fixtures that decide the title</h2>
+      <p class="note">Matches that move a contender's chances the most. Tap H, D or A to set a result and see the effect.</p>
+      <div class="keyfx-scroll"><div id="keyFx"></div></div>
+    </div>
+    <div class="card c12">
+      <h2>Projected points path</h2>
+      <p class="note">Actual points after each game, then the average simulated total through each remaining matchweek on the real calendar. Dashed = projection.</p>
+      <div class="legend" id="pathLegend"></div>
+      <div id="pathChart"></div>
+    </div>
+    <div class="card c12">
+      <h2>Table now and projected</h2>
+      <p class="note">Rating = attack + defence on a log-goals scale (0 = league average). Run-in = average strength of remaining opponents, adjusted for home and away (higher = harder). xPts = average simulated final points.</p>
+      <div class="tablewrap" style="max-height:none"><table id="projTable"></table></div>
+    </div>
+    <div class="card c12">
+      <h2>Final-position distribution</h2>
+      <p class="note">How often each club finishes in each position across the simulations. Brighter = more likely; hover any cell for the exact figure.</p>
+      <div id="heat" style="overflow-x:auto"></div>
     </div>
   </div>
 </section>
 
 <!-- ============ FIXTURES ============ -->
 <section class="tab" id="t-fixtures">
+  <div class="page-hd"><div><h1>Fixtures &amp; what-ifs</h1><p>Every remaining match with model probabilities. Set any result and the whole season re-simulates.</p></div></div>
   <div class="card">
-    <h2>Remaining fixtures, matchweeks 11–38</h2>
+    <h2>Remaining fixtures</h2>
     <p class="note" id="fxNote"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <select id="fxTeam"></select>
       <label class="muted" style="font-size:12.5px">From MW <select id="fxFrom"></select></label>
       <label class="muted" style="font-size:12.5px">to <select id="fxTo"></select></label>
-      <label style="font-size:12.5px"><input type="checkbox" id="fxKey"> Title-relevant only (swing ≥ 3 pts)</label>
+      <label style="font-size:12.5px"><input type="checkbox" id="fxKey"> Title-relevant only (swing of 3+ percentage points)</label>
       <span style="flex:1"></span>
       <span id="lockInfo" class="muted" style="font-size:12.5px"></span>
       <button class="btn" id="clearLocks">Clear what-ifs</button>
       <button class="btn primary" id="run2">Re-run with what-ifs</button>
     </div>
-    <div class="legend" style="margin-top:10px"><span><i style="background:var(--series-1);height:10px"></i>Home win</span><span><i style="background:var(--draw);height:10px"></i>Draw</span><span><i style="background:var(--series-2);height:10px"></i>Away win</span><span>xG = model expected goals · Title swing = largest change in any contender's title chance between the best and worst result for them</span></div>
+    <div class="legend" style="margin-top:10px"><span><i style="background:var(--accent);height:10px"></i>Home win</span><span><i style="background:var(--draw);height:10px"></i>Draw</span><span><i style="background:var(--gold);height:10px"></i>Away win</span><span>xG = model expected goals · Title swing = largest change in any contender's title chance between the best and worst result for them</span></div>
     <div id="fxList"></div>
   </div>
 </section>
 
 <!-- ============ BACKTEST ============ -->
 <section class="tab" id="t-backtest">
+  <div class="page-hd"><div><h1>Backtest</h1><p>How the model would have done in 32 past seasons, using only what was known at the time.</p></div></div>
   <div class="tiles" id="btTiles"></div>
   <div class="row2">
     <div class="card">
@@ -368,6 +364,7 @@ body.on-forecast .hero { display: none; }
 
 <!-- ============ HISTORY ============ -->
 <section class="tab" id="t-history">
+  <div class="page-hd"><div><h1>History 1992–2026</h1><p>Every Premier League champion, their points, and who led after ten games.</p></div></div>
   <div class="tiles" id="hisTiles"></div>
   <div class="card">
     <h2>Champions' points</h2>
@@ -383,6 +380,7 @@ body.on-forecast .hero { display: none; }
 
 <!-- ============ METHOD ============ -->
 <section class="tab" id="t-method">
+  <div class="page-hd"><div><h1>Methodology</h1><p>How the ratings and simulations work, what is and isn't used, and the limits.</p></div></div>
   <div class="card prose">
     <h2>How the model works</h2>
     <p>The model answers one question: <em>given the matches played so far, how often does each club finish first if the rest of the season is played out many times?</em> It has two parts.</p>
@@ -431,9 +429,44 @@ body.on-forecast .hero { display: none; }
 
 <!-- ============ DATA ============ -->
 <section class="tab" id="t-data">
+  <div class="page-hd"><div><h1>Data &amp; provenance</h1><p>Where every number comes from and how the site stays current.</p></div></div>
   <div class="card prose" id="provenance"></div>
 </section>
+
 </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Model settings" aria-hidden="true">
+  <div class="drawer-hd"><h2>Model settings</h2><button class="btn" id="closeDrawer" aria-label="Close settings">Close</button></div>
+  <div id="assump">
+        <p class="note">Defaults were chosen on 1994–2009 and tested on 2010–2026. <span class="tag bt">backtested</span> settings were scored historically; <span class="tag nbt">not backtested</span> ones are judgement calls.</p>
+        <label class="ctl">Recency half-life <span class="tag bt">backtested</span><b id="v-hl"></b></label>
+        <input type="range" id="hl" min="60" max="1095" step="15">
+        <label class="ctl">Look-back seasons <span class="tag bt">backtested</span><b id="v-lb"></b></label>
+        <input type="range" id="lb" min="1" max="2" step="1">
+        <label class="ctl">Shrinkage to prior (ridge) <span class="tag bt">backtested</span><b id="v-rd"></b></label>
+        <input type="range" id="rd" min="0" max="30" step="1">
+        <label class="ctl">Rating uncertainty (sd, log) <span class="tag bt">backtested</span><b id="v-sd"></b></label>
+        <input type="range" id="sd" min="0" max="0.3" step="0.01">
+        <label class="ctl">Promoted-club prior <span class="tag bt">backtested</span><b id="v-pr"></b></label>
+        <input type="range" id="pr" min="-0.6" max="0" step="0.05">
+        <label class="ctl">Home advantage <span class="tag bt">backtested</span><b id="v-ha"></b></label>
+        <select id="ha" style="width:100%"><option value="fit">Fitted from data</option><option value="0">None (0)</option><option value="0.1">Small (+0.10)</option><option value="0.25">Typical (+0.25)</option></select>
+        <label class="ctl">xG weight, 2026/27 matches <span class="tag nbt">not backtested</span><b id="v-xg"></b></label>
+        <input type="range" id="xg" min="0" max="1" step="0.05">
+        <label class="ctl">Simulations<b id="v-ns"></b></label>
+        <select id="ns" style="width:100%"><option>2000</option><option>5000</option><option selected>10000</option><option>20000</option><option>50000</option></select>
+        <h3>Manual team adjustment <span class="tag nbt">not backtested</span></h3>
+        <p class="note" style="margin:0">For information the data can't see (injuries, signings). +0.10 ≈ +5% goals for and −5% against.</p>
+        <div class="adjrow"><select id="adjTeam"></select><input type="number" id="adjVal" step="0.05" min="-0.5" max="0.5" value="0" style="font:inherit;padding:5px;border-radius:7px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary)"></div>
+        <div id="adjList" class="note" style="margin-top:6px"></div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="run">Re-run</button><button class="btn" id="reset">Reset defaults</button></div>
+        <div class="status" id="status"></div>
+        <p class="note" style="margin-top:8px">The model re-runs automatically as you change settings. Your settings and what-ifs are remembered on this device.</p>
+      </div>
+</aside>
+
 <div id="tip"></div>
 <div class="toast" id="toast"></div>
 
@@ -495,7 +528,35 @@ const curTeams = Array.from(new Set(cur.matches.flatMap(m => [m.h, m.a]))).sort(
 const lastDay = Math.max(...cur.matches.map(m => m.day));
 const FH = D.forecastHistory, lastSnap = FH && FH.snapshots.length ? FH.snapshots[FH.snapshots.length - 1] : null;
 const mwNow = lastSnap ? lastSnap.mw : Math.floor(cur.matches.length / (curTeams.length / 2));
-$('subhead').textContent = `${cur.season} · forecast after matchweek ${mwNow} · ${cur.matches.length} matches played through ${fmtDate(lastDay)} · updated automatically when results come in · sports analytics, not betting advice`;
+$('mwPill').textContent = `${cur.season} · after matchweek ${mwNow}`;
+$('railNote').innerHTML = `<span><b>${cur.matches.length}</b> of ${curTeams.length * (curTeams.length - 1)} matches played</span><span>Results to <b>${fmtDate(lastDay)}</b></span><span>Updates itself after every match via GitHub Actions.</span><span>Sports analytics, not betting advice.</span>`;
+// header height drives the sticky rail offset
+const setHdr = () => document.documentElement.style.setProperty('--hdr', $('top').offsetHeight + 'px');
+setHdr(); addEventListener('resize', setHdr);
+// settings drawer
+function drawer(open) { document.body.classList.toggle('drawer-open', open); $('drawer').setAttribute('aria-hidden', open ? 'false' : 'true'); $('openDrawer').setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) setTimeout(() => $('closeDrawer').focus(), 50); else $('openDrawer').focus(); }
+$('openDrawer').addEventListener('click', () => drawer(true));
+$('closeDrawer').addEventListener('click', () => drawer(false));
+$('scrim').addEventListener('click', () => drawer(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) drawer(false); });
+// live ticker: latest results, title odds, next fixtures (default model, from the data file)
+function renderTape() {
+  const ab3 = t => (typeof ab === 'function' ? ab(t) : t.slice(0, 3).toUpperCase());
+  const recent = cur.matches.slice().sort((a, b) => b.day - a.day).slice(0, 10).reverse();
+  const items = recent.map(m => `<span><span class="lab">FT</span><b>${ab3(m.h)} ${m.hg}–${m.ag} ${ab3(m.a)}</b></span>`);
+  if (FH && FH.latest) {
+    const prev = FH.snapshots.length >= 2 ? FH.snapshots[FH.snapshots.length - 1] : null;
+    Object.entries(FH.latest.title).slice(0, 4).forEach(([t, p]) => {
+      const base = prev && prev.played !== FH.latest.played ? prev : (FH.snapshots.length >= 2 ? FH.snapshots[FH.snapshots.length - 2] : null);
+      const d = base ? p - (base.title[t] || 0) : 0;
+      items.push(`<span><span class="lab">TITLE</span><b>${ab3(t)} ${(p * 100).toFixed(1)}%</b> ${Math.abs(d) >= 0.001 ? `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'}${Math.abs(d * 100).toFixed(1)}</span>` : ''}</span>`);
+    });
+  }
+  D.fixtures.slice().sort((a, b) => a.utc.localeCompare(b.utc)).slice(0, 10).forEach(f => {
+    const d = new Date(f.utc); items.push(`<span><span class="lab">${d.toLocaleDateString('en-GB', { weekday: 'short' }).toUpperCase()} ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span><b>${ab3(f.h)} v ${ab3(f.a)}</b></span>`);
+  });
+  $('tape').innerHTML = items.join('') + items.join('');
+}
 
 // ---------- controls ----------
 const ctl = {
@@ -584,9 +645,13 @@ function renderBand(f) {
   let story = leader.team === fav.team
     ? `<b>${esc(leader.team)}</b> ${gap > 0 ? `are ${gap} point${gap === 1 ? '' : 's'} clear` : 'are level on points at the top'} after ${leader.p} games.`
     : `<b>${esc(leader.team)}</b> lead the table on ${leader.pts} points, but the model rates ${esc(fav.team)} more likely to finish first.`;
+  const dp = $('bandDelta'); dp.hidden = true;
   if (dflt && FH && FH.snapshots.length >= 2) {
     const prev = FH.snapshots[FH.snapshots.length - 2], d = fav.title - (prev.title[fav.team] || 0);
-    story += Math.abs(d) < 0.0005 ? ` Unchanged since matchweek ${prev.mw}.` : ` ${d > 0 ? 'Up' : 'Down'} ${ppl(d)} since matchweek ${prev.mw}.`;
+    dp.hidden = false;
+    dp.className = 'pill ' + (Math.abs(d) < 0.0005 ? '' : d > 0 ? 'p-up' : 'p-down');
+    dp.innerHTML = Math.abs(d) < 0.0005 ? `No change since matchweek ${prev.mw}` : `<i></i>${d > 0 ? '▲' : '▼'} ${Math.abs(d * 100).toFixed(1)} pp since matchweek ${prev.mw}`;
+    dp.title = `${ppl(d)} since matchweek ${prev.mw}`;
   }
   story += ` <b>${esc(second.team)}</b> are next at ${pct(second.title)}. A typical title needs about ${sim.winPts.p50} points.`;
   $('bandStory').innerHTML = story;
@@ -864,7 +929,7 @@ function renderProv() {
 }
 
 // ---------- init ----------
-if (matchMedia('(max-width: 900px)').matches) $('assump').open = false;
+renderTape();
 syncControls(); run();
 const drawBT = () => { lineChart($('btChart'), btSeries, { x: mws, ymax: 1.4, ystep: 0.2, aria: 'Brier score by checkpoint' }); calChart($('calChart')); renderExplorer(); };
 renderSens(); renderProv();
@@ -880,3 +945,4 @@ let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() 
 </script>
 </body>
 </html>
+

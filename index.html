@@ -205,6 +205,10 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; opacity: 0; transition: all .25s; pointer-events: none; z-index: 70; }
 .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+#hisChart { overflow-x: auto; }
+.prose a, .prose code { overflow-wrap: anywhere; }
+@media (max-width: 520px) { #calTable th { white-space: normal; } #calTable th, #calTable td { padding: 7px 5px; } }
+
 /* ---------- mobile ---------- */
 @media (max-width: 860px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
@@ -223,9 +227,12 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   .grid12 { grid-template-columns: minmax(0, 1fr); } .grid12 > * { grid-column: 1 / -1; }
 }
 
+.kit { display: inline-block; flex: none; width: 13px; height: 13px; border-radius: 4px; background: linear-gradient(90deg, var(--a) 58%, var(--b) 58%); box-shadow: 0 0 0 1px rgba(255,255,255,.28); vertical-align: -2px; margin-right: 8px; }
+.dark { box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+
 /* ---------- forecast interactions ---------- */
 .tp { position: relative; margin: 0 -8px; }
-.tp-row { position: absolute; left: 0; right: 0; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 600 13.5px var(--f-ui); text-align: left; cursor: pointer; display: grid; grid-template-columns: 104px minmax(0, 1fr) 56px 118px; gap: 12px; align-items: center; }
+.tp-row { position: absolute; left: 0; right: 0; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 600 13.5px var(--f-ui); text-align: left; cursor: pointer; display: grid; grid-template-columns: 124px minmax(0, 1fr) 56px 118px; gap: 12px; align-items: center; }
 .tp-row:hover { background: var(--panel2); } .tp-row[aria-pressed=true] { background: var(--panel2); }
 .tp-row[hidden] { display: none; }
 .tp-tr { position: relative; height: 16px; border-radius: 4px; background: var(--panel2); } .tp-row:hover .tp-tr, .tp-row[aria-pressed=true] .tp-tr { background: #222d3a; }
@@ -251,7 +258,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 #projTable tbody tr { cursor: pointer; } #projTable tr.sel td { background: var(--panel2); }
 #heat g[data-t] { cursor: pointer; } #heat g.sel .ink { fill: var(--accent2); }
 .hit:hover { fill: rgba(255,255,255,.06); }
-@media (max-width: 860px) { .fut { grid-template-columns: minmax(0, 1fr); gap: 20px; } .tp-row { grid-template-columns: 82px minmax(0, 1fr) 48px; gap: 9px; height: 40px; } .tp-d { display: none; } .custom .tp-row { grid-template-columns: 74px minmax(0, 1fr) 46px 58px; } .custom .tp-d { display: block; font-size: 11.5px; } }
+@media (max-width: 860px) { .fut { grid-template-columns: minmax(0, 1fr); gap: 20px; } .tp-row { grid-template-columns: 104px minmax(0, 1fr) 48px; gap: 9px; height: 40px; } .tp-d { display: none; } .custom .tp-row { grid-template-columns: 104px minmax(0, 1fr) 46px 58px; } .custom .tp-d { display: block; font-size: 11.5px; } }
 @media (prefers-reduced-motion: no-preference) {
   .tp-row { transition: transform .55s cubic-bezier(.3,.7,.2,1), background .15s; } .tp-tr i { transition: width .7s cubic-bezier(.2,.7,.2,1); } .pos i { transition: height .55s cubic-bezier(.2,.7,.2,1), background .3s; }
   .draw { stroke-dasharray: 1; animation: draw 1.5s cubic-bezier(.4,0,.2,1) both; } @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -283,7 +290,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .replay-ctl input { flex: 1; max-width: 420px; }
 .replay-ctl output { font: 600 13px var(--f-num); min-width: 9ch; }
 #replay { position: relative; }
-.rp { position: absolute; left: 0; right: 0; height: 28px; display: grid; grid-template-columns: 26px 116px minmax(0, 1fr) 40px; align-items: center; gap: 8px; }
+.rp { position: absolute; left: 0; right: 0; height: 28px; display: grid; grid-template-columns: 26px 134px minmax(0, 1fr) 40px; align-items: center; gap: 8px; }
 .rp .n { font: 500 12px var(--f-num); color: var(--muted); text-align: right; } .rp .t { font-weight: 600; font-size: 13px; white-space: nowrap; }
 .rp .p { font: 600 14px var(--f-num); text-align: right; }
 .rp .cells { display: grid; gap: 3px; height: 22px; }
@@ -301,7 +308,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   .scrolly { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .scrolly figure { top: calc(var(--hdr, 92px) + 48px); background: var(--bg); z-index: 5; padding: 8px 0 6px; border-bottom: 1px solid var(--line); }
   .step { min-height: 52vh; justify-content: flex-end; padding-bottom: 40px; } .step:last-child { min-height: 52vh; }
-  .rp { grid-template-columns: 20px 40px minmax(0, 1fr) 26px; gap: 6px; } .rp .cells { gap: 2px; } .rp .cells i { border-radius: 2px; }
+  .rp { grid-template-columns: 18px 58px minmax(0, 1fr) 26px; gap: 6px; } .rp .cells { gap: 2px; } .rp .cells i { border-radius: 2px; }
   .shock { grid-template-columns: minmax(0, 1fr) 48px; } .shock .b { grid-column: 1 / -1; grid-row: 2; }
   .nx { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
@@ -439,7 +446,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
       <button class="btn" id="clearLocks">Clear what-ifs</button>
       <button class="btn primary" id="run2">Re-run with what-ifs</button>
     </div>
-    <div class="legend" style="margin-top:10px"><span><i style="background:var(--accent);height:10px"></i>Home win</span><span><i style="background:var(--draw);height:10px"></i>Draw</span><span><i style="background:var(--gold);height:10px"></i>Away win</span><span>xG = model expected goals · Title swing = largest change in any contender's title chance between the best and worst result for them</span></div>
+    <div class="legend" style="margin-top:10px"><span>Bars show home win, draw and away win. Each club has its own colour; a draw is grey.</span><span>xG = model expected goals · Title swing = largest change in any contender's title chance between the best and worst result for them</span></div>
     <div id="fxList"></div>
   </div>
 </section>
@@ -748,11 +755,38 @@ function raceClubs() {
   return Object.keys(peak).filter(t => peak[t] >= 0.05).sort((a, b) => (lastSnap.title[b] || 0) - (lastSnap.title[a] || 0)).slice(0, 4).sort();
 }
 // Colour follows the club, never its rank: contenders get fixed slots in alphabetical order
+// Official club colours. main + trim = the kit badge; ink = the official colour used in charts (the main one,
+// or another of the club's own where the main one cannot be seen on a dark page); alt = used when two clubs clash.
+// Source: teamcolorcodes.com club pages; Brentford, Ipswich and Sunderland are not listed there (brandcolorcode.com, encycolorpedia.com, clubcolorcodes.com).
+const CLUB = Object.fromEntries(`Arsenal,EF0107,FFFFFF,EF0107,FFFFFF
+Aston Villa,670E36,95BFE5,95BFE5,FEE505
+Bournemouth,DA291C,000000,DA291C,EFDBB2
+Brentford,D20000,FFFFFF,D20000,FFB400
+Brighton,0057B8,FFCD00,FFCD00,0057B8
+Chelsea,034694,D1D3D4,6A7AB5,DBA111
+Coventry,059DD9,FFFFFF,059DD9,FFFFFF
+Crystal Palace,1B458F,C4122E,C4122E,A7A5A6
+Everton,003399,FFFFFF,FFFFFF,003399
+Fulham,FFFFFF,000000,FFFFFF,CC0000
+Hull,F18A01,000000,F18A01,FFFFFF
+Ipswich,3A64A3,FEFEFE,3A64A3,DE2C37
+Leeds,FFCD00,1D428A,FFCD00,1D428A
+Liverpool,C8102E,F6EB61,C8102E,00B2A9
+Man City,6CABDD,1C2C5B,6CABDD,FFC659
+Man United,DA291C,FBE122,DA291C,FBE122
+Newcastle,241F20,FFFFFF,FFFFFF,41B6E6
+Nott'm Forest,DD0000,FFFFFF,DD0000,FFFFFF
+Sunderland,EB172B,FFFFFF,EB172B,D1BF7F
+Tottenham,132257,FFFFFF,FFFFFF,132257`.split('\n').map(l => { const [t, main, trim, ink, alt] = l.split(','); return [t, { main: '#' + main, trim: '#' + trim, ink: '#' + ink, alt: '#' + alt }]; }));
+const lin = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+const lum = h => { const [r, g, b] = lin(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const lab = h => { const [r, g, b] = lin(h), l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0515 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), q = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b); return [0.2105 * l + 0.7936 * m - 0.0041 * q, 1.978 * l - 2.4286 * m + 0.4506 * q, 0.0259 * l + 0.7828 * m - 0.8087 * q]; };
+const clash = (a, b) => { const x = lab(a), y = lab(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) < 0.14; };
+const inkOn = h => (lum(h) + 0.05) / 0.054 > 1.05 / (lum(h) + 0.05) ? '#0a0e13' : '#ffffff';
+const colours = list => { const out = {}; list.forEach(t => { const c = CLUB[t] || { ink: '#8fa0b3', alt: '#c3ccd6' }, used = Object.values(out); out[t] = used.some(u => clash(u, c.ink)) && !used.some(u => clash(u, c.alt)) ? c.alt : c.ink; }); return out; };
 let COLOR_SET = null;
-function colorOf(team) {
-  if (!COLOR_SET) COLOR_SET = raceClubs();
-  const i = COLOR_SET.indexOf(team); return i >= 0 ? SERIES[i] : null;
-}
+function colorOf(team) { if (!COLOR_SET) COLOR_SET = colours(raceClubs()); return COLOR_SET[team] || (CLUB[team] || {}).ink || '#8fa0b3'; }
+const kit = t => CLUB[t] ? `<i class="kit" style="--a:${CLUB[t].main};--b:${CLUB[t].trim}" aria-hidden="true"></i>` : '';
 function renderBand(f) {
   const sim = f.sim, tb = M.table(f.played, f.teams), fav = sim.teams[0], second = sim.teams[1];
   const dflt = isDefault();
@@ -778,9 +812,9 @@ function renderBand(f) {
   story += ` <b>${esc(second.team)}</b> are next at ${pct(second.title)}. A typical title needs about ${sim.winPts.p50} points.`;
   $('bandStory').innerHTML = story;
   const bar = $('shareBar');
-  if (!bar.children.length) { bar.innerHTML = curTeams.map(t => `<div data-t="${esc(t)}" style="flex:0 1 0;background:${colorOf(t) || 'rgba(237,243,238,.55)'}"></div>`).join('') + '<div class="rest" style="flex:0 1 0"></div>'; bindTips(bar); bar.offsetWidth; }
+  if (!bar.children.length) { bar.innerHTML = curTeams.map(t => `<div data-t="${esc(t)}" style="flex:0 1 0;background:${colorOf(t)}"></div>`).join('') + '<div class="rest" style="flex:0 1 0"></div>'; bindTips(bar); bar.offsetWidth; }
   let restP = 1; sim.teams.forEach((t, i) => { const d = bar.querySelector(`[data-t="${CSS.escape(t.team)}"]`), on = t.title >= 0.01; if (on) restP -= t.title;
-    d.style.flexGrow = on ? t.title : 0; d.style.display = on ? '' : 'none'; d.style.order = i; d.textContent = t.title >= 0.12 ? `${t.team} ${pct(t.title)}` : t.title >= 0.04 ? ab(t.team) : ''; d.style.padding = t.title >= 0.04 ? '' : '0';
+    d.style.flexGrow = on ? t.title : 0; d.style.display = on ? '' : 'none'; d.style.order = i; d.textContent = t.title >= 0.12 ? `${t.team} ${pct(t.title)}` : t.title >= 0.04 ? ab(t.team) : ''; d.style.padding = t.title >= 0.04 ? '' : '0'; d.style.color = inkOn(colorOf(t.team));
     d.setAttribute('data-tip', `<b>${esc(t.team)}</b> wins the title in ${pct(t.title, 1)} of simulated seasons`); });
   const rs = bar.querySelector('.rest'); rs.style.order = 99; rs.style.flexGrow = Math.max(0, restP); rs.style.display = restP > 0.002 ? '' : 'none'; rs.style.padding = 0; rs.setAttribute('data-tip', `Every other club combined: ${pct(Math.max(0, restP), 1)}`);
   $('shareMeta').textContent = `${dflt ? 'Default settings' : 'Your scenario'}, results to ${fmtDate(lastDay)}`;
@@ -821,8 +855,8 @@ function tweenNum(el, to) {
 // first time the forecast is opened: everything grows in from zero
 let entered = false;
 function enterForecast() {
-  if (!entered) { entered = true; document.querySelectorAll('#titleChart i, #spotPos i').forEach(e => { e.style.transition = 'none'; e.style[e.closest('.pos') ? 'height' : 'width'] = 0; }); document.querySelectorAll('.tp-v, #bandNum').forEach(e => { e._v = 0; });
-    [...$('shareBar').children].forEach(e => { e.style.transition = 'none'; e.style.flexGrow = 0; }); $('shareBar').offsetWidth; document.querySelectorAll('#titleChart i, #spotPos i, #shareBar > div').forEach(e => { e.style.transition = ''; }); }
+  if (!entered) { entered = true; document.querySelectorAll('#titleChart .tp-tr i, #spotPos i').forEach(e => { e.style.transition = 'none'; e.style[e.closest('.pos') ? 'height' : 'width'] = 0; }); document.querySelectorAll('.tp-v, #bandNum').forEach(e => { e._v = 0; });
+    [...$('shareBar').children].forEach(e => { e.style.transition = 'none'; e.style.flexGrow = 0; }); $('shareBar').offsetWidth; document.querySelectorAll('#titleChart .tp-tr i, #spotPos i, #shareBar > div').forEach(e => { e.style.transition = ''; }); }
   renderForecast(last);
 }
 let club = null;
@@ -831,13 +865,13 @@ function markClub() { document.querySelectorAll('#projTable tbody tr, #heat g[da
 function renderTitle(f) {
   const el = $('titleChart'), tb = M.table(f.played, f.teams), dflt = isDefault(), RH = innerWidth <= 860 ? 42 : 38;
   $('t-forecast').classList.toggle('custom', !dflt); $('backReal').hidden = dflt;
-  if (!el.children.length) { el.innerHTML = curTeams.map(t => `<button class="tp-row" data-t="${esc(t)}"><span>${esc(t)}</span><span class="tp-tr"><i style="width:0;background:${colorOf(t) || 'var(--dim)'}"></i><em></em></span><span class="tp-v"></span><span class="tp-d"></span></button>`).join('');
+  if (!el.children.length) { el.innerHTML = curTeams.map(t => `<button class="tp-row" data-t="${esc(t)}"><span>${kit(t)}${esc(t)}</span><span class="tp-tr"><i style="width:0;background:${colorOf(t) || 'var(--dim)'}"></i><em></em></span><span class="tp-v"></span><span class="tp-d"></span></button>`).join('');
     el.addEventListener('click', e => { const b = e.target.closest('.tp-row'); if (b) pickClub(b.dataset.t); }); el.offsetWidth; }
   const vis = f.sim.teams.filter(t => t.title >= 0.0005 || (!dflt && realOdds(t.team) >= 0.0005)), max = Math.max(0.05, ...vis.map(t => Math.max(t.title, realOdds(t.team))));
   [...el.children].forEach(b => { const i = vis.findIndex(t => t.team === b.dataset.t); b.hidden = i < 0; if (i < 0) return;
     const t = vis[i], real = realOdds(t.team), d = t.title - real, D = b.querySelector('.tp-d');
     b.style.transform = `translateY(${i * RH}px)`; b.setAttribute('aria-pressed', t.team === club);
-    b.querySelector('i').style.width = t.title / max * 100 + '%'; b.querySelector('em').style.left = real / max * 100 + '%';
+    b.querySelector('.tp-tr i').style.width = t.title / max * 100 + '%'; b.querySelector('em').style.left = real / max * 100 + '%';
     tweenNum(b.querySelector('.tp-v'), t.title);
     D.className = 'tp-d' + (dflt || Math.abs(d) < 0.0005 ? '' : d > 0 ? ' up' : ' down');
     D.textContent = dflt ? `${tb.find(r => r.team === t.team).pts} pts now` : Math.abs(d) < 0.0005 ? 'no change' : `${d > 0 ? '▲' : '▼'} ${Math.abs(d * 100).toFixed(1)} pp`; });
@@ -864,12 +898,12 @@ function futInit(f) {
   const S = f.sim.samples; if (!S) { $('futCard').hidden = true; return; }
   const was = fut.S && fut.i > 0, resize = fut.S === S, keep = fut.i; cancelAnimationFrame(fut.raf); fut.on = false; fut.S = S;
   fut.top = f.sim.teams.slice(0, 3).map(t => t.team); fut.prob = Object.fromEntries(f.sim.teams.map(t => [t.team, t.title]));
-  const fb = SERIES.filter(c => !fut.top.some(t => colorOf(t) === c)); fut.col = Object.fromEntries(fut.top.map(t => [t, css((colorOf(t) || fb.shift()).slice(4, -1))]));
+  const near = colours([...fut.top].sort()); fut.col = Object.fromEntries(fut.top.map(t => [t, fut.top.every(q => q === t || !clash(colorOf(q), colorOf(t))) ? colorOf(t) : near[t]]));
   const cv = $('futCv'), W = Math.max(280, cv.parentNode.clientWidth ? cv.clientWidth : 600), H = innerWidth <= 860 ? 290 : 380, dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; fut.W = W; fut.H = H; fut.dpr = dpr; fut.base = document.createElement('canvas'); fut.base.width = cv.width; fut.base.height = cv.height;
   fut.r0 = Math.min(...f.sim.fixtures.map(x => x.round || 99)) - 1; fut.r1 = S.rounds;
   const ti = fut.top.map(t => S.teams.indexOf(t)); let lo = 999, hi = 0; ti.forEach(i => { lo = Math.min(lo, futPt(0, i, fut.r0)); for (let z = 0; z < S.n; z++) hi = Math.max(hi, futPt(z, i, fut.r1)); }); fut.lo = Math.floor(lo / 10) * 10; fut.hi = Math.ceil(hi / 10) * 10;
-  futGrid(); $('futTally').innerHTML = fut.top.concat('Another club').map(t => `<div data-t="${esc(t)}" style="--c:${fut.col[t] || '#c3ccd6'}"><div class="hd"><span>${esc(t)}</span><span>0</span></div><div class="dots">${'<i></i>'.repeat(S.n)}</div><small></small></div>`).join('');
+  futGrid(); $('futTally').innerHTML = fut.top.concat('Another club').map(t => `<div data-t="${esc(t)}" style="--c:${fut.col[t] || '#c3ccd6'}"><div class="hd"><span>${kit(t)}${esc(t)}</span><span>0</span></div><div class="dots">${'<i></i>'.repeat(S.n)}</div><small></small></div>`).join('');
   const rest = 1 - fut.top.reduce((a, t) => a + fut.prob[t], 0); [...$('futTally').children].forEach(d => { const p = fut.prob[d.dataset.t] ?? rest; d.querySelector('small').textContent = `Forecast: ${pct(p)}`; });
   fut.i = 0; const n = resize ? keep : was ? S.n : 0; for (let z = 0; z < n; z++) futAdd(z); futPaint(); futLabel();
 }
@@ -948,7 +982,7 @@ function renderForecast(f) {
     (remBy[fx.h] = remBy[fx.h] || []).push({ opp: fx.a, home: true }); (remBy[fx.a] = remBy[fx.a] || []).push({ opp: fx.h, home: false }); });
   const runIn = t => { const L = remBy[t] || []; return L.reduce((a, g) => a + byTeam[g.opp].net + (g.home ? -f.fit.home / 2 : f.fit.home / 2), 0) / (L.length || 1); };
   const sg = (v, d) => `${v >= 0 ? '+' : ''}${v.toFixed(d)}`, O = tb.map((r, i) => ({ r, i, s: byTeam[r.team], ri: runIn(r.team), nx: (remBy[r.team] || []).slice(0, 3).map(g => `${ab(g.opp)} (${g.home ? 'h' : 'a'})`).join(', ') }));
-  const cols = [['Club', o => -o.i, o => `${o.i + 1}. ${esc(o.r.team)}${adjust[o.r.team] ? ' <span class="tag">adj</span>' : ''}`, 'l'], ['P', o => o.r.p, o => o.r.p], ['W-D-L', o => o.r.w, o => `${o.r.w}-${o.r.d}-${o.r.l}`], ['Goals', o => o.r.gf, o => `${o.r.gf}:${o.r.ga}`], ['GD', o => o.r.gf - o.r.ga, o => sg(o.r.gf - o.r.ga, 0)], ['Pts', o => o.r.pts, o => `<b>${o.r.pts}</b>`]]
+  const cols = [['Club', o => -o.i, o => `<span style="display:inline-block;width:22px">${o.i + 1}</span>${kit(o.r.team)}${esc(o.r.team)}${adjust[o.r.team] ? ' <span class="tag">adj</span>' : ''}`, 'l'], ['P', o => o.r.p, o => o.r.p], ['W-D-L', o => o.r.w, o => `${o.r.w}-${o.r.d}-${o.r.l}`], ['Goals', o => o.r.gf, o => `${o.r.gf}:${o.r.ga}`], ['GD', o => o.r.gf - o.r.ga, o => sg(o.r.gf - o.r.ga, 0)], ['Pts', o => o.r.pts, o => `<b>${o.r.pts}</b>`]]
     .concat(hasXg ? [['xG', o => o.r.xgf - o.r.xga, o => `${o.r.xgf.toFixed(1)}:${o.r.xga.toFixed(1)}`]] : [], [['Rating', o => o.s.net, o => sg(o.s.net, 2)], ['Next 3', null, o => `<span class="muted" style="font-size:12px">${o.nx}</span>`, 'l'], ['Run-in', o => o.ri, o => sg(o.ri, 2)], ['xPts', o => o.s.xPts, o => o.s.xPts.toFixed(1)], ['Title', o => o.s.title, o => `<b>${pct(o.s.title)}</b>`], ['Top 4', o => o.s.top4, o => pct(o.s.top4)], ['Releg.', o => o.s.releg, o => pct(o.s.releg)]]);
   const drawTbl = () => { const c = tblSort && cols.find(q => q[0] === tblSort.k), L = O.slice(); if (c) L.sort((a, b) => (c[1](b) - c[1](a)) * tblSort.d || a.i - b.i);
     $('projTable').innerHTML = `<thead><tr>${cols.map(q => `<th class="${q[3] || ''}"${c === q ? ` aria-sort="${tblSort.d > 0 ? 'descending' : 'ascending'}"` : ''}>${q[1] ? `<button data-k="${q[0]}">${q[0]}${c === q ? (tblSort.d > 0 ? ' ↓' : ' ↑') : ''}</button>` : q[0]}</th>`).join('')}</tr></thead><tbody>${L.map(o => `<tr data-t="${esc(o.r.team)}">${cols.map(q => `<td class="${q[3] || ''}">${q[2](o)}</td>`).join('')}</tr>`).join('')}</tbody>`; markClub(); };
@@ -991,11 +1025,11 @@ function enrich(sim) {
 }
 function fxRow(fx) {
   const key = fx.h + '|' + fx.a, L = locked[key];
-  const seg = (cls, p, lab) => `<div class="${cls}" style="flex:${Math.max(p, 0.001)}">${p >= 0.14 ? Math.round(p * 100) + '%' : ''}</div>`;
+  const two = colours([fx.h, fx.a]), seg = (cls, p, c) => `<div class="${cls}${c && lum(c) < 0.1 ? ' dark' : ''}" style="flex:${Math.max(p, 0.001)}${c ? `;background:${c};color:${inkOn(c)}` : ''}">${p >= 0.14 ? Math.round(p * 100) + '%' : ''}</div>`;
   const b = fx.best, swTxt = b && b.sw >= 0.005 ? `${esc(b.club)} ${Math.round(Math.min(...b.v.filter(x => x != null)) * 100)}–${Math.round(Math.max(...b.v.filter(x => x != null)) * 100)}%` : '<span class="muted">—</span>';
   const swTip = b ? `<b>${esc(b.club)} title chance</b><br>if ${esc(fx.h)} win: ${b.v[0] == null ? 'n/a' : pct(b.v[0], 1)}<br>if draw: ${b.v[1] == null ? 'n/a' : pct(b.v[1], 1)}<br>if ${esc(fx.a)} win: ${b.v[2] == null ? 'n/a' : pct(b.v[2], 1)}` : '';
-  return `<div class="fx${L ? ' locked' : ''}"><div class="when">${fx.utc ? fmtWhen(fx.utc) : ''}</div><div class="h">${esc(fx.h)}</div><div class="vs">v</div><div>${esc(fx.a)}</div>
-    <div class="pbar" data-tip="<b>${esc(fx.h)} v ${esc(fx.a)}</b><br>Home ${pct(fx.pH, 1)} · Draw ${pct(fx.pD, 1)} · Away ${pct(fx.pA, 1)}${L ? '<br><i>locked what-if</i>' : ''}">${seg('ph', fx.pH)}${seg('pd', fx.pD)}${seg('pa', fx.pA)}</div>
+  return `<div class="fx${L ? ' locked' : ''}"><div class="when">${fx.utc ? fmtWhen(fx.utc) : ''}</div><div class="h">${kit(fx.h)}${esc(fx.h)}</div><div class="vs">v</div><div>${kit(fx.a)}${esc(fx.a)}</div>
+    <div class="pbar" data-tip="<b>${esc(fx.h)} v ${esc(fx.a)}</b><br>Home ${pct(fx.pH, 1)} · Draw ${pct(fx.pD, 1)} · Away ${pct(fx.pA, 1)}${L ? '<br><i>locked what-if</i>' : ''}">${seg('ph', fx.pH, two[fx.h])}${seg('pd', fx.pD)}${seg('pa', fx.pA, two[fx.a])}</div>
     <div class="xg">xG ${fx.xgH.toFixed(1)}–${fx.xgA.toFixed(1)}</div><div class="sw" data-tip="${swTip}">${swTxt}</div>
     <div class="wf">${['H', 'D', 'A'].map(o => `<button data-k="${esc(key)}" data-o="${o}" class="${L === o ? 'on' : ''}" title="Lock ${o === 'H' ? 'home win' : o === 'D' ? 'draw' : 'away win'}">${o}</button>`).join('')}</div></div>`;
 }
@@ -1082,7 +1116,7 @@ function renderExplorer() {
   const s = $('exSeason').value, mw = +$('exMW').value, r = BT.detail.find(x => x.s === s && x.mw === mw);
   const entries = Object.entries(r.probs).sort((a, b) => b[1] - a[1]);
   if (!r.probs[r.champ]) entries.push([r.champ, r.pc]);
-  hbars($('exChart'), entries.map(([t, p]) => ({ label: t, value: p, text: pct(p), note: t === r.champ ? '★ eventual champion' : '', tip: `<b>${esc(t)}</b> · ${s} after MW${mw}: ${pct(p, 1)}${t === r.champ ? '<br>Won the title' : ''}` })), { max: 1, aria: 'Historical title probabilities' });
+  hbars($('exChart'), entries.map(([t, p]) => ({ label: t, color: (CLUB[t] || {}).ink || '#8fa0b3', value: p, text: pct(p), note: t === r.champ ? '★ eventual champion' : '', tip: `<b>${esc(t)}</b> · ${s} after MW${mw}: ${pct(p, 1)}${t === r.champ ? '<br>Won the title' : ''}` })), { max: 1, aria: 'Historical title probabilities' });
 }
 $('exSeason').addEventListener('change', renderExplorer); $('exMW').addEventListener('change', renderExplorer);
 
@@ -1135,6 +1169,7 @@ function renderProv() {
   <li>Match-level results for ${D.seasons.map(s => `${s.season} (${s.matches.length})`).join(', ')} — what the live model needs (current season + up to two look-back seasons).</li>
   <li>Season summaries for 1993/94–2025/26 computed from the match files; 1992/93 champion row added from the official record.</li>
   <li>Backtest output: per-season forecasts for the selected model at six checkpoints, summary metrics for ${Object.keys(D.backtest.configs).length} configurations, and calibration bins.</li></ul>
+  <h3>Club colours</h3><p>Hex codes come from each club's page on <a href="https://teamcolorcodes.com/soccer/premier-league-color-codes/">teamcolorcodes.com</a>. Brentford, Ipswich and Sunderland are not listed there, so theirs come from brandcolorcode.com, encycolorpedia.com and clubcolorcodes.com. The badge beside a name shows the club's main colour. Where that is too dark to read on this page, charts use another of the club's own colours.</p>
   <h3>Integrity checks</h3><ul>${Object.entries(P.integrity).map(([k, v]) => `<li><code>${esc(k)}</code>: ${esc(v)}</li>`).join('')}
   <li>The backtest is reproducible: running <code>node tools/backtest.js</code> on the full history regenerates identical numbers (seeded RNG). Spot-checked here for 2025/26 at MW 5, 10 and 30.</li></ul>
   <h3>Licence</h3><p class="muted">${esc(P.license_note)}</p>
@@ -1168,7 +1203,7 @@ function initStory() {
   addEventListener('scroll', onScroll, { passive: true }); setStep(0, true);
   // match swings
   swingClub = Object.entries(FH.latest.title).sort((a, b) => b[1] - a[1])[0][0];
-  const seg = $('stSwingSeg'); seg.innerHTML = ST.contenders.map(t => `<button data-c="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+  const seg = $('stSwingSeg'); seg.innerHTML = ST.contenders.map(t => `<button data-c="${esc(t)}" aria-pressed="false">${kit(t)}${esc(t)}</button>`).join('');
   seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { swingClub = b.dataset.c; drawSwing(); } });
   initReplay(); textLuck(); renderShocks(); renderNext();
   $('stGo').addEventListener('click', () => show('fixtures', true));
@@ -1231,7 +1266,7 @@ function initReplay() {
   curTeams.forEach(t => { let p = 0, gd = 0, gf = 0; G[t] = ms.filter(m => m.h === t || m.a === t).map(m => { const f = m.h === t ? m.hg : m.ag, a = m.h === t ? m.ag : m.hg; p += f > a ? 3 : f === a ? 1 : 0; gd += f - a; gf += f; return { m, d: f - a, p, gd, gf }; }); });
   const n = Math.max(...curTeams.map(t => G[t].length)), RH = 30, at = $('rpAt'); at.max = n; at.value = n; box.style.height = curTeams.length * RH + 'px';
   const colr = d => d === 0 ? '#46525f' : d > 0 ? ['#2c67ad', '#3f8ae0', '#8dc0ff'][Math.min(2, d - 1)] : ['#9c4f22', '#d9722f', '#ffab78'][Math.min(2, -d - 1)];
-  box.innerHTML = curTeams.map(t => `<div class="rp" data-t="${esc(t)}"><span class="n"></span><span class="t">${innerWidth <= 860 ? ab(t) : esc(t)}</span><div class="cells" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${G[t].map(g => `<i style="background:${colr(g.d)}" data-tip="<b>${score(g.m)}</b><br>${dShort(g.m.day)}"></i>`).join('')}</div><span class="p"></span></div>`).join('');
+  box.innerHTML = curTeams.map(t => `<div class="rp" data-t="${esc(t)}"><span class="n"></span><span class="t">${kit(t)}${innerWidth <= 860 ? ab(t) : esc(t)}</span><div class="cells" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${G[t].map(g => `<i style="background:${colr(g.d)}" data-tip="<b>${score(g.m)}</b><br>${dShort(g.m.day)}"></i>`).join('')}</div><span class="p"></span></div>`).join('');
   bindTips(box); const rows = [...box.children];
   const paint = k => { const s = t => G[t][Math.min(k, G[t].length) - 1] || { p: 0, gd: 0, gf: 0 }, ord = curTeams.slice().sort((a, b) => s(b).p - s(a).p || s(b).gd - s(a).gd || s(b).gf - s(a).gf || a.localeCompare(b));
     rows.forEach(r => { const t = r.dataset.t, i = ord.indexOf(t); r.style.transform = `translateY(${i * RH}px)`; r.querySelector('.n').textContent = i + 1; r.querySelector('.p').textContent = s(t).p; [...r.querySelector('.cells').children].forEach((c, j) => c.style.opacity = j < k ? 1 : 0.07); });
@@ -1280,11 +1315,11 @@ function drawLuck() {
 function renderShocks() {
   const L = ST.matches.slice().sort((a, b) => a.p[a.k] - b.p[b.k]).slice(0, 6), md = ST.model;
   $('stShockTxt').innerHTML = `The six results the model thought least likely the evening before. Surprises are normal: it expected its most likely outcome to land ${Math.round(md.expected)} times in ${md.n} matches, and it has landed ${md.hits}.`;
-  $('stShock').innerHTML = L.map(m => `<div class="shock"><div class="r">${esc(m.h)}<span class="num">${m.hg}–${m.ag}</span>${esc(m.a)}<small>${dShort(m.day)}, chance of ${m.k === 1 ? 'a draw' : `${esc(m.k ? m.a : m.h)} winning`}</small></div><div class="b"><i style="width:${(m.p[m.k] * 100).toFixed(1)}%"></i></div><div class="v">${Math.round(m.p[m.k] * 100)}%</div></div>`).join('');
+  $('stShock').innerHTML = L.map(m => `<div class="shock"><div class="r">${kit(m.h)}${esc(m.h)}<span class="num">${m.hg}–${m.ag}</span>${kit(m.a)}${esc(m.a)}<small>${dShort(m.day)}, chance of ${m.k === 1 ? 'a draw' : `${esc(m.k ? m.a : m.h)} winning`}</small></div><div class="b"><i style="width:${(m.p[m.k] * 100).toFixed(1)}%"></i></div><div class="v">${Math.round(m.p[m.k] * 100)}%</div></div>`).join('');
 }
 function renderNext() {
   if (!ST.next.length) { $('stNextSec').hidden = true; return; }
-  $('stNext').innerHTML = ST.next.map(f => `<div class="nx"><div><div class="r">${esc(f.h)} v ${esc(f.a)}</div><small>${fmtWhen(f.utc)}</small></div><div><small>${esc(f.best.t)}’s title chance after</small><div class="o">${[`${ab(f.h)} win`, 'Draw', `${ab(f.a)} win`].map((l, i) => `<div><b>${pct(f.best.v[i])}</b>${l}</div>`).join('')}</div></div></div>`).join('');
+  $('stNext').innerHTML = ST.next.map(f => `<div class="nx"><div><div class="r">${kit(f.h)}${esc(f.h)} v ${kit(f.a)}${esc(f.a)}</div><small>${fmtWhen(f.utc)}</small></div><div><small>${esc(f.best.t)}’s title chance after</small><div class="o">${[`${ab(f.h)} win`, 'Draw', `${ab(f.a)} win`].map((l, i) => `<div><b>${pct(f.best.v[i])}</b>${l}</div>`).join('')}</div></div></div>`).join('');
 }
 
 // ---------- init ----------

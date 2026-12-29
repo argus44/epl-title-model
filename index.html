@@ -221,6 +221,54 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   #openDrawer { padding: 7px 9px; }
   .grid12 { grid-template-columns: minmax(0, 1fr); } .grid12 > * { grid-column: 1 / -1; }
 }
+
+/* ---------- season story ---------- */
+.st-open { padding: 34px 0 10px; max-width: 900px; }
+.st-open h1 { font-size: clamp(38px, 6.4vw, 84px); font-weight: 800; letter-spacing: -.045em; line-height: .96; }
+.st-open p { color: #b6c1cd; font-size: 17px; line-height: 1.55; margin-top: 20px; max-width: 56ch; }
+.st-sec { padding: 76px 0 0; }
+.st-sec > h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; max-width: 24ch; }
+.st-sec > p { color: #b6c1cd; font-size: 15.5px; line-height: 1.6; max-width: 66ch; margin: 12px 0 20px; }
+.st-sec > p b, .st-open b { color: var(--text); }
+.st-sec > p.st-src { color: var(--muted); font-size: 12.5px; margin-top: 10px; max-width: 80ch; }
+.scrolly { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 330px); gap: 36px; margin-top: 10px; }
+.scrolly figure { position: sticky; top: calc(var(--hdr, 92px) + 16px); align-self: start; margin: 0; }
+.step { min-height: 68vh; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .3s; }
+.step.on { opacity: 1; }
+.step:last-child { min-height: 78vh; }
+.step .wk { color: var(--muted); font-size: 13px; font-weight: 600; }
+.step h3 { font-size: 25px; font-weight: 800; letter-spacing: -.025em; line-height: 1.12; margin: 4px 0 10px; }
+.step p { color: #c7d1dc; font-size: 15px; line-height: 1.6; }
+.seg { display: inline-flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+.seg button { font: 700 13px var(--f-ui); min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line2); background: transparent; color: var(--muted); cursor: pointer; }
+.seg button.on { color: var(--text); background: var(--panel2); border-color: currentColor; }
+.replay-ctl { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.replay-ctl input { flex: 1; max-width: 420px; }
+.replay-ctl output { font: 600 13px var(--f-num); min-width: 9ch; }
+#replay { position: relative; }
+.rp { position: absolute; left: 0; right: 0; height: 28px; display: grid; grid-template-columns: 26px 116px minmax(0, 1fr) 40px; align-items: center; gap: 8px; }
+.rp .n { font: 500 12px var(--f-num); color: var(--muted); text-align: right; } .rp .t { font-weight: 600; font-size: 13px; white-space: nowrap; }
+.rp .p { font: 600 14px var(--f-num); text-align: right; }
+.rp .cells { display: grid; gap: 3px; height: 22px; }
+.rp .cells i { border-radius: 4px; transition: opacity .15s; }
+.shock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 260px) 52px; gap: 18px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.shock .r { font-size: clamp(16px, 2vw, 20px); font-weight: 700; letter-spacing: -.01em; } .shock .r .num { margin: 0 6px; }
+.shock small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 500; letter-spacing: 0; }
+.shock .b { height: 8px; border-radius: 4px; background: var(--panel2); } .shock .b i { display: block; height: 100%; border-radius: 4px; background: var(--gold); }
+.shock .v { font: 600 16px var(--f-num); text-align: right; }
+.nx { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; align-items: center; }
+.nx .r { font-size: 17px; font-weight: 700; } .nx small { color: var(--muted); font-size: 12.5px; }
+.nx .o { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 12.5px; color: var(--muted); } .nx .o b { display: block; font: 600 18px var(--f-num); color: var(--text); }
+@media (max-width: 860px) {
+  .st-open { padding-top: 18px; } .st-sec { padding-top: 56px; }
+  .scrolly { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .scrolly figure { top: var(--hdr, 92px); background: var(--bg); z-index: 5; padding: 8px 0 6px; border-bottom: 1px solid var(--line); }
+  .step { min-height: 52vh; justify-content: flex-end; padding-bottom: 40px; } .step:last-child { min-height: 52vh; }
+  .rp { grid-template-columns: 20px 40px minmax(0, 1fr) 26px; gap: 6px; } .rp .cells { gap: 2px; } .rp .cells i { border-radius: 2px; }
+  .shock { grid-template-columns: minmax(0, 1fr) 48px; } .shock .b { grid-column: 1 / -1; grid-row: 2; }
+  .nx { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) { .rp { transition: transform .45s cubic-bezier(.3,.7,.2,1); } }
 </style>
 </head>
 <body>
@@ -239,7 +287,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 <div class="shell">
   <aside class="rail">
     <nav id="nav" aria-label="Sections">
-    <button data-t="forecast" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Forecast</span></button>
+    <button data-t="story" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg><span class="long">Season story</span><span class="short">Story</span></button>
+    <button data-t="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Forecast</span></button>
     <button data-t="fixtures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="long">Fixtures &amp; what-if</span><span class="short">Fixtures</span></button>
     <button data-t="backtest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Backtest</span></button>
     <button data-t="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span class="long">History 1992–2026</span><span class="short">History</span></button>
@@ -252,7 +301,32 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 <main>
 
 <!-- ============ FORECAST ============ -->
-<section class="tab on" id="t-forecast">
+<section class="tab on" id="t-story">
+  <div class="st-open"><h1 id="stHead"></h1><p id="stDek"></p></div>
+  <div class="scrolly">
+    <figure><div id="stRace"></div></figure>
+    <div id="stSteps"></div>
+  </div>
+  <div class="st-sec"><h2>The results that moved the title</h2>
+    <p id="stSwingTxt"></p>
+    <div class="seg" id="stSwingSeg"></div><div id="stSwing"></div>
+    <p class="st-src">Each dot is one match. Its height is the club's title chance given that result, minus their chance the evening before. Coloured dots are the club's own games; grey dots are everyone else's. Tap or hover for the score.</p></div>
+  <div class="st-sec"><h2>Watch the table take shape</h2>
+    <p>Every result for every club, in the order they played them. Press play and the clubs climb and fall with their points.</p>
+    <div class="replay-ctl"><button class="btn primary" id="rpPlay">Play</button><input type="range" id="rpAt" min="1" step="1" aria-label="Games played"><output id="rpOut"></output></div>
+    <div class="legend"><span><i style="background:#3f8ae0;height:12px"></i>Win</span><span><i style="background:#46525f;height:12px"></i>Draw</span><span><i style="background:#d9722f;height:12px"></i>Loss</span><span>Brighter means a bigger margin</span></div>
+    <div id="replay"></div></div>
+  <div class="st-sec"><h2 id="stPaceHead"></h2><p id="stPaceTxt"></p><div class="legend" id="stPaceLeg"></div><div id="stPace"></div>
+    <p class="st-src">Each grey line is one champion since 1993/94, measured against the average champion after the same number of games.</p></div>
+  <div class="st-sec"><h2 id="stLuckHead"></h2><p id="stLuckTxt"></p>
+    <div class="legend"><span><i style="background:var(--text);width:10px;height:10px;border-radius:50%"></i>Points won</span><span><i style="background:transparent;border:2px solid var(--muted);width:10px;height:10px;border-radius:50%"></i>Points the chances deserved</span></div>
+    <div id="stLuck"></div><p class="st-src" id="stLuckSrc"></p></div>
+  <div class="st-sec"><h2>The results nobody saw coming</h2><p id="stShockTxt"></p><div id="stShock"></div></div>
+  <div class="st-sec" id="stNextSec"><h2>What could change it next</h2><p>The upcoming matches with the most riding on them, and what each result would leave the club with.</p><div id="stNext"></div>
+    <div style="margin:20px 0 40px"><button class="btn primary" id="stGo">Try your own results</button></div></div>
+</section>
+
+<section class="tab" id="t-forecast">
   <div class="grid12 results" id="results">
     <div class="card hero-card c12" id="band" aria-live="polite">
       <div class="hero-grid">
@@ -402,6 +476,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
     </ol>
     <p>Title probability is the share of simulated seasons a club finishes first. Results are reproducible: the random generator is seeded.</p>
     <p><b>Fixtures and what-ifs.</b> The official calendar is used to label each simulated match with its matchweek (for the points path and the fixture list) and to compute each club's run-in difficulty. Because ratings are held fixed within a simulated season, the <em>order</em> of fixtures does not change final-table probabilities. Match probabilities in the fixture list are simulated frequencies, so they include rating uncertainty. A locked what-if result is imposed by re-drawing that match's scoreline until it has the chosen outcome, so goal difference stays realistic. "Title swing" is computed from the same simulations: P(title | home win), P(title | draw) and P(title | away win) for every contender.</p>
+    <p><b>Season story.</b> For each matchday the season is simulated 40,000 times from what was known the evening before. A match's effect on a club is its title chance in the simulations where that match had its actual outcome (home win, draw or away win), minus its chance overall. This isolates each result, so the effects do not add up exactly to the weekly change. Points deserved come from turning each match's expected goals into win, draw and loss chances.</p>
     <h3>Indicators deliberately used — and not used</h3>
     <ul>
       <li><b>Used:</b> goals for/against, opponent strength (built into the fit), home advantage, prior-season performance, promotion status, current points (the simulation starts from the real table).</li>
@@ -493,9 +568,10 @@ function hideTip() { tip.style.display = 'none'; }
 function bindTips(root) { root.querySelectorAll('[data-tip]').forEach(el => { el.addEventListener('mousemove', e => showTip(e, el.getAttribute('data-tip'))); el.addEventListener('mouseleave', hideTip); }); }
 
 // ---------- tabs ----------
-const VIEWS = ['forecast', 'fixtures', 'backtest', 'history', 'method', 'data'];
+const HAS_STORY = !!(D.story && D.story.ready), HOME = HAS_STORY ? 'story' : 'forecast';
+const VIEWS = ['story', 'forecast', 'fixtures', 'backtest', 'history', 'method', 'data'];
 function show(view, push) {
-  if (!VIEWS.includes(view)) view = 'forecast';
+  if (!VIEWS.includes(view) || (view === 'story' && !HAS_STORY)) view = HOME;
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.t === view));
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + view));
   if (push && location.hash.slice(1) !== view) { try { history.replaceState(null, '', '#' + view); } catch (e) { location.hash = view; } }
@@ -532,7 +608,7 @@ $('mwPill').textContent = `${cur.season} · after matchweek ${mwNow}`;
 $('railNote').innerHTML = `<span><b>${cur.matches.length}</b> of ${curTeams.length * (curTeams.length - 1)} matches played</span><span>Results to <b>${fmtDate(lastDay)}</b></span><span>Updates itself after every match via GitHub Actions.</span><span>Sports analytics, not betting advice.</span>`;
 // header height drives the sticky rail offset
 const setHdr = () => document.documentElement.style.setProperty('--hdr', $('top').offsetHeight + 'px');
-setHdr(); addEventListener('resize', setHdr);
+setHdr(); addEventListener('resize', setHdr); if (window.ResizeObserver) new ResizeObserver(setHdr).observe($('top'));
 // settings drawer
 function drawer(open) { document.body.classList.toggle('drawer-open', open); $('drawer').setAttribute('aria-hidden', open ? 'false' : 'true'); $('openDrawer').setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) setTimeout(() => $('closeDrawer').focus(), 50); else $('openDrawer').focus(); }
 $('openDrawer').addEventListener('click', () => drawer(true));
@@ -928,6 +1004,152 @@ function renderProv() {
   <p class="disclaimer">This is a statistical model for sports analytics and education. It is not betting advice and is not affiliated with the Premier League or any club.</p>`;
 }
 
+// ---------- season story ----------
+const ST = D.story, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide = el => Math.max(280, el.clientWidth);
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const nWord = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n);
+let stInit = false, race = null, swingClub = null, rpTimer = null;
+function drawStory() {
+  if (!HAS_STORY) return;
+  if (!stInit) { stInit = true; initStory(); }
+  drawRaceBase(); drawSwing(); drawPace(); drawLuck();
+}
+function initStory() {
+  const tb = M.table(cur.matches, curTeams), gap = tb[0].pts - tb[1].pts;
+  $('stHead').textContent = ST.headline;
+  $('stDek').innerHTML = `${ST.played} matches in, <b>${esc(tb[0].team)}</b> ${gap ? `lead by ${gap} point${gap > 1 ? 's' : ''}` : 'lead on goal difference'}. Scroll to see how the title odds got here week by week, which results did it, who has been lucky, and what could still change.`;
+  $('stSteps').innerHTML = ST.beats.map((b, i) => `<div class="step" data-i="${i}"><span class="wk">${b.now && ST.live ? `During matchweek ${b.mw + 1}` : `Matchweek ${b.mw}`}</span><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>`).join('');
+  race = { at: ST.beats[0].mw, step: 0, raf: 0 };
+  // the step nearest the reading line drives the chart
+  let tick = false; const onScroll = () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false;
+    if (!$('t-story').classList.contains('on')) return;
+    const line = innerHeight * (innerWidth <= 860 ? 0.82 : 0.55); let best = 0, bd = 1e9;
+    document.querySelectorAll('.step').forEach((el, i) => { const r = el.getBoundingClientRect(), y = innerWidth <= 860 ? r.bottom - 60 : (r.top + r.bottom) / 2, d = Math.abs(y - line); if (d < bd) { bd = d; best = i; } });
+    setStep(best); }); };
+  addEventListener('scroll', onScroll, { passive: true }); setStep(0, true);
+  // match swings
+  swingClub = Object.entries(FH.latest.title).sort((a, b) => b[1] - a[1])[0][0];
+  const seg = $('stSwingSeg'); seg.innerHTML = ST.contenders.map(t => `<button data-c="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+  seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { swingClub = b.dataset.c; drawSwing(); } });
+  initReplay(); textLuck(); renderShocks(); renderNext();
+  $('stGo').addEventListener('click', () => show('fixtures', true));
+}
+function setStep(i, force) {
+  if (!force && i === race.step) return; race.step = i;
+  document.querySelectorAll('.step').forEach((el, k) => el.classList.toggle('on', k === i));
+  const b = ST.beats[i], target = b.now ? raceEnd() : b.mw; cancelAnimationFrame(race.raf);
+  if (calm || force) { race.at = target; paintRace(); return; }
+  const from = race.at, t0 = performance.now(), dur = 350 + 110 * Math.min(8, Math.abs(target - from));
+  const go = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); race.at = from + (target - from) * e; paintRace(); if (k < 1) race.raf = requestAnimationFrame(go); };
+  race.raf = requestAnimationFrame(go);
+}
+const raceEnd = () => { const s = FH.snapshots, l = s[s.length - 1]; return ST.live ? l.mw + Math.min(0.9, Math.max(0.2, (FH.latest.played - l.played) / (curTeams.length / 2))) : l.mw; };
+function racePts(t) { const p = FH.snapshots.map(s => [s.mw, s.title[t] || 0]); if (ST.live) p.push([raceEnd(), FH.latest.title[t] || 0]); return p; }
+function drawRaceBase() {
+  const el = $('stRace'), small = innerWidth <= 860, W = wide(el), Hh = small ? 250 : Math.max(340, Math.min(540, innerHeight - 220));
+  race.g = { W, H: Hh, l: 38, r: small ? 86 : 118, t: 14, b: 26 }; paintRace();
+}
+function paintRace() {
+  if (!race.g) return; const { W, H, l, r, t, b } = race.g, end = raceEnd(), x0 = FH.snapshots[0].mw, beat = ST.beats[race.step];
+  const top = Math.ceil(Math.max(...ST.contenders.flatMap(c => racePts(c).map(p => p[1]))) * 10 + 0.4) / 10;
+  const x = v => l + (v - x0) / (end - x0) * (W - l - r), y = v => t + (1 - v / top) * (H - t - b);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Title chances by matchweek">`;
+  for (let v = 0; v <= top + 1e-9; v += 0.2) s += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${l - 7}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`;
+  const every = Math.ceil(FH.snapshots.length * 24 / (W - l - r)); FH.snapshots.forEach((sn, i) => { if (i % every === 0) s += `<text x="${x(sn.mw)}" y="${H - 6}" text-anchor="middle">${sn.mw}</text>`; });
+  const heads = [];
+  for (const c of ST.contenders) { const p = racePts(c), foc = beat.focus.includes(c), col = colorOf(c);
+    s += `<path d="${p.map((q, i) => (i ? 'L' : 'M') + x(q[0]) + ' ' + y(q[1])).join('')}" fill="none" stroke="${col}" stroke-width="1.5" opacity=".13"/>`;
+    const done = p.filter(q => q[0] <= race.at + 1e-6), nx = p.find(q => q[0] > race.at + 1e-6), la = done[done.length - 1] || p[0];
+    const hd = nx && race.at > la[0] ? [race.at, la[1] + (nx[1] - la[1]) * (race.at - la[0]) / (nx[0] - la[0])] : la;
+    s += `<path d="${done.concat([hd]).map((q, i) => (i ? 'L' : 'M') + x(q[0]) + ' ' + y(q[1])).join('')}" fill="none" stroke="${col}" stroke-width="${foc ? 4 : 2}" stroke-linejoin="round" stroke-linecap="round" opacity="${foc ? 1 : .45}"/><circle cx="${x(hd[0])}" cy="${y(hd[1])}" r="${foc ? 7 : 4.5}" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`;
+    heads.push({ c, v: hd[1], y: y(hd[1]) + 4, foc }); }
+  heads.sort((a, z) => a.y - z.y); for (let i = 1; i < heads.length; i++) heads[i].y = Math.max(heads[i].y, heads[i - 1].y + 17);
+  heads.forEach(h => s += `<text x="${x(race.at) + 13}" y="${h.y}" style="fill:var(--text);font-weight:${h.foc ? 700 : 500};font-size:${h.foc ? 13.5 : 12}px;paint-order:stroke;stroke:var(--bg);stroke-width:4px" opacity="${h.foc ? 1 : .7}">${esc(h.c)} ${pct(h.v)}</text>`);
+  $('stRace').innerHTML = s + '</svg>';
+}
+const score = m => `${esc(m.h)} ${m.hg}–${m.ag} ${esc(m.a)}`, dShort = d => new Date(d * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+function drawSwing() {
+  const c = swingClub, col = colorOf(c), el = $('stSwing'), small = innerWidth <= 860, W = wide(el), Hh = small ? 330 : 400, m = { l: 42, r: 14, t: 24, b: 28 };
+  document.querySelectorAll('#stSwingSeg button').forEach(b => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) b.style.borderColor = col; else b.style.borderColor = ''; });
+  const pts = ST.matches.map(q => ({ q, s: (q.sw[c] || 0) * 100, own: q.h === c || q.a === c })), rank = pts.slice().sort((a, b) => Math.abs(b.s) - Math.abs(a.s));
+  const up = pts.filter(p => p.s > 0).sort((a, b) => b.s - a.s)[0], dn = pts.filter(p => p.s < 0).sort((a, b) => a.s - b.s)[0];
+  $('stSwingTxt').innerHTML = `${up ? `<b>${esc(c)}</b>’s best moment was ${score(up.q)} (${sgn(up.s)} percentage points).` : ''} ${dn ? `The most damaging was ${score(dn.q)} (${sgn(dn.s)}).` : ''} ${rank.slice(0, 5).some(p => !p.own) ? `Of the five results that moved them most, ${nWord(rank.slice(0, 5).filter(p => !p.own).length)} did not involve them at all.` : ''}`;
+  const lim = Math.ceil(Math.max(...pts.map(p => Math.abs(p.s))) + 3), d0 = ST.matches[0].day, d1 = ST.matches[ST.matches.length - 1].day;
+  const x = d => m.l + 8 + (d - d0) / (d1 - d0) * (W - m.l - m.r - 16), y = v => m.t + (1 - (v + lim) / (2 * lim)) * (Hh - m.t - m.b);
+  let s = `<svg width="${W}" height="${Hh}" role="img" aria-label="Effect of each match on ${esc(c)}'s title chances">`;
+  const st = lim > 8 ? 5 : lim > 4 ? 2 : 1; for (let v = -Math.floor(lim / st) * st; v <= lim; v += st) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? 'var(--grid)' : 'var(--dim)'}"/><text x="${m.l - 7}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}</text>`;
+  for (let d = new Date(d0 * 864e5), i = 0; i < 12; i++) { const f = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1 + i, 1) / 864e5; if (f > d1) break; s += `<text x="${x(f)}" y="${Hh - 6}" text-anchor="middle">${new Date(f * 864e5).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' })}</text>`; }
+  pts.filter(p => Math.abs(p.s) >= 0.2).sort((a, b) => a.own - b.own).forEach(p => { const X = x(p.q.day), Y = y(p.s), rr = 3.5 + Math.sqrt(Math.abs(p.s)) * 2;
+    s += `<g data-tip="${`<b>${score(p.q)}</b><br>${dShort(p.q.day)}<br>${esc(c)}: ${sgn(p.s)} percentage points`.replace(/"/g, '&quot;')}"><line x1="${X}" x2="${X}" y1="${y(0)}" y2="${Y}" stroke="${p.own ? col : 'var(--dim)'}" stroke-width="1.5" opacity=".45"/><circle cx="${X}" cy="${Y}" r="${rr}" fill="${p.own ? col : '#74808e'}" stroke="var(--bg)" stroke-width="1.5"/><circle cx="${X}" cy="${Y}" r="13" fill="transparent"/></g>`; });
+  const boxes = []; rank.slice(0, small ? 4 : 7).forEach(p => { const txt = `${ab(p.q.h)} ${p.q.hg}–${p.q.ag} ${ab(p.q.a)}`, w = txt.length * 7.2, X = Math.max(m.l + w / 2, Math.min(W - w / 2 - 2, x(p.q.day))), dir = p.s > 0 ? -1 : 1; let Y = y(p.s) + (p.s > 0 ? -14 : 24), bx, ok = false;
+    for (let k = 0; k < 4 && !ok; k++, Y += ok ? 0 : dir * 15) { bx = [X - w / 2, Y - 12, X + w / 2, Y + 3]; ok = bx[1] > 0 && bx[3] < Hh - 20 && !boxes.some(o => bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1]); if (ok) break; }
+    if (!ok) return; boxes.push(bx);
+    s += `<text x="${X}" y="${Y}" text-anchor="middle" style="fill:var(--text);font:600 11.5px var(--f-num);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none">${txt}</text>`; });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+}
+function initReplay() {
+  const ms = cur.matches.slice().sort((a, b) => a.day - b.day), box = $('replay'), G = {};
+  curTeams.forEach(t => { let p = 0, gd = 0, gf = 0; G[t] = ms.filter(m => m.h === t || m.a === t).map(m => { const f = m.h === t ? m.hg : m.ag, a = m.h === t ? m.ag : m.hg; p += f > a ? 3 : f === a ? 1 : 0; gd += f - a; gf += f; return { m, d: f - a, p, gd, gf }; }); });
+  const n = Math.max(...curTeams.map(t => G[t].length)), RH = 30, at = $('rpAt'); at.max = n; at.value = n; box.style.height = curTeams.length * RH + 'px';
+  const colr = d => d === 0 ? '#46525f' : d > 0 ? ['#2c67ad', '#3f8ae0', '#8dc0ff'][Math.min(2, d - 1)] : ['#9c4f22', '#d9722f', '#ffab78'][Math.min(2, -d - 1)];
+  box.innerHTML = curTeams.map(t => `<div class="rp" data-t="${esc(t)}"><span class="n"></span><span class="t">${innerWidth <= 860 ? ab(t) : esc(t)}</span><div class="cells" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${G[t].map(g => `<i style="background:${colr(g.d)}" data-tip="<b>${score(g.m)}</b><br>${dShort(g.m.day)}"></i>`).join('')}</div><span class="p"></span></div>`).join('');
+  bindTips(box); const rows = [...box.children];
+  const paint = k => { const s = t => G[t][Math.min(k, G[t].length) - 1] || { p: 0, gd: 0, gf: 0 }, ord = curTeams.slice().sort((a, b) => s(b).p - s(a).p || s(b).gd - s(a).gd || s(b).gf - s(a).gf || a.localeCompare(b));
+    rows.forEach(r => { const t = r.dataset.t, i = ord.indexOf(t); r.style.transform = `translateY(${i * RH}px)`; r.querySelector('.n').textContent = i + 1; r.querySelector('.p').textContent = s(t).p; [...r.querySelector('.cells').children].forEach((c, j) => c.style.opacity = j < k ? 1 : 0.07); });
+    $('rpOut').textContent = `${k} game${k > 1 ? 's' : ''}`; at.value = k; };
+  const stop = () => { clearInterval(rpTimer); rpTimer = null; $('rpPlay').textContent = 'Play'; };
+  at.addEventListener('input', () => { stop(); paint(+at.value); });
+  $('rpPlay').addEventListener('click', () => { if (rpTimer) return stop(); let k = +at.value >= n ? 1 : +at.value; paint(k); $('rpPlay').textContent = 'Pause'; rpTimer = setInterval(() => { if (++k > n) return stop(); paint(k); if (k === n) stop(); }, 750); });
+  paint(n);
+}
+function drawPace() {
+  const S = ST.stage, N = S.n, len = 38, avg = Array.from({ length: len }, (_, i) => ST.champs.reduce((a, c) => a + c.pts[i], 0) / ST.champs.length);
+  const ms = cur.matches.slice().sort((a, b) => a.day - b.day), mine = ST.contenders.map(t => { let p = 0; return { t, pts: ms.filter(m => m.h === t || m.a === t).map(m => { const d = m.h === t ? m.hg - m.ag : m.ag - m.hg; return (p += d > 0 ? 3 : d === 0 ? 1 : 0); }) }; });
+  const Lp = mine.find(q => q.t === S.leader), v = Lp ? Lp.pts[N - 1] : null, df = v == null ? 0 : v - avg[N - 1], fewer = ST.champs.filter(c => c.pts[N - 1] < v).length;
+  $('stPaceHead').textContent = v == null ? 'Against 33 past champions' : Math.abs(df) < 1.5 ? `${S.leader} are on a champion’s pace` : df > 0 ? `${S.leader} are ahead of a champion’s pace` : `${S.leader} are short of a champion’s pace`;
+  $('stPaceTxt').innerHTML = `${v == null ? '' : `After ${N} games <b>${esc(S.leader)}</b> have ${v} points. The average champion had ${avg[N - 1].toFixed(1)}, and ${fewer} of ${ST.champs.length} had fewer. `}${S.similar >= 3 && S.lead > 0 ? `A lead of ${S.lead} or more at this stage has happened in ${S.similar} of the ${S.total} seasons since 1993/94, and that leader won the league ${S.won} times. The model gives ${esc(S.leader)} ${pct(FH.latest.title[S.leader] || 0)}.` : ''}`;
+  $('stPaceLeg').innerHTML = mine.map(q => `<span><i style="background:${colorOf(q.t)}"></i>${esc(q.t)}</span>`).join('') + '<span><i style="background:#4a5868"></i>Past champions</span>';
+  const el = $('stPace'), W = wide(el), Hh = innerWidth <= 860 ? 320 : 420, m = { l: 42, r: 14, t: 12, b: 28 }, all = ST.champs.flatMap(c => c.pts.slice(0, len).map((p, i) => p - avg[i])).concat(mine.flatMap(q => q.pts.map((p, i) => p - avg[i])));
+  const lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5, x = i => m.l + i / len * (W - m.l - m.r), y = z => m.t + (hi - z) / (hi - lo) * (Hh - m.t - m.b);
+  const path = p => p.slice(0, len).map((q, i) => (i ? 'L' : 'M') + x(i + 1).toFixed(1) + ' ' + y(q - avg[i]).toFixed(1)).join('');
+  let s = `<svg width="${W}" height="${Hh}" role="img" aria-label="Points compared with the average past champion">`;
+  for (let z = lo; z <= hi; z += 5) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(z)}" y2="${y(z)}" stroke="${z ? 'var(--grid)' : 'var(--dim)'}"/><text x="${m.l - 7}" y="${y(z) + 4}" text-anchor="end">${z > 0 ? '+' : z < 0 ? '−' : ''}${Math.abs(z)}</text>`;
+  s += `<text x="${W - m.r}" y="${y(0) - 6}" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Average champion</text>`;
+  for (let i = 5; i <= 35; i += 5) s += `<text x="${x(i)}" y="${Hh - 6}" text-anchor="middle">${i}${i === 5 ? ' games' : ''}</text>`;
+  ST.champs.forEach(c => s += `<path d="${path(c.pts)}" fill="none" stroke="#5a6a7c" stroke-width="1" opacity=".7"/>`);
+  s += '<path id="paceHi" fill="none" stroke="#fff" stroke-width="2.5" style="pointer-events:none"/>';
+  mine.forEach(q => { const k = q.pts.length; s += `<path d="${path(q.pts)}" fill="none" stroke="${colorOf(q.t)}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${x(k)}" cy="${y(q.pts[k - 1] - avg[k - 1])}" r="6" fill="${colorOf(q.t)}" stroke="var(--bg)" stroke-width="2"/>`; });
+  el.innerHTML = s + `<rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${Hh - m.b}" fill="transparent"/></svg>`;
+  const sv = el.firstChild; sv.onmousemove = e => { const r = sv.getBoundingClientRect(), i = Math.max(1, Math.min(len, Math.round((e.clientX - r.left - m.l) / (W - m.l - m.r) * len))) - 1, my = e.clientY - r.top;
+    const c = ST.champs.reduce((a, b) => Math.abs(y(b.pts[i] - avg[i]) - my) < Math.abs(y(a.pts[i] - avg[i]) - my) ? b : a); $('paceHi').setAttribute('d', path(c.pts)); showTip(e, `<b>${esc(c.team)} ${c.season}</b><br>${c.pts[i]} points after ${i + 1} games<br>Finished on ${c.pts[c.pts.length - 1]}`); };
+  sv.onmouseleave = () => { $('paceHi').removeAttribute('d'); hideTip(); };
+}
+function textLuck() {
+  const by = ST.luck.slice().sort((a, b) => b.xp - a.xp), real = M.table(cur.matches, curTeams)[0].team, L0 = ST.luck.find(q => q.team === real), df = ST.luck.slice().sort((a, b) => (b.pts - b.xp) - (a.pts - a.xp)), hi = df[0], lo = df[df.length - 1];
+  $('stLuckHead').textContent = by[0].team === real ? `${real} would lead on chances too` : `On chances alone, ${by[0].team} would be top`;
+  $('stLuckTxt').innerHTML = `Expected goals measure the quality of each side’s chances. Turned into points, ${by[0].team === real ? `<b>${esc(real)}</b> still come out first.` : `<b>${esc(by[0].team)}</b> deserved ${by[0].xp.toFixed(1)} and <b>${esc(real)}</b> ${L0.xp.toFixed(1)}. ${esc(real)} actually took ${L0.pts}.`} <b>${esc(hi.team)}</b> have gained most against their chances (${sgn(hi.pts - hi.xp)} points), and <b>${esc(lo.team)}</b> have lost most (${sgn(lo.pts - lo.xp)}). Some of that gap is finishing and goalkeeping, and some is luck that rarely lasts.`;
+  $('stLuckSrc').textContent = `Covers the ${ST.xgMatches} of ${ST.played} matches that have expected-goals data so far, so points here can be lower than in the league table. The forecast itself is built on goals, not expected goals.`;
+}
+function drawLuck() {
+  const L = ST.luck.slice().sort((a, b) => (b.pts - b.xp) - (a.pts - a.xp)), el = $('stLuck'), small = innerWidth <= 860, W = wide(el), RH = 27, m = { l: small ? 46 : 122, r: 52, t: 6, b: 26 }, Hh = L.length * RH + m.t + m.b;
+  const hi = Math.ceil(Math.max(...L.flatMap(q => [q.pts, q.xp])) / 5) * 5, x = v => m.l + v / hi * (W - m.l - m.r); let s = `<svg width="${W}" height="${Hh}" role="img" aria-label="Points won against points deserved">`;
+  for (let v = 0; v <= hi; v += 10) s += `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${Hh - m.b}" stroke="var(--grid)"/><text x="${x(v)}" y="${Hh - 7}" text-anchor="middle">${v}</text>`;
+  L.forEach((q, i) => { const Y = m.t + i * RH + RH / 2, d = q.pts - q.xp, c = d >= 0 ? '#3f8ae0' : '#d9722f';
+    s += `<g data-tip="<b>${esc(q.team)}</b><br>${q.pts} points won, ${q.xp.toFixed(1)} deserved<br>${q.n} matches"><rect x="0" y="${Y - RH / 2}" width="${W}" height="${RH}" fill="transparent"/><text class="ink" x="${m.l - 12}" y="${Y + 4}" text-anchor="end">${small ? ab(q.team) : esc(q.team)}</text><line x1="${x(q.xp)}" x2="${x(q.pts)}" y1="${Y}" y2="${Y}" stroke="${c}" stroke-width="5" opacity=".75"/><circle cx="${x(q.xp)}" cy="${Y}" r="5" fill="var(--bg)" stroke="var(--muted)" stroke-width="2"/><circle cx="${x(q.pts)}" cy="${Y}" r="6" fill="var(--text)"/><text x="${W - 2}" y="${Y + 4}" text-anchor="end" style="fill:var(--text);font:600 12px var(--f-num)">${sgn(d)}</text></g>`; });
+  el.innerHTML = s + '</svg>'; bindTips(el);
+}
+function renderShocks() {
+  const L = ST.matches.slice().sort((a, b) => a.p[a.k] - b.p[b.k]).slice(0, 6), md = ST.model;
+  $('stShockTxt').innerHTML = `The six results the model thought least likely the evening before. Surprises are normal: it expected its most likely outcome to land ${Math.round(md.expected)} times in ${md.n} matches, and it has landed ${md.hits}.`;
+  $('stShock').innerHTML = L.map(m => `<div class="shock"><div class="r">${esc(m.h)}<span class="num">${m.hg}–${m.ag}</span>${esc(m.a)}<small>${dShort(m.day)}, chance of ${m.k === 1 ? 'a draw' : `${esc(m.k ? m.a : m.h)} winning`}</small></div><div class="b"><i style="width:${(m.p[m.k] * 100).toFixed(1)}%"></i></div><div class="v">${Math.round(m.p[m.k] * 100)}%</div></div>`).join('');
+}
+function renderNext() {
+  if (!ST.next.length) { $('stNextSec').hidden = true; return; }
+  $('stNext').innerHTML = ST.next.map(f => `<div class="nx"><div><div class="r">${esc(f.h)} v ${esc(f.a)}</div><small>${fmtWhen(f.utc)}</small></div><div><small>${esc(f.best.t)}’s title chance after</small><div class="o">${[`${ab(f.h)} win`, 'Draw', `${ab(f.a)} win`].map((l, i) => `<div><b>${pct(f.best.v[i])}</b>${l}</div>`).join('')}</div></div></div>`).join('');
+}
+
 // ---------- init ----------
 renderTape();
 syncControls(); run();
@@ -937,10 +1159,12 @@ let drawn = { backtest: false, history: false };
 function onView(v) {
   if (v === 'backtest' && !drawn.backtest) { drawn.backtest = true; drawBT(); }
   if (v === 'history' && !drawn.history) { drawn.history = true; renderHistory(); }
+  if (v === 'story') drawStory();
   if (v === 'fixtures' && last) renderFixtures(last.fxList);
 }
-show(location.hash.slice(1) || 'forecast', false);
-let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (last) renderForecast(last); if (drawn.backtest) drawBT(); if (drawn.history) renderHistory(); }, 150); });
+if (!HAS_STORY) document.querySelector('#nav [data-t=story]').hidden = true;
+show(location.hash.slice(1) || HOME, false);
+let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if ($('t-story').classList.contains('on')) drawStory(); if (last) renderForecast(last); if (drawn.backtest) drawBT(); if (drawn.history) renderHistory(); }, 150); });
 })();
 </script>
 </body>

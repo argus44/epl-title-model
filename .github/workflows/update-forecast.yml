@@ -52,6 +52,10 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: node tools/update_forecast.js ${{ inputs.rebuild_history && '--rebuild' || '' }}
 
+      - name: Rebuild the season story
+        if: steps.gate.outputs.run == 'true'
+        run: node tools/build_story.js
+
       - name: Rebuild app data
         if: steps.gate.outputs.run == 'true'
         run: node build_data.js

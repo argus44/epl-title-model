@@ -219,6 +219,15 @@
         return { h, a, round: roundOf[k] >= 0 ? roundOf[k] : null, pH: cnt[0] / S, pD: cnt[1] / S, pA: cnt[2] / S, cond, locked: lock[k] ? 'HDA'[lock[k] - 1] : null,
           xgH: Math.exp(fit.base + fit.home + att[idx.get(h)] - def[idx.get(a)]), xgA: Math.exp(fit.base + att[idx.get(a)] - def[idx.get(h)]) };
       });
+      if (roundPts) { // the first 100 simulated seasons in full: champion and cumulative points per round
+        const Z = Math.min(100, S), R1 = nRounds + 1, paths = new Uint8Array(Z * n * R1);
+        for (let z = 0; z < Z; z++) {
+          for (let k = 0; k < rem.length; k++) { if (roundOf[k] < 0) continue; const oc = outc[z * rem.length + k], r = roundOf[k];
+            paths[(z * n + rem[k][0]) * R1 + r] += oc === 1 ? 3 : oc === 2 ? 1 : 0; paths[(z * n + rem[k][1]) * R1 + r] += oc === 3 ? 3 : oc === 2 ? 1 : 0; }
+          for (let i = 0; i < n; i++) { let c = P0[i]; for (let r = 0; r < R1; r++) { const q = (z * n + i) * R1 + r; c += paths[q]; paths[q] = c; } }
+        }
+        out.samples = { n: Z, rounds: nRounds, teams: teams.slice(), champ: Array.from(champOf.subarray(0, Z)), paths };
+      }
       if (roundPts) out.roundPts = Object.fromEntries(teams.map((t, i) => [t, Array.from(roundPts.subarray(i * (nRounds + 1), (i + 1) * (nRounds + 1)), v => v / S)]));
     }
     return out;

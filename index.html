@@ -262,7 +262,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 @media (max-width: 860px) {
   .st-open { padding-top: 18px; } .st-sec { padding-top: 56px; }
   .scrolly { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .scrolly figure { top: var(--hdr, 92px); background: var(--bg); z-index: 5; padding: 8px 0 6px; border-bottom: 1px solid var(--line); }
+  .scrolly figure { top: calc(var(--hdr, 92px) + 48px); background: var(--bg); z-index: 5; padding: 8px 0 6px; border-bottom: 1px solid var(--line); }
   .step { min-height: 52vh; justify-content: flex-end; padding-bottom: 40px; } .step:last-child { min-height: 52vh; }
   .rp { grid-template-columns: 20px 40px minmax(0, 1fr) 26px; gap: 6px; } .rp .cells { gap: 2px; } .rp .cells i { border-radius: 2px; }
   .shock { grid-template-columns: minmax(0, 1fr) 48px; } .shock .b { grid-column: 1 / -1; grid-row: 2; }

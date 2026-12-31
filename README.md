@@ -24,6 +24,7 @@ Run it by hand: **Actions → Update forecast → Run workflow** (tick *rebuild 
 python3 tools/fetch_data.py        # needs internet
 node tools/update_forecast.js
 node tools/build_story.js
+node tools/build_history.js
 node build_data.js
 python3 -m http.server             # then open http://localhost:8000
 ```
@@ -39,6 +40,7 @@ Opening `index.html` directly also works (simulations then run on the main threa
 | `tools/fetch_data.py` | Downloads results + calendar → `data/history.json`, `data/fixtures.json` |
 | `tools/update_forecast.js` | Matchweek snapshots → `data/forecast_history.json` |
 | `tools/build_story.js` | Season story: turning points, effect of each match, champions' pace, luck → `data/story.json` |
+| `tools/build_history.js` | Past title races for the History page → `data/history_story.json` |
 | `tools/backtest.js` | Re-runs the 32-season backtest from `data/history.json` (manual; ~5 min) |
 | `data/season_summaries.csv`, `data/backtest_*`, `data/calibration.json` | Historical summaries and backtest output |
 | `data/recent_raw.txt`, `data/fixtures_2026_27.txt` | Snapshot used only if `history.json` / `fixtures.json` are missing |

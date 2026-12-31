@@ -205,7 +205,6 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; opacity: 0; transition: all .25s; pointer-events: none; z-index: 70; }
 .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-#hisChart { overflow-x: auto; }
 .prose a, .prose code { overflow-wrap: anywhere; }
 @media (max-width: 520px) { #calTable th { white-space: normal; } #calTable th, #calTable td { padding: 7px 5px; } }
 
@@ -265,6 +264,28 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
   .dots i.on { animation: pop .3s ease-out; } @keyframes pop { from { transform: scale(2.2); } }
   .wave rect { animation: cell .4s ease-out both; animation-delay: calc(var(--k) * 28ms); } @keyframes cell { from { opacity: 0; } }
 }
+
+/* ---------- history ---------- */
+.hero-card h2.who { font-size: clamp(40px, 5.6vw, 72px); margin: 10px 0 6px; padding-bottom: .08em; }
+.h-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 30px; align-items: start; }
+.h-hd { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; } .h-hd .chart-title { margin: 0; flex: 1; } .h-hd output { font: 600 22px var(--f-num); letter-spacing: -.02em; }
+.tt { position: relative; } .tt-row { position: absolute; left: 0; right: 0; height: 28px; display: grid; grid-template-columns: 116px minmax(0, 1fr) 26px; gap: 10px; align-items: center; font-weight: 600; font-size: 13.5px; }
+.tt-row > div { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; height: 18px; } .tt-row button { border: 0; padding: 0; border-radius: 3px; background: var(--c); cursor: pointer; opacity: 0; transform: scale(.3); pointer-events: none; } .tt-row button.on { opacity: 1; transform: none; pointer-events: auto; } .tt-row button:hover { filter: brightness(1.25); }
+.tt-row b { font: 600 15px var(--f-num); text-align: right; }
+.yrs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; margin-top: 22px; }
+.yrs button { border: 0; border-bottom: 3px solid var(--t); padding: 7px 0 5px; border-radius: 5px; background: var(--c); color: var(--i); font: 700 10px var(--f-num); cursor: pointer; opacity: .38; transition: opacity .2s; overflow: hidden; } .yrs button:hover, .yrs button.on { opacity: 1; } .yrs button.sel { opacity: 1; outline: 2px solid #fff; outline-offset: 2px; }
+.yrs span { display: block; font-weight: 500; font-size: 9.5px; margin-top: 1px; }
+.sr { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.sr-ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 14px; }
+.sr h3.big { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 8px; } .sr .txt { color: #c7d1dc; font-size: 14px; line-height: 1.6; }
+.mini { margin-top: 16px; } .mini div { display: grid; grid-template-columns: 20px minmax(0, 1fr) 44px 40px; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 600; } .mini span { font: 500 13px var(--f-num); color: var(--muted); text-align: right; } .mini div > :first-child { text-align: left; } .mini span.pts { color: var(--text); font-weight: 600; }
+#hisDots g[data-s] { cursor: pointer; } #hisDots g.sel rect { fill: rgba(255,255,255,.07); } #hisDots g[data-s]:hover rect { fill: rgba(255,255,255,.05); }
+.need-v { font: 600 44px/1 var(--f-num); letter-spacing: -.03em; } .need-v small { font: 500 15px var(--f-ui); letter-spacing: 0; color: var(--muted); margin-left: 8px; }
+.need-g { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; margin: 16px 0 12px; } .need-g button { border: 0; border-radius: 6px; padding: 7px 0; font: 600 11.5px var(--f-num); background: var(--panel2); color: var(--muted); cursor: pointer; transition: background .25s, color .25s; } .need-g button.yes { background: var(--accent2); color: #0a0e13; }
+#hisTable th button { all: unset; cursor: pointer; } #hisTable th button:hover, #hisTable th[aria-sort] button { color: var(--text); } #hisTable tbody tr { cursor: pointer; } #hisTable tr.sel td { background: var(--panel2); }
+@media (max-width: 900px) { .h-hero, .sr { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+@media (max-width: 860px) { .need-g { grid-template-columns: repeat(7, minmax(0, 1fr)); } #hisDots g text { font-size: 8.5px !important; } .yrs { grid-template-columns: repeat(9, minmax(0, 1fr)); } .tt-row { grid-template-columns: 104px minmax(0, 1fr) 24px; } }
+@media (prefers-reduced-motion: no-preference) { .tt-row { transition: transform .5s cubic-bezier(.3,.7,.2,1); } .tt-row button { transition: opacity .25s, transform .3s cubic-bezier(.3,1.5,.5,1); } #hisDots g[data-s] { transition: transform .7s cubic-bezier(.3,.7,.2,1); } }
 
 /* ---------- season story ---------- */
 .st-open { padding: 34px 0 10px; max-width: 900px; }
@@ -487,17 +508,49 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 
 <!-- ============ HISTORY ============ -->
 <section class="tab" id="t-history">
-  <div class="page-hd"><div><h1>History 1992–2026</h1><p>Every Premier League champion, their points, and who led after ten games.</p></div></div>
-  <div class="tiles" id="hisTiles"></div>
-  <div class="card">
-    <h2>Champions' points</h2>
-    <p class="note">Final points of each champion and runner-up (22-team seasons 1992/93–1994/95 had 42 games).</p>
-    <div class="legend"><span><i style="background:var(--series-1)"></i>Champion</span><span><i style="background:var(--series-2)"></i>Runner-up</span></div>
-    <div id="hisChart"></div>
-  </div>
-  <div class="card">
-    <h2>Every season</h2>
-    <div class="tablewrap"><table id="hisTable"></table></div>
+  <div class="page-hd"><div><h1>History 1992–2026</h1><p>Every Premier League title race. Play them back, sort them, and see what it takes to win.</p></div></div>
+  <div class="grid12">
+    <div class="card hero-card c12">
+      <div class="h-hero">
+        <div>
+          <p class="kicker" id="hisKick"></p>
+          <h2 class="who" id="hisWho"></h2>
+          <p class="odds"><span id="hisNum"></span><small id="hisOf"></small></p>
+          <p class="story" id="hisStory"></p>
+          <div class="tiles" id="hisTiles"></div>
+        </div>
+        <div>
+          <div class="h-hd"><p class="chart-title">The titles add up</p><output id="ttYear"></output><button class="btn primary" id="ttPlay">Play</button></div>
+          <div class="tt" id="ttRows"></div>
+        </div>
+      </div>
+      <div class="yrs" id="hisYrs"></div>
+      <p class="note" style="margin:10px 0 0">Every champion in order. Pick a season to replay it below.</p>
+    </div>
+    <div class="card c12" id="srCard" style="scroll-margin-top:calc(var(--hdr,92px) + 16px)">
+      <h2>Replay a title race</h2>
+      <div class="sr-ctl"><button class="btn" id="srPrev" aria-label="Previous season">‹</button><select id="srSel" aria-label="Season"></select><button class="btn" id="srNext" aria-label="Next season">›</button><button class="btn primary" id="srPlay">Play</button><button class="btn" id="srRand">Closest finish</button></div>
+      <div class="sr"><div><div id="srChart"></div><p class="note" id="srNote" style="margin:8px 0 0"></p></div><div><h3 class="big" id="srHead"></h3><p class="txt" id="srTxt"></p><div class="mini" id="srTable"></div></div></div>
+    </div>
+    <div class="card c7">
+      <h2>Champions and runners-up</h2>
+      <p class="note">The longer the line, the bigger the win. Sort them, or pick one to replay it.</p>
+      <div class="seg" id="hisSort"><button data-k="year">By year</button><button data-k="pts">By points</button><button data-k="gap">By margin</button></div>
+      <div id="hisDots"></div>
+    </div>
+    <div class="card c5">
+      <h2>How many points win the league?</h2>
+      <p class="note">Move the slider. A season lights up if that total would have beaten its runner-up.</p>
+      <p class="need-v"><span id="needN"></span><small id="needOf"></small></p>
+      <div class="need-g" id="needG"></div>
+      <div class="tune" style="margin-top:4px"><label for="need"><span>Points</span><b id="needP"></b></label><input type="range" id="need" min="60" max="101" step="1"></div>
+      <p class="note" id="needTxt" style="margin:12px 0 0"></p>
+    </div>
+    <div class="card c12">
+      <h2>Every season</h2>
+      <p class="note">Tap a heading to sort, or a season to replay it. The 1992/93 to 1994/95 seasons had 42 games.</p>
+      <div class="tablewrap" style="max-height:none"><table id="hisTable"></table></div>
+    </div>
   </div>
 </section>
 
@@ -780,7 +833,9 @@ Man United,DA291C,FBE122,DA291C,FBE122
 Newcastle,241F20,FFFFFF,FFFFFF,41B6E6
 Nott'm Forest,DD0000,FFFFFF,DD0000,FFFFFF
 Sunderland,EB172B,FFFFFF,EB172B,D1BF7F
-Tottenham,132257,FFFFFF,FFFFFF,132257`.split('\n').map(l => { const [t, main, trim, ink, alt] = l.split(','); return [t, { main: '#' + main, trim: '#' + trim, ink: '#' + ink, alt: '#' + alt }]; }));
+Tottenham,132257,FFFFFF,FFFFFF,132257
+Blackburn,009EE0,FFFFFF,009EE0,FFFFFF
+Leicester,003090,FDBE11,FDBE11,003090`.split('\n').map(l => { const [t, main, trim, ink, alt] = l.split(','); return [t, { main: '#' + main, trim: '#' + trim, ink: '#' + ink, alt: '#' + alt }]; }));
 const lin = h => [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
 const lum = h => { const [r, g, b] = lin(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const lab = h => { const [r, g, b] = lin(h), l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0515 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), q = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b); return [0.2105 * l + 0.7936 * m - 0.0041 * q, 1.978 * l - 2.4286 * m + 0.4506 * q, 0.0259 * l + 0.7828 * m - 0.8087 * q]; };
@@ -1012,7 +1067,7 @@ function renderForecast(f) {
 
 
 // ---------- fixtures, what-ifs, points path ----------
-const ABBR = { 'Arsenal': 'ARS', 'Aston Villa': 'AVL', 'Bournemouth': 'BOU', 'Brentford': 'BRE', 'Brighton': 'BHA', 'Chelsea': 'CHE', 'Coventry': 'COV', 'Crystal Palace': 'CRY', 'Everton': 'EVE', 'Fulham': 'FUL', 'Hull': 'HUL', 'Ipswich': 'IPS', 'Leeds': 'LEE', 'Liverpool': 'LIV', 'Man City': 'MCI', 'Man United': 'MUN', 'Newcastle': 'NEW', "Nott'm Forest": 'NFO', 'Sunderland': 'SUN', 'Tottenham': 'TOT' };
+const ABBR = { 'Blackburn': 'BLB', 'Leicester': 'LEI', 'Arsenal': 'ARS', 'Aston Villa': 'AVL', 'Bournemouth': 'BOU', 'Brentford': 'BRE', 'Brighton': 'BHA', 'Chelsea': 'CHE', 'Coventry': 'COV', 'Crystal Palace': 'CRY', 'Everton': 'EVE', 'Fulham': 'FUL', 'Hull': 'HUL', 'Ipswich': 'IPS', 'Leeds': 'LEE', 'Liverpool': 'LIV', 'Man City': 'MCI', 'Man United': 'MUN', 'Newcastle': 'NEW', "Nott'm Forest": 'NFO', 'Sunderland': 'SUN', 'Tottenham': 'TOT' };
 const ab = t => ABBR[t] || t.slice(0, 3).toUpperCase();
 const FX = new Map(D.fixtures.map(f => [f.h + '|' + f.a, f]));
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -1135,30 +1190,110 @@ function renderSens() {
 }
 
 // ---------- history ----------
+const PAST = [{ season: '1992/93', games: 42, table: [['Man United', 84, 36], ['Aston Villa', 74, null]] }].concat(D.past);
+const HS = { sel: null, sort: 'year', tbl: null, at: 1, raf: 0, tt: null };
+const yy = q => q.season.slice(2, 4) + '/' + q.season.slice(5), gapOf = q => q.table[0][1] - q.table[1][1];
+const ink2 = t => { const c = CLUB[t] || {}; return c.ink || '#8fa0b3'; };
+const dLong = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const byQ = se => PAST.find(q => q.season === se);
+function initHistory() {
+  const wins = {}; PAST.forEach(q => (wins[q.table[0][0]] = wins[q.table[0][0]] || []).push(q.season));
+  const rank = Object.entries(wins).sort((a, b) => b[1].length - a[1].length || a[1][0].localeCompare(b[1][0])), [top, tw] = rank[0], since = PAST.slice(PAST.findIndex(q => q.season === tw[tw.length - 1]) + 1);
+  const later = Object.entries(since.reduce((o, q) => (o[q.table[0][0]] = (o[q.table[0][0]] || 0) + 1, o), {})).sort((a, b) => b[1] - a[1])[0];
+  $('hisKick').textContent = `Most titles since ${PAST[0].season}`; $('hisWho').textContent = top; $('hisOf').textContent = `of ${PAST.length} Premier League titles`;
+  HS.top = tw.length; $('hisNum')._n = 0;
+  $('hisStory').innerHTML = since.length ? `The last of them came in ${tw[tw.length - 1]}. In the ${since.length} seasons since, <b>${esc(later[0])}</b> have won ${nWord(later[1])}. ${esc(PAST[PAST.length - 1].table[0][0])} are the current champions.` : `They are also the current champions.`;
+  const w10 = PAST.filter(q => q.at10), led = w10.filter(q => q.at10.champPos === 1).length, gs = PAST.map(gapOf).sort((a, b) => a - b), close = PAST.filter(q => gapOf(q) <= 2).length;
+  $('hisTiles').innerHTML = [['Different champions', rank.length, `in ${PAST.length} seasons`], ['Leader after 10 games', `${led} of ${w10.length}`, 'went on to win it'], ['Usual winning margin', `${gs[Math.floor(gs.length / 2)]} pts`, `${close} were settled by 2 or fewer`]].map(([k, v, t]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${t}</div></div>`).join('');
+  // titles adding up
+  const mx = Math.max(...rank.map(r => r[1].length)); $('ttRows').style.setProperty('--n', mx); $('ttRows').style.height = rank.length * 34 + 'px';
+  $('ttRows').innerHTML = rank.map(([t, w]) => `<div class="tt-row" data-t="${esc(t)}" style="--c:${ink2(t)}"><span>${kit(t)}${esc(t)}</span><div>${w.map(se => `<button data-s="${se}" data-tip="<b>${esc(t)}</b><br>Champions ${se}" aria-label="${esc(t)} ${se}"></button>`).join('')}</div><b></b></div>`).join('');
+  $('hisYrs').style.setProperty('--n', PAST.length);
+  $('hisYrs').innerHTML = PAST.map(q => { const c = CLUB[q.table[0][0]]; return `<button data-s="${q.season}" style="--c:${c.main};--t:${c.trim};--i:${inkOn(c.main)}" data-tip="<b>${q.season}</b><br>${esc(q.table[0][0])}, ${q.table[0][1]} points" aria-label="${q.season} ${esc(q.table[0][0])}">${ab(q.table[0][0])}<span>${yy(q)}</span></button>`; }).join('');
+  const jump = e => { const b = e.target.closest('[data-s]'); if (b) pickSeason(b.dataset.s, true, true); };
+  ['ttRows', 'hisYrs', 'hisDots', 'needG', 'hisTable'].forEach(id => $(id).addEventListener('click', jump)); bindTips($('ttRows')); bindTips($('hisYrs'));
+  $('ttPlay').addEventListener('click', () => { if (HS.tt) ttStop(); else ttPlay(); });
+  // season replay
+  $('srSel').innerHTML = PAST.filter(q => q.paths).reverse().map(q => `<option value="${q.season}">${q.season}, ${esc(q.table[0][0])}</option>`).join('');
+  $('srSel').addEventListener('change', () => pickSeason($('srSel').value, true)); const step = d => { const L = PAST.filter(q => q.paths), i = L.findIndex(q => q.season === HS.sel); pickSeason(L[(i + d + L.length) % L.length].season, true); };
+  $('srPrev').addEventListener('click', () => step(-1)); $('srNext').addEventListener('click', () => step(1)); $('srPlay').addEventListener('click', srPlay);
+  $('srRand').addEventListener('click', () => { const L = PAST.filter(q => q.paths && gapOf(q) === 0); pickSeason((L[0] || PAST.filter(q => q.paths).sort((a, b) => gapOf(a) - gapOf(b))[0]).season, true); });
+  // sorting
+  $('hisSort').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { HS.sort = b.dataset.k; placeDots(); } });
+  // points needed
+  $('needG').innerHTML = PAST.map(q => `<button data-s="${q.season}">${yy(q)}</button>`).join('');
+  const x = FH && FH.latest && FH.latest.xPts ? Object.entries(FH.latest.xPts).sort((a, b) => b[1] - a[1])[0] : null; HS.proj = x && { t: x[0], p: Math.round(x[1]) };
+  $('need').value = HS.proj ? HS.proj.p : 85; $('need').addEventListener('input', needPaint); needPaint();
+  HS.sel = PAST.filter(q => q.paths).reduce((a, q) => q.changes > a.changes ? q : a).season; // the most dramatic one first
+  ttPaint(calm ? PAST.length : 0);
+}
+let hisReady = false;
 function renderHistory() {
-  const S = [{ season: '1992/93', champion: 'Man United', champ_pts: 84, runner_up: 'Aston Villa', runner_up_pts: 74, n_teams: 22, champ_gd: 36, leader_mw10: '—', champ_pos_mw10: null }].concat(D.summaries);
-  const withMW = D.summaries; const ledWon = withMW.filter(r => r.champ_pos_mw10 === 1).length;
-  const titles = {}; S.forEach(r => titles[r.champion] = (titles[r.champion] || 0) + 1);
-  const topClub = Object.entries(titles).sort((a, b) => b[1] - a[1]);
-  const margins = S.map(r => r.champ_pts - r.runner_up_pts);
-  $('hisTiles').innerHTML = [
-    ['Seasons', S.length, '1992/93 – 2025/26'],
-    ['Different champions', topClub.length, topClub.map(([t, n]) => `${t} ${n}`).join(' · ')],
-    ['Leader after MW10 won', `${ledWon} / ${withMW.length}`, pct(ledWon / withMW.length) + ' of seasons (1993/94 on)'],
-    ['Median winning margin', margins.slice().sort((a, b) => a - b)[Math.floor(margins.length / 2)] + ' pts', `closest: ${Math.min(...margins)} (2011/12, on goal difference)`]
-  ].map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join('');
-  // dot chart
-  const el = $('hisChart'), W = Math.max(600, el.clientWidth || 900), H = 240, m = { l: 36, r: 10, t: 10, b: 46 }, n = S.length;
-  const x = i => m.l + (i + 0.5) * (W - m.l - m.r) / n, y = v => m.t + (1 - (v - 60) / 45) * (H - m.t - m.b);
-  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Champion and runner-up points by season">`;
-  for (let g = 60; g <= 105; g += 10) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
-  S.forEach((r, i) => { s += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(r.runner_up_pts)}" y2="${y(r.champ_pts)}" stroke="var(--text-muted)" stroke-width="1.5"/>`;
-    s += `<circle cx="${x(i)}" cy="${y(r.runner_up_pts)}" r="4.5" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"/><circle cx="${x(i)}" cy="${y(r.champ_pts)}" r="5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>`;
-    s += `<rect x="${x(i) - 10}" y="${m.t}" width="20" height="${H - m.t - m.b}" fill="transparent" data-tip="<b>${r.season}</b><br>${esc(r.champion)} ${r.champ_pts} · ${esc(r.runner_up)} ${r.runner_up_pts}"/>`;
-    if (i % 3 === 0) s += `<text x="${x(i)}" y="${H - 26}" text-anchor="middle">${r.season.slice(2, 4)}/${r.season.slice(5)}</text>`; });
-  el.innerHTML = s + '</svg>'; bindTips(el);
-  $('hisTable').innerHTML = '<thead><tr><th class="l">Season</th><th class="l">Champion</th><th>Pts</th><th>GD</th><th class="l">Runner-up</th><th>Pts</th><th>Margin</th><th class="l">Leader after MW10</th><th>Champion pos. @MW10</th></tr></thead><tbody>' +
-    S.slice().reverse().map(r => `<tr><td class="l">${r.season}</td><td class="l">${esc(r.champion)}</td><td>${r.champ_pts}</td><td>${r.champ_gd > 0 ? '+' : ''}${r.champ_gd}</td><td class="l">${esc(r.runner_up)}</td><td>${r.runner_up_pts}</td><td>${r.champ_pts - r.runner_up_pts}</td><td class="l">${esc(r.leader_mw10)}${r.leader_mw10_pts ? ' (' + r.leader_mw10_pts + ')' : ''}</td><td>${r.champ_pos_mw10 || '—'}</td></tr>`).join('') + '</tbody>';
+  const first = !hisReady; if (first) { hisReady = true; initHistory(); }
+  drawDots(); if (first) { pickSeason(HS.sel, false); if (calm) { $('hisNum').textContent = HS.top; } else { ttPlay(130); countTo($('hisNum'), HS.top);
+    if (window.IntersectionObserver) { srSet(0); new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); srPlay(); } }, { threshold: 0.4 }).observe($('srChart')); } } } else srPaint();
+}
+function countTo(el, to) { const t0 = performance.now(), go = t => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+function ttPaint(n) {
+  HS.n = n; const done = new Set(PAST.slice(0, n).map(q => q.season)), rows = [...$('ttRows').children], cnt = r => [...r.querySelectorAll('button')].filter(b => done.has(b.dataset.s)).length;
+  const L = rows.map((r, i) => ({ r, i, c: cnt(r) })).sort((a, b) => b.c - a.c || a.i - b.i);
+  L.forEach((q, i) => { q.r.style.transform = `translateY(${i * 34}px)`; q.r.querySelector('b').textContent = q.c; q.r.style.opacity = q.c ? 1 : 0.35; q.r.querySelectorAll('button').forEach(b => b.classList.toggle('on', done.has(b.dataset.s))); });
+  [...$('hisYrs').children].forEach((b, i) => b.classList.toggle('on', i < n)); $('ttYear').textContent = n ? PAST[n - 1].season : '';
+}
+function ttStop() { clearInterval(HS.tt); HS.tt = null; $('ttPlay').textContent = 'Play'; }
+function ttPlay(ms) { let k = HS.n >= PAST.length ? 0 : HS.n || 0; if (calm) { ttPaint(PAST.length); return; } $('ttPlay').textContent = 'Pause'; ttPaint(k); HS.tt = setInterval(() => { ttPaint(++k); if (k >= PAST.length) ttStop(); }, ms || 420); }
+function pickSeason(se, play, jump) {
+  const q = byQ(se); HS.sel = se; document.querySelectorAll('#hisYrs button, #hisDots g[data-s], #hisTable tbody tr').forEach(e => e.classList.toggle('sel', e.dataset.s === se));
+  const [a, b] = q.table, g = gapOf(q), third = q.table[2];
+  $('srHead').textContent = `${q.season}: ${a[0]} ${g ? `by ${g} point${g > 1 ? 's' : ''}` : 'on goal difference'}`;
+  if (q.paths) $('srSel').value = se;
+  $('srTxt').innerHTML = !q.paths ? `The first Premier League season. ${esc(a[0])} finished on ${a[1]} points, ${g} clear of ${esc(b[0])}. The data source starts a year later, so there is no match-by-match replay.` : [
+    `${esc(b[0])} finished second${g ? '' : `, level on ${a[1]} points (${sgn(a[2]).replace('.0', '')} to ${sgn(b[2]).replace('.0', '')})`}.`,
+    q.changes ? `The top spot changed hands ${q.changes === 1 ? 'once' : `${q.changes} times`}.` : `${esc(a[0])} led from start to finish.`,
+    q.behind.pts >= 5 && q.behind.games >= 5 ? `On ${dLong(q.behind.day)}, ${esc(a[0])} were <b>${q.behind.pts} points behind</b> ${esc(q.behind.team)}.` : '',
+    q.clinch && q.clinch.left > 0 ? `They were out of reach by ${dLong(q.clinch.day)}, with ${nWord(q.clinch.left)} game${q.clinch.left > 1 ? 's' : ''} to spare.` : 'It was not settled until their last game.'].filter(Boolean).join(' ');
+  $('srTable').innerHTML = q.table.map((r, i) => `<div><span>${i + 1}</span><b>${kit(r[0])}${esc(r[0])}</b><span>${r[2] == null ? '' : `${r[2] > 0 ? '+' : r[2] < 0 ? '−' : ''}${Math.abs(r[2])}`}</span><span class="pts">${r[1]}</span></div>`).join('');
+  $('srPlay').disabled = !q.paths; $('srNote').textContent = q.paths ? 'Height shows points above or below a steady 2 points a game, a rate that gives 76 points over 38 games. Labels show actual points.' : '';
+  if (jump) $('srCard').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  cancelAnimationFrame(HS.raf); if (play && q.paths && !calm) srPlay(); else srSet(1);
+}
+function srSet(k) { HS.at = k; srPaint(); }
+function srPlay() { const q = byQ(HS.sel); if (!q.paths) return; if (calm) return srSet(1); cancelAnimationFrame(HS.raf); const t0 = performance.now(), go = t => { const k = Math.min(1, Math.max(0, (t - t0) / 5200)); srSet(k); if (k < 1) HS.raf = requestAnimationFrame(go); }; HS.raf = requestAnimationFrame(go); }
+function srPaint() {
+  const q = byQ(HS.sel), el = $('srChart'), small = innerWidth <= 860, W = wide(el), Hh = small ? 280 : 380; if (!q.paths) { el.innerHTML = `<div style="height:${Hh}px;display:grid;place-items:center;color:var(--muted)">No match data for ${q.season}</div>`; return; }
+  const names = q.table.slice(0, 3).map(r => r[0]), col = colours(names), G = q.games, m = { l: 36, r: small ? 66 : 128, t: 12, b: 26 }, P = q.paths.map(p => [0].concat(p).map((v, i) => v - 2 * i)), all = P.flat(), lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5, up = HS.at * G;
+  const x = i => m.l + i / G * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (Hh - m.t - m.b); let s = `<svg width="${W}" height="${Hh}" role="img" aria-label="${q.season} title race, top three clubs">`;
+  for (let v = lo; v <= hi; v += 5) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? 'var(--grid)' : 'var(--dim)'}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}</text>`;
+  for (let i = 0; i <= G; i += 10) s += `<text x="${x(i)}" y="${Hh - 6}" text-anchor="middle">${i || 'Start'}${i === 10 ? ' games' : ''}</text>`;
+  const hs = [], f = Math.floor(up), e = up - f; [2, 1, 0].forEach(k => { const p = P[k], v = f >= G ? p[G] : p[f] + (p[f + 1] - p[f]) * e, c = col[names[k]], w = k ? 2.5 : 4;
+    s += `<path d="${p.slice(0, f + 1).map((z, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(z).toFixed(1)).join('')}${f < G ? `L${x(up).toFixed(1)} ${y(v).toFixed(1)}` : ''}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" opacity="${k === 2 ? .7 : 1}"/><circle cx="${x(up)}" cy="${y(v)}" r="${k ? 5 : 7}" fill="${c}" stroke="var(--panel)" stroke-width="2"/>`; hs.push({ t: names[k], p: f ? q.paths[k][Math.min(f, G) - 1] : 0, y: y(v) + 4, k }); });
+  hs.sort((a, b) => a.y - b.y || a.k - b.k); for (let i = 1; i < 3; i++) hs[i].y = Math.max(hs[i].y, hs[i - 1].y + 16); const over = hs[2].y - (Hh - 30); if (over > 0) hs.forEach(h => h.y -= over);
+  hs.forEach(h => s += `<text x="${x(up) + 12}" y="${h.y}" style="fill:var(--text);font-size:12.5px;font-weight:${h.k ? 600 : 800};paint-order:stroke;stroke:var(--panel);stroke-width:4px">${small ? ab(h.t) : esc(h.t)} ${h.p}</text>`);
+  if (HS.at >= 1) for (let i = 1; i <= G; i++) s += `<rect class="hit" x="${x(i - .5)}" y="${m.t}" width="${x(1) - x(0)}" height="${Hh - m.t - m.b}" fill="transparent" data-tip="<b>After ${i} game${i > 1 ? 's' : ''} each</b><br>${names.map((t, k) => ({ t, p: q.paths[k][i - 1] })).sort((a, b) => b.p - a.p).map(r => `${esc(r.t)} ${r.p}`).join('<br>')}"/>`;
+  el.innerHTML = s + '</svg>'; if (HS.at >= 1) bindTips(el);
+}
+function drawDots() {
+  const el = $('hisDots'), W = wide(el), Hh = 330, m = { l: 32, r: 4, t: 12, b: 40 }, n = PAST.length, cw = (W - m.l - m.r) / n, lo = 60, hi = 102, y = v => m.t + (hi - v) / (hi - lo) * (Hh - m.t - m.b); HS.cw = cw; HS.ml = m.l;
+  let s = `<svg width="${W}" height="${Hh}" role="img" aria-label="Champion and runner-up points by season">`; for (let v = 60; v <= 100; v += 10) s += `<line x1="${m.l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  const rr = Math.min(6, cw * 0.42);
+  PAST.forEach(q => { const [a, b] = q.table, X = cw / 2, g = gapOf(q); s += `<g data-s="${q.season}" data-tip="<b>${q.season}</b><br>${esc(a[0])} ${a[1]}<br>${esc(b[0])} ${b[1]}<br>${g ? `Won by ${g}` : 'Won on goal difference'}"><rect x="0" y="0" width="${cw}" height="${Hh}" fill="transparent"/><line x1="${X}" x2="${X}" y1="${y(b[1])}" y2="${y(a[1])}" stroke="${ink2(a[0])}" stroke-width="3" opacity=".55"/><circle cx="${X}" cy="${y(b[1])}" r="${rr - 1}" fill="var(--panel)" stroke="${ink2(b[0])}" stroke-width="2"/><circle cx="${X}" cy="${y(a[1])}" r="${rr}" fill="${ink2(a[0])}"/><text transform="translate(${X + 3.5} ${Hh - 4}) rotate(-90)" style="font-size:10px">${yy(q)}</text></g>`; });
+  el.innerHTML = s + '</svg>'; bindTips(el); placeDots(); hisTbl();
+}
+function placeDots() {
+  const k = HS.sort, L = PAST.slice(); if (k === 'pts') L.sort((a, b) => b.table[0][1] - a.table[0][1]); if (k === 'gap') L.sort((a, b) => gapOf(b) - gapOf(a));
+  document.querySelectorAll('#hisDots g[data-s]').forEach(g => { g.style.transform = `translateX(${HS.ml + L.findIndex(q => q.season === g.dataset.s) * HS.cw}px)`; g.classList.toggle('sel', g.dataset.s === HS.sel); });
+  document.querySelectorAll('#hisSort button').forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', b.dataset.k === k); });
+}
+function needPaint() {
+  const v = +$('need').value, yes = PAST.filter(q => v > q.table[1][1]); $('needP').textContent = v; $('needN').textContent = yes.length; $('needOf').textContent = `of ${PAST.length} seasons`;
+  [...$('needG').children].forEach((b, i) => { const q = PAST[i]; b.classList.toggle('yes', v > q.table[1][1]); b.setAttribute('aria-label', `${q.season}, runner-up had ${q.table[1][1]}`); });
+  $('needTxt').innerHTML = HS.proj ? `The model expects <b style="color:var(--text)">${esc(HS.proj.t)}</b> to finish this season on about ${HS.proj.p}.` : '';
+}
+function hisTbl() {
+  const cols = [['Season', q => q.season, q => q.season, 'l'], ['Champion', q => q.table[0][0], q => kit(q.table[0][0]) + esc(q.table[0][0]), 'l'], ['Pts', q => q.table[0][1], q => `<b>${q.table[0][1]}</b>`], ['GD', q => q.table[0][2], q => `+${q.table[0][2]}`], ['Runner-up', q => q.table[1][0], q => kit(q.table[1][0]) + esc(q.table[1][0]), 'l'], ['Pts ', q => q.table[1][1], q => q.table[1][1]], ['Margin', gapOf, gapOf], ['Lead changes', q => q.changes ?? -1, q => q.changes ?? '–'], ['Furthest behind', q => q.behind ? q.behind.pts : -1, q => q.behind ? q.behind.pts : '–'], ['Leader after 10', q => q.at10 ? q.at10.team : '', q => q.at10 ? kit(q.at10.team) + esc(q.at10.team) : '–', 'l']];
+  const c = HS.tbl && cols.find(q => q[0] === HS.tbl.k), L = PAST.slice().reverse(); if (c) L.sort((a, b) => { const p = c[1](a), r = c[1](b); return (typeof p === 'string' ? p.localeCompare(r) : r - p) * HS.tbl.d; });
+  $('hisTable').innerHTML = `<thead><tr>${cols.map(q => `<th class="${q[3] || ''}"${c === q ? ` aria-sort="${HS.tbl.d > 0 ? 'descending' : 'ascending'}"` : ''}><button data-k="${q[0]}">${q[0].trim()}${c === q ? (HS.tbl.d > 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead><tbody>${L.map(q => `<tr data-s="${q.season}" class="${q.season === HS.sel ? 'sel' : ''}">${cols.map(k => `<td class="${k[3] || ''}">${k[2](q)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('hisTable').querySelector('thead').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; HS.tbl = HS.tbl && HS.tbl.k === k ? (HS.tbl.d > 0 ? { k, d: -1 } : null) : { k, d: 1 }; hisTbl(); };
 }
 
 // ---------- provenance ----------
@@ -1333,7 +1468,7 @@ renderSens(); renderProv();
 let drawn = { backtest: false, history: false };
 function onView(v) {
   if (v === 'backtest' && !drawn.backtest) { drawn.backtest = true; drawBT(); }
-  if (v === 'history' && !drawn.history) { drawn.history = true; renderHistory(); }
+  if (v === 'history') { drawn.history = true; renderHistory(); }
   if (v === 'story') drawStory();
   if (v === 'forecast' && last) enterForecast();
   if (v === 'fixtures' && last) renderFixtures(last.fxList);

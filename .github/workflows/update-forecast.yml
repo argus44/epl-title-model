@@ -54,7 +54,7 @@ jobs:
 
       - name: Rebuild the season story
         if: steps.gate.outputs.run == 'true'
-        run: node tools/build_story.js
+        run: node tools/build_story.js && node tools/build_history.js
 
       - name: Rebuild app data
         if: steps.gate.outputs.run == 'true'

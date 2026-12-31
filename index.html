@@ -654,7 +654,10 @@ const lastDay = Math.max(...cur.matches.map(m => m.day));
 const FH = D.forecastHistory, lastSnap = FH && FH.snapshots.length ? FH.snapshots[FH.snapshots.length - 1] : null;
 const mwNow = lastSnap ? lastSnap.mw : Math.floor(cur.matches.length / (curTeams.length / 2));
 $('mwPill').textContent = `${cur.season} · after matchweek ${mwNow}`;
-$('railNote').innerHTML = `<span><b>${cur.matches.length}</b> of ${curTeams.length * (curTeams.length - 1)} matches played</span><span>Results to <b>${fmtDate(lastDay)}</b></span><span>Updates itself after every match via GitHub Actions.</span><span>Sports analytics, not betting advice.</span>`;
+// the page also exists as a saved copy elsewhere; only the GitHub site updates itself
+const LIVE_URL = 'https://argus44.github.io/epl-title-model/', ON_SITE = /(^|\.)github\.io$|^localhost$|^$/.test(location.hostname);
+if (!ON_SITE) { const a = document.createElement('a'); a.className = 'pill p-acc'; a.href = LIVE_URL; a.target = '_blank'; a.rel = 'noopener'; a.style.textDecoration = 'none'; a.textContent = 'Open the live site'; $('updPill').replaceWith(a); }
+$('railNote').innerHTML = `<span><b>${cur.matches.length}</b> of ${curTeams.length * (curTeams.length - 1)} matches played</span><span>Results to <b>${fmtDate(lastDay)}</b></span>${ON_SITE ? '<span>Updates itself after every match via GitHub Actions.</span>' : `<span>This is a saved copy. The <a href="${LIVE_URL}" target="_blank" rel="noopener">live site</a> updates after every match.</span>`}<span>Sports analytics, not betting advice.</span>`;
 // header height drives the sticky rail offset
 const setHdr = () => document.documentElement.style.setProperty('--hdr', $('top').offsetHeight + 'px');
 setHdr(); addEventListener('resize', setHdr); if (window.ResizeObserver) new ResizeObserver(setHdr).observe($('top'));
